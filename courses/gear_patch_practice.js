@@ -8926,5 +8926,84 @@ window.COURSES["gear_patch_practice"] = {
           "サブグループは、いくつかのチャンネルを、メインの出力とは別の『途中のまとめ役』に集める仕組み。1642VLZ4 は『4バス』のミキサーで、資料ではサブグループの出力(SUB OUT)が4つあり、マルチトラックレコーダーの入力などにつなぐ使い方が案内されている。サブグループに送るには、各チャンネルの ASSIGN(=どこへ送るかを選ぶボタン)で 1-2 を押す。このとき、チャンネルのパン(=左右の位置のつまみ)を左に回すと奇数のサブグループ(1)へ、右に回すと偶数のサブグループ(2)へ送られる。だから、シンバルの左のマイクはパンを左、右のマイクは右に回し、バスドラムとスネアは真ん中にしておけば、SUB OUT 1 と 2 から、左右に広がったドラムのステレオの音が出てくる。4本のマイクの音量のバランスは、各チャンネルのフェーダーで決め、ドラム全体の大きさは、サブグループ1と2のフェーダーで動かす。2本のフェーダーを一緒に動かせば、バランスを崩さずに、ドラム全体だけを上げ下げできる。これが、サブグループを使ういちばんの利点。注意点は3つ。1つ目は、ASSIGN の L-R ボタン(メインの出力へ直接送るボタン)も押したままにすると、同じ音が、サブグループを通った道と通らない道の2つでメインに届いてしまうこと。今回はレコーダーへ送るのが目的なので、サブグループ1-2だけを押す。2つ目は、Rode M5 はコンデンサーマイクなので、ファンタム電源(=マイクケーブルを通して送る、コンデンサーマイクを動かすための電気)が必要なこと。1642VLZ4 のファンタム電源は、全部のマイク入力にまとめて入る1つのスイッチとされているので、ダイナミックマイクの Beta 52A と SM57 にも電気がかかるが、ふつうのダイナミックマイクなら問題はない。3つ目は、レコーダーの入力をライン(=ミキサーの出力のような、もともと大きめの音の信号)に合わせること。マイク用のつもりで音量を上げすぎると、音が割れてしまう。ミキサーとレコーダーの間は、どちらもフォーンの端子なので、TRS のケーブルでつなぐ。",
       },
     },
+    {
+      id: "mainstage_keyboard_live_rig",
+      order: 191,
+      title: "パソコンのソフト音源をライブで弾くキーボードのリグを組む(Apple MainStage + Arturia KeyLab 88 MkII + Scarlett 4i4 + Radial ProD2)",
+      category: "配線問題",
+      hook: "レコーディングで使ったソフト音源の音を、そのままライブでも鳴らしたい。鍵盤はMIDIを送るだけ、音はパソコンで作って、オーディオインターフェースから出す。会場のPAに送る線と、自分の耳で聞く線を分けた、ライブ用のキーボードのリグを組もう。",
+      patch: {
+        scenario:
+          "あなたはバンドのキーボーディスト。ライブでは、Mac で動くライブ演奏用のソフト「Apple MainStage」で、ピアノやストリングスのソフト音源を鳴らす。鍵盤は、MIDIキーボード「Arturia KeyLab 88 MkII」。USBで Mac につなぎ、サステインペダル「Yamaha FC4A」を本体の SUSTAIN 端子に挿す。音は、オーディオインターフェース「Focusrite Scarlett 4i4(第4世代)」から出す。会場のPAには、背面の LINE OUTPUT 3・4 から、ステレオのDIボックス「Radial ProD2」の入力 L・R へ送り、ProD2 の XLR 出力 L・R を、ステージボックス「Behringer S16」の INPUT 9・10 へつなぐ。自分の耳では、Scarlett 4i4 のヘッドホン端子に挿したヘッドホン「Audio-Technica ATH-M50x」で聞く。Scarlett 4i4 と Mac も USB でつなぐ。電源の配線は省略する。",
+        equipment: [
+          { id: "pedal", label: "Yamaha FC4A(サステインペダル)", icon: "FC4A", ports: [{ id: "out", label: "PLUG (φ6.3)", type: "ts", dir: "out" }] },
+          {
+            id: "keylab",
+            label: "Arturia KeyLab 88 MkII(MIDIキーボード)",
+            icon: "KeyLab88",
+            ports: [
+              { id: "sus", label: "SUSTAIN (φ6.3)", type: "ts", dir: "in" },
+              { id: "usb", label: "USB", type: "usb", dir: "out" },
+            ],
+          },
+          {
+            id: "mac",
+            label: "Mac(Apple MainStage)",
+            icon: "MainStage",
+            ports: [
+              { id: "usbKey", label: "USB (キーボード用)", type: "usb", dir: "in" },
+              { id: "usbIf", label: "USB (オーディオインターフェース用)", type: "usb", dir: "out" },
+            ],
+          },
+          {
+            id: "scarlett",
+            label: "Focusrite Scarlett 4i4 第4世代(オーディオインターフェース)",
+            icon: "4i4",
+            ports: [
+              { id: "usb", label: "USB", type: "usb", dir: "in" },
+              { id: "out1", label: "LINE OUTPUT 1 (φ6.3)", type: "trs", dir: "out" },
+              { id: "out2", label: "LINE OUTPUT 2 (φ6.3)", type: "trs", dir: "out" },
+              { id: "out3", label: "LINE OUTPUT 3 (φ6.3)", type: "trs", dir: "out" },
+              { id: "out4", label: "LINE OUTPUT 4 (φ6.3)", type: "trs", dir: "out" },
+              { id: "phones", label: "PHONES (φ6.3)", type: "trs", dir: "out" },
+            ],
+          },
+          {
+            id: "di",
+            label: "Radial ProD2(ステレオのDIボックス)",
+            icon: "ProD2",
+            ports: [
+              { id: "inL", label: "INPUT L (φ6.3)", type: "trs", dir: "in" },
+              { id: "inR", label: "INPUT R (φ6.3)", type: "trs", dir: "in" },
+              { id: "outL", label: "OUTPUT L (XLR)", type: "xlr", dir: "out" },
+              { id: "outR", label: "OUTPUT R (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          {
+            id: "s16",
+            label: "Behringer S16(ステージボックス)",
+            icon: "S16",
+            ports: [
+              { id: "in9", label: "INPUT 9 (XLR)", type: "xlr", dir: "in" },
+              { id: "in10", label: "INPUT 10 (XLR)", type: "xlr", dir: "in" },
+            ],
+          },
+          { id: "hp", label: "Audio-Technica ATH-M50x(ヘッドホン)", icon: "M50x", ports: [{ id: "in", label: "φ6.3 TRS IN", type: "trs", dir: "in" }] },
+        ],
+        cablePalette: ["usb", "trs", "ts", "xlr", "midi"],
+        correctConnections: [
+          { from: "pedal.out", to: "keylab.sus", cable: "ts" },
+          { from: "keylab.usb", to: "mac.usbKey", cable: "usb" },
+          { from: "mac.usbIf", to: "scarlett.usb", cable: "usb" },
+          { from: "scarlett.out3", to: "di.inL", cable: "trs" },
+          { from: "scarlett.out4", to: "di.inR", cable: "trs" },
+          { from: "di.outL", to: "s16.in9", cable: "xlr" },
+          { from: "di.outR", to: "s16.in10", cable: "xlr" },
+          { from: "scarlett.phones", to: "hp.in", cable: "trs" },
+        ],
+        explain:
+          "MainStage は、アップルのライブ演奏用のソフトで、ソフト音源やエフェクトの組み合わせを曲ごとに用意しておき、ライブ中にボタン1つで切り替えられる。この組み方では、キーボードは音を出さず、『どの鍵盤を、どれくらいの強さで弾いたか』というMIDIの情報をUSBでパソコンへ送るだけ。サステインペダルの踏んだ・離したも、キーボードがMIDIに変えて一緒に送る。だからペダルは、パソコンではなくキーボードの SUSTAIN 端子に挿す。音を作るのはパソコンで、その音をオーディオインターフェースから出す。いちばんのポイントは、会場のPAへ送る出力に、LINE OUTPUT 3・4 を選ぶこと。フォーカスライトの資料では、Scarlett 4i4 の前面の MONITOR のつまみで音量が変わるのは、背面の出力 1・2 だけとされている。1・2 をPAに使うと、本番中に手元のつまみに触れただけで、会場の音量が変わってしまう。3・4 なら、つまみに関係なく一定の大きさで送れるので、自分の耳の音量は、ヘッドホンのつまみで自由に変えられる。インターフェースの出力からPAまでの間に DI ボックス(=楽器やパソコンの音を、PAに送りやすいマイクと同じ形の信号に変える箱)をはさむのは、ステージからPAまでの長いケーブルでも雑音を拾いにくいXLRのバランス接続にするためと、パソコンの電源から入る『ブーン』という雑音(グラウンドループ)を断ちやすくするため。DIには、グラウンドリフト(=アースのつながりを切って、この雑音を止めるスイッチ)を持つものが多く、雑音が出たら最初に試そう。注意点は、ライブの前に、MainStage のバッファサイズ(=パソコンが音をまとめて処理する量。小さいほど弾いてから音が出るまでが短いが、パソコンの負担が増える)を、音が途切れない範囲で小さく設定しておくこと。また、本番中に通知の音やソフトの更新が鳴らないよう、ほかのアプリを閉じ、通知を切っておく。",
+      },
+    },
   ],
 };
