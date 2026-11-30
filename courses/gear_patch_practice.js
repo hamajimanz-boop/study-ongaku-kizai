@@ -9207,5 +9207,55 @@ window.COURSES["gear_patch_practice"] = {
           "Vienna Ensemble Pro は、ソフト音源を別のパソコンで動かし、その音をネットワーク(=LANケーブルでつながったパソコン同士の通信)でDAWに戻してくるソフト。メイン機のDAWには、VEP のプラグイン(=DAWの中に読み込む小さな部品)を挿す。鍵盤で弾いた演奏の情報(MIDI)は、メイン機からLANケーブルを通ってサブ機へ届き、サブ機で鳴らした音が、同じLANケーブルを通ってメイン機のDAWへ戻ってくる。だから、鍵盤とオーディオインターフェースは、メイン機だけにつなげばいい。Vienna Symphonic Library の説明書では、ネットワークでつないだ側のパソコンには、オーディオインターフェースもMIDIインターフェースも要らないとされている。サブ機のUSBに鍵盤やインターフェースを挿しても、この使い方では音は出ない。大事なのはLANケーブルの速さ。説明書では、ギガビット(=1秒間に約1ギガビットのデータを送れる速さ)の有線の接続が必要とされている。Wi-Fi(無線)で代わりにしたり、途中に古い100Mbps(ギガビットの10分の1の速さ)のルーターやハブを挟んだりすると、音がプチプチ途切れる原因になると、利用者の報告でもよく言われている。2台を直接つなぐか、ギガビット対応のスイッチ(=LANケーブルを分ける箱)を通してつなぐ。注意点は3つ。1つ目は、曲の再生中にプチプチ鳴るときは、VEP のバッファ(=音を少しためてから送る量)の設定を増やしてみること。増やすほど途切れにくくなるが、鍵盤を弾いてから音が出るまでの遅れは少し大きくなる。2つ目は、サブ機に画面やマウスをつながずに操作したいときは、別のパソコンを遠くから操作するソフトを使うこと(どのソフトがよいかは、VSL の最新の案内を確かめよう)。3つ目は、VEP には iLok(=ソフトの使用許可を入れておく仕組み)のライセンスが必要なこと。何台分のライセンスが要るかは、買う前に確かめておこう。",
       },
     },
+    {
+      id: "emx5_powered_mixer_main_monitor",
+      order: 196,
+      title: "リハーサルスタジオのパワードミキサーで、客席側のスピーカーと足元の返しスピーカーを鳴らし分ける(Yamaha EMX5 + CBR15 + CBR12)",
+      category: "配線問題",
+      hook: "練習スタジオやライブバーでよく見る、つまみがたくさん並んだ箱。これは、ミキサーとパワーアンプが1台になった『パワードミキサー』。スピーカーへ線を出す端子にギター用のケーブルが挿さる形をしていても、それを使ってはいけない。正しいケーブルで、客席向けと自分向けのスピーカーを鳴らし分けよう。",
+      patch: {
+        scenario:
+          "あなたは、2人組のユニットで小さなライブバーに出演する。会場の機材は、パワードミキサー(=ミキサーとパワーアンプが1台になったもの)「Yamaha EMX5」と、アンプの入っていない(パッシブの)スピーカー2台。客席に向ける「Yamaha CBR15」と、床に置いて演奏者に向ける返しのスピーカー(=演奏者が自分の音を聴くためのスピーカー)「Yamaha CBR12」。歌のマイク「Shure SM58」2本は、XLRケーブルで EMX5 の CH1 と CH2 へ。キーボード「Yamaha MX61」の左右の出力は、TSフォーンで EMX5 のステレオチャンネルの L と R へ。EMX5 の背面の AMPLIFIER MODE スイッチは『L+R/AUX1』にして、SPEAKERS A から客席の CBR15 へ、SPEAKERS B から返しの CBR12 へ、スピーカーケーブルでつなぐ。電源の配線は省略する。",
+        equipment: [
+          { id: "mic1", label: "Shure SM58(ボーカル1)", icon: "SM58", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          { id: "mic2", label: "Shure SM58(ボーカル2)", icon: "SM58", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          {
+            id: "kbd",
+            label: "Yamaha MX61(キーボード)",
+            icon: "MX61",
+            ports: [
+              { id: "outL", label: "OUTPUT L/MONO (φ6.3)", type: "ts", dir: "out" },
+              { id: "outR", label: "OUTPUT R (φ6.3)", type: "ts", dir: "out" },
+            ],
+          },
+          {
+            id: "emx",
+            label: "Yamaha EMX5(パワードミキサー)",
+            icon: "EMX5",
+            ports: [
+              { id: "ch1", label: "CH1 MIC (XLR)", type: "xlr", dir: "in" },
+              { id: "ch2", label: "CH2 MIC (XLR)", type: "xlr", dir: "in" },
+              { id: "stL", label: "ステレオCH LINE L (φ6.3)", type: "ts", dir: "in" },
+              { id: "stR", label: "ステレオCH LINE R (φ6.3)", type: "ts", dir: "in" },
+              { id: "spkA", label: "SPEAKERS A(L+R)", type: "speaker", dir: "out" },
+              { id: "spkB", label: "SPEAKERS B(AUX1)", type: "speaker", dir: "out" },
+            ],
+          },
+          { id: "main", label: "Yamaha CBR15(客席向け・パッシブ)", icon: "CBR15", ports: [{ id: "in", label: "INPUT (speakON / φ6.3)", type: "speaker", dir: "in" }] },
+          { id: "wedge", label: "Yamaha CBR12(返し・パッシブ)", icon: "CBR12", ports: [{ id: "in", label: "INPUT (speakON / φ6.3)", type: "speaker", dir: "in" }] },
+        ],
+        cablePalette: ["xlr", "ts", "speaker", "trs", "rca"],
+        correctConnections: [
+          { from: "mic1.out", to: "emx.ch1", cable: "xlr" },
+          { from: "mic2.out", to: "emx.ch2", cable: "xlr" },
+          { from: "kbd.outL", to: "emx.stL", cable: "ts" },
+          { from: "kbd.outR", to: "emx.stR", cable: "ts" },
+          { from: "emx.spkA", to: "main.in", cable: "speaker" },
+          { from: "emx.spkB", to: "wedge.in", cable: "speaker" },
+        ],
+        explain:
+          "パワードミキサーは、ミキサーで混ぜた小さな音の信号を、中のパワーアンプでスピーカーを動かせる大きな電気に変えて、そのまま出す機械。だから、つなぐスピーカーは、アンプの入っていないパッシブのスピーカーになる。ヤマハの取扱説明書では、EMX5 の背面の AMPLIFIER MODE スイッチで、SPEAKERS A/B から何を出すかを選ぶとされている。『STEREO』にすると A が左、B が右のステレオ。『L+R/AUX1』にすると、A から左右を混ぜた音、B から AUX1(=各チャンネルのつまみで量を決めて、別に作れる音のまとまり)が出る。小さな会場で、客席向け1台と返し1台を鳴らすなら『L+R/AUX1』にして、B を返しのスピーカーにつなぐ。返しのスピーカーの音量は、各チャンネルの AUX1 のつまみで、歌を多め、キーボードを少なめ、のように演奏者が聴きやすいバランスにできる。いちばん大事な注意点は、スピーカーへの線に、ギターやキーボード用のケーブル(TS)を使わないこと。EMX5 のスピーカー端子には、スピコン(=抜けにくいスピーカー専用の端子)のほかに、フォーンのプラグが挿さる穴もある。形は同じでも、楽器用のケーブルは中の線が細く、パワーアンプの大きな電気を流すと、音が小さくなったり、熱を持ったりして危ない。必ず、太い線のスピーカーケーブルを使う。ほかの注意点は2つ。1つ目は、スピーカーをつなぎかえるときは、EMX5 の電源を切ってから。2つ目は、1つの出力にスピーカーを何台までつないでよいかは、スピーカーのインピーダンス(=スピーカーの電気の通りにくさを表す数字。Ω=オームで表す)で決まること。取扱説明書で、つないでよい合計のインピーダンスの下限を確かめてから増やそう。マイクを返しのスピーカーに向けすぎると、ハウリング(=『キーン』という音)が起きやすいので、返しはマイクの後ろ側に置くのが基本。",
+      },
+    },
   ],
 };
