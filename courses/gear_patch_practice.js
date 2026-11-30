@@ -9152,5 +9152,60 @@ window.COURSES["gear_patch_practice"] = {
           "L1 Pro8 は、縦に並んだたくさんの小さなスピーカーと、低い音用のスピーカー、3チャンネルのミキサーを1台にまとめたPAシステム。ボーズの資料では、CH1 と CH2 はXLRとフォーンの兼用端子で、ファンタム電源(=マイクケーブルを通して送る、コンデンサーマイクを動かすための電気)を送れるのは CH1 と CH2 だけとされている。CH3 は、6.3mm と 3.5mm の AUX 入力と、Bluetooth で音を受け取るためのチャンネル。だから、ファンタム電源が必要なコンデンサーマイクの Beta 87A は、必ず CH1 か CH2 に挿す。CH3 につなぐと、電気が来ないので音が出ない。ギターは、ピックアップの出力を、兼用端子のフォーンの穴へ挿す。ピックアップの音を、楽器に合ったインピーダンス(=入力が信号を受け取るときの性質。合わないと音がこもったり細くなったりする)で受けられる入力にすると、ギター本来の音で鳴らせる。L1 Pro8 には、ToneMatch(=ボーズが用意した、マイクや楽器ごとの音の調整のプリセット)があり、CH1 をボーカル用、CH2 をアコースティックギター用に選ぶと、手早く音を整えられる。BGM は、スマートフォンの Bluetooth でも流せるが、有線でつなぐと、途中で途切れたり、近くのスマートフォンにつながってしまったりする心配がない。LINE OUT は、ボーズの資料で、別の L1 や、ミキサー、録音用のインターフェースなどへ送るための XLR のバランス出力とされている。ここからレコーダーにつなぐと、会場で鳴っているのとほぼ同じバランスの音を録れる。注意点は2つ。1つ目は、ファンタム電源のスイッチは、マイクをつないでから入れ、抜く前に切ること。入れたまま抜き差しすると、『ボツッ』という大きな音が出ることがある。2つ目は、レコーダーの入力は、LINE OUT から来る大きめの信号(ライン)に合わせ、録音の音量を上げすぎないこと。ライブの一番盛り上がる曲で、音が割れないか、リハーサルで確かめておこう。",
       },
     },
+    {
+      id: "vep_two_computers_lan",
+      order: 195,
+      title: "オーケストラの音源が重すぎる。2台目のパソコンにソフト音源を任せ、LANケーブルでつなぐ(Vienna Ensemble Pro + Mac Studio + Windows PC + RME Babyface Pro FS)",
+      category: "配線問題",
+      hook: "弦も管も打楽器も、全部ソフト音源で鳴らす劇伴の仕事。1台のパソコンでは、音源の読み込みが重くて、再生がプチプチ途切れるようになってきた。重い音源だけを2台目のパソコンで鳴らし、その音をLANケーブル1本で戻してくる配線を組もう。",
+      patch: {
+        scenario:
+          "あなたは映像の劇伴を作っている。曲を作るパソコン(メイン機)は「Apple Mac Studio」で、DAW(=曲を録音・編集するソフト)を動かす。重いオーケストラの音源は、2台目のパソコン(サブ機)「Windows PC」で動かす。2台には、ソフト音源を別のパソコンで鳴らすためのソフト「Vienna Ensemble Pro」(=VEP)を入れてある。メイン機とサブ機は、LANケーブルで直接つなぐ。鍵盤「Native Instruments Kontrol S88 MK3」はUSBケーブルでメイン機へ、オーディオインターフェース「RME Babyface Pro FS」もUSBケーブルでメイン機へつなぐ。Babyface Pro FS のアナログ出力1/2(XLR)から、左右のモニタースピーカー「Genelec 8030C」の入力(XLR)へつなぐ。サブ機には、オーディオインターフェースも鍵盤もつながない。電源の配線は省略する。",
+        equipment: [
+          { id: "kbd", label: "Native Instruments Kontrol S88 MK3(鍵盤)", icon: "S88 MK3", ports: [{ id: "usb", label: "USB", type: "usb", dir: "out" }] },
+          {
+            id: "mac",
+            label: "Apple Mac Studio(メイン機・DAW)",
+            icon: "Mac Studio",
+            ports: [
+              { id: "usbKbd", label: "USB(鍵盤用)", type: "usb", dir: "in" },
+              { id: "usbIf", label: "USB(オーディオI/F用)", type: "usb", dir: "out" },
+              { id: "lan", label: "Ethernet(LAN)", type: "ethernet", dir: "out" },
+            ],
+          },
+          {
+            id: "pc",
+            label: "Windows PC(サブ機・VEPサーバー)",
+            icon: "Win PC",
+            ports: [
+              { id: "lan", label: "Ethernet(LAN)", type: "ethernet", dir: "in" },
+              { id: "usb", label: "USB(何もつながない)", type: "usb", dir: "in" },
+            ],
+          },
+          {
+            id: "bf",
+            label: "RME Babyface Pro FS(オーディオインターフェース)",
+            icon: "Babyface",
+            ports: [
+              { id: "usb", label: "USB", type: "usb", dir: "in" },
+              { id: "out1", label: "ANALOG OUT 1 (XLR)", type: "xlr", dir: "out" },
+              { id: "out2", label: "ANALOG OUT 2 (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          { id: "spkL", label: "Genelec 8030C(L)", icon: "8030C", ports: [{ id: "in", label: "ANALOG IN (XLR)", type: "xlr", dir: "in" }] },
+          { id: "spkR", label: "Genelec 8030C(R)", icon: "8030C", ports: [{ id: "in", label: "ANALOG IN (XLR)", type: "xlr", dir: "in" }] },
+        ],
+        cablePalette: ["usb", "ethernet", "xlr", "midi", "trs"],
+        correctConnections: [
+          { from: "kbd.usb", to: "mac.usbKbd", cable: "usb" },
+          { from: "mac.usbIf", to: "bf.usb", cable: "usb" },
+          { from: "mac.lan", to: "pc.lan", cable: "ethernet" },
+          { from: "bf.out1", to: "spkL.in", cable: "xlr" },
+          { from: "bf.out2", to: "spkR.in", cable: "xlr" },
+        ],
+        explain:
+          "Vienna Ensemble Pro は、ソフト音源を別のパソコンで動かし、その音をネットワーク(=LANケーブルでつながったパソコン同士の通信)でDAWに戻してくるソフト。メイン機のDAWには、VEP のプラグイン(=DAWの中に読み込む小さな部品)を挿す。鍵盤で弾いた演奏の情報(MIDI)は、メイン機からLANケーブルを通ってサブ機へ届き、サブ機で鳴らした音が、同じLANケーブルを通ってメイン機のDAWへ戻ってくる。だから、鍵盤とオーディオインターフェースは、メイン機だけにつなげばいい。Vienna Symphonic Library の説明書では、ネットワークでつないだ側のパソコンには、オーディオインターフェースもMIDIインターフェースも要らないとされている。サブ機のUSBに鍵盤やインターフェースを挿しても、この使い方では音は出ない。大事なのはLANケーブルの速さ。説明書では、ギガビット(=1秒間に約1ギガビットのデータを送れる速さ)の有線の接続が必要とされている。Wi-Fi(無線)で代わりにしたり、途中に古い100Mbps(ギガビットの10分の1の速さ)のルーターやハブを挟んだりすると、音がプチプチ途切れる原因になると、利用者の報告でもよく言われている。2台を直接つなぐか、ギガビット対応のスイッチ(=LANケーブルを分ける箱)を通してつなぐ。注意点は3つ。1つ目は、曲の再生中にプチプチ鳴るときは、VEP のバッファ(=音を少しためてから送る量)の設定を増やしてみること。増やすほど途切れにくくなるが、鍵盤を弾いてから音が出るまでの遅れは少し大きくなる。2つ目は、サブ機に画面やマウスをつながずに操作したいときは、別のパソコンを遠くから操作するソフトを使うこと(どのソフトがよいかは、VSL の最新の案内を確かめよう)。3つ目は、VEP には iLok(=ソフトの使用許可を入れておく仕組み)のライセンスが必要なこと。何台分のライセンスが要るかは、買う前に確かめておこう。",
+      },
+    },
   ],
 };
