@@ -9395,5 +9395,46 @@ window.COURSES["gear_patch_practice"] = {
           "SoundGrid は、Waves のプラグインの計算を、パソコンではなく専用のサーバーにさせ、音をLANケーブルで行き来させる仕組み。販売店の案内では、DN32-WSG は X32 や Midas M32 に入れる32チャンネル分のカードで、ギガビットの Ethernet で SoundGrid のネットワークにつながり、ふつうのLANのスイッチで、サーバーやパソコンを増やせるとされている。音の流れは、マイク → X32 → DN32-WSG → スイッチ → サーバー(ここでプラグインをかける)→ スイッチ → DN32-WSG → X32 に戻る、という往復になる。ノートパソコンは、どのプラグインをどのチャンネルにかけるかを決めて、つまみを動かすための『操作用の画面』。音そのものの計算はサーバーがしているので、パソコンが重くなっても音が止まりにくい。どのチャンネルの音をカードへ送り、どこへ戻すかは、X32 の画面での振り分け(ルーティング)の設定で決める。ケーブルを挿しただけでは、プラグインはかからない。注意点は3つ。1つ目は、スイッチもケーブルもギガビット対応のものを使うこと。Waves は、動作を確かめたスイッチの一覧を出しているので、それに載っているものを選ぶと安心。家庭用のWi-Fiルーターの空いている口などに挿すと、ほかの通信が混ざって音が途切れる原因になる。2つ目は、デジタルの機材どうしの時計(=クロック。音の粒を刻むタイミング)を1つに決めること。Waves の案内では、DN32-WSG を使うときは、X32 の時計を元にし、X32 の設定を内部のクロックなどにするとされている。時計がずれると『プチッ』という雑音が出る。3つ目は、プラグインを通すと、音が戻ってくるまでにわずかな遅れが出ること。遅れの少ない設定を選び、同じ音をプラグインを通る道と通らない道の両方で混ぜないようにしよう。カードの最新のファームウェア(=機械の中の制御ソフト)も、本番の前に確かめておく。",
       },
     },
+    {
+      id: "xdj_rx3_booth_mic_party",
+      order: 200,
+      title: "一体型のDJ機材で、フロアのスピーカー・DJの手元のブースモニター・司会のマイクを配線する(Pioneer DJ XDJ-RX3 + Yamaha DXR10mkII + HS7)",
+      category: "配線問題",
+      hook: "結婚式の二次会で、DJと司会を頼まれた。パソコンなしで、USBメモリの曲をかけられる一体型のDJ機材が1台ある。フロアに向けたスピーカーと、DJが自分の手元で聴くスピーカーは、別の出力から出す。司会のマイクもつないで、しゃべると音楽が自動で小さくなるようにしよう。",
+      patch: {
+        scenario:
+          "会場は、50人ほどが入るレストラン。DJ機材は、プレーヤー2台分とミキサーが1台になった「Pioneer DJ XDJ-RX3」で、曲はUSBメモリから再生する(USBメモリは本体に挿してあるものとする)。フロアに向けるのは、アンプの入ったスピーカー「Yamaha DXR10mkII」2台。XDJ-RX3 の MASTER OUT 1(XLR、バランス)の L と R から、それぞれのスピーカーの入力へ XLRケーブルでつなぐ。DJの手元で聴くブースモニター(=DJ用の確認用スピーカー)には「Yamaha HS7」2台を使い、BOOTH OUT(TRSフォーン、バランス)の L と R から、それぞれの入力へTRSケーブルでつなぐ。司会のマイク「Shure SM58」は、MIC 1(XLRとフォーンの兼用端子)へ XLRケーブルでつなぐ。MASTER OUT 2(RCA)は今回は使わない。電源の配線は省略する。",
+        equipment: [
+          { id: "mic", label: "Shure SM58(司会用マイク)", icon: "SM58", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          {
+            id: "xdj",
+            label: "Pioneer DJ XDJ-RX3(一体型DJシステム)",
+            icon: "XDJ-RX3",
+            ports: [
+              { id: "mic1", label: "MIC 1 (XLR/フォーン兼用)", type: "xlr", dir: "in" },
+              { id: "m1L", label: "MASTER OUT 1 L (XLR)", type: "xlr", dir: "out" },
+              { id: "m1R", label: "MASTER OUT 1 R (XLR)", type: "xlr", dir: "out" },
+              { id: "m2", label: "MASTER OUT 2 (RCA)", type: "rca", dir: "out" },
+              { id: "boothL", label: "BOOTH OUT L (TRS)", type: "trs", dir: "out" },
+              { id: "boothR", label: "BOOTH OUT R (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+          { id: "floorL", label: "Yamaha DXR10mkII(フロア L)", icon: "DXR10", ports: [{ id: "in", label: "INPUT (XLR/TRS兼用)", type: "xlr", dir: "in" }] },
+          { id: "floorR", label: "Yamaha DXR10mkII(フロア R)", icon: "DXR10", ports: [{ id: "in", label: "INPUT (XLR/TRS兼用)", type: "xlr", dir: "in" }] },
+          { id: "boothSpkL", label: "Yamaha HS7(ブース L)", icon: "HS7", ports: [{ id: "in", label: "INPUT (TRS)", type: "trs", dir: "in" }] },
+          { id: "boothSpkR", label: "Yamaha HS7(ブース R)", icon: "HS7", ports: [{ id: "in", label: "INPUT (TRS)", type: "trs", dir: "in" }] },
+        ],
+        cablePalette: ["xlr", "trs", "rca", "speaker", "usb"],
+        correctConnections: [
+          { from: "mic.out", to: "xdj.mic1", cable: "xlr" },
+          { from: "xdj.m1L", to: "floorL.in", cable: "xlr" },
+          { from: "xdj.m1R", to: "floorR.in", cable: "xlr" },
+          { from: "xdj.boothL", to: "boothSpkL.in", cable: "trs" },
+          { from: "xdj.boothR", to: "boothSpkR.in", cable: "trs" },
+        ],
+        explain:
+          "XDJ-RX3 は、USBメモリの曲をかけるプレーヤー2台分と、DJミキサーを1台にまとめた機材。出力は役割ごとに分かれている。MASTER OUT 1 は、フロアに向けたメインのスピーカー用で、XLRのバランス出力(=雑音を打ち消せる3本線の接続)。会場のスピーカーまでケーブルが長くなりがちなので、バランス接続のこの端子を使う。MASTER OUT 2 は RCA のアンバランス出力で、家庭用の機器や、近くに置いた録音機につなぐのに向いている。長い距離を RCA で引き回すと、雑音を拾いやすい。BOOTH OUT は、DJブースの中で自分が聴くためのスピーカー用で、TRSフォーンのバランス出力。フロアの音量とは別のつまみで、ブースの音量だけを決められる。フロアのスピーカーは客席に向いているので、DJの位置では音が遅れて聞こえたり、反射でぼやけたりする。ブースモニターで、曲のつなぎ目のタイミングを正しく聴き取るために、別の出力が用意されている。マイクの入力には、トークオーバー(=マイクに声が入ると、自動で音楽の音量を下げる機能)の設定がある。司会がしゃべり始めると曲が小さくなり、話し終わると元に戻るので、DJが毎回つまみを動かさなくてよい。注意点は3つ。1つ目は、スピーカーの電源は、DJ機材のあとに入れ、先に切ること。逆にすると、『ボツッ』という大きな音がスピーカーから出る。2つ目は、マイクの音量を上げたまま、マイクをフロアのスピーカーに向けないこと。ハウリング(=『キーン』という音)の原因になる。3つ目は、ブースモニターの音量を上げすぎないこと。ブースの音がマイクに入ったり、フロアの音と混ざって聴き取りにくくなったりする。会場の大きさに合わせて、本番前にフロアとブースの両方の音量を確かめておこう。",
+      },
+    },
   ],
 };
