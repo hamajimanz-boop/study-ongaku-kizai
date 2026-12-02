@@ -9556,5 +9556,49 @@ window.COURSES["gear_patch_practice"] = {
           "オンラインで合奏するときにいちばんの敵になるのは、音の遅れ(レイテンシー)。自分の音が相手に届くまでに、インターフェースでデジタルに変える時間、パソコンの処理の時間、ネットワークを通る時間が積み重なる。この中で、自分で減らしやすいのがネットワークの部分で、SYNCROOMの公式マニュアルでも、Wi-Fi(無線)は通信が不安定になりやすく遅れも増えるため、有線で接続するよう案内されている。無線は、電子レンジや近所の電波とぶつかって、一瞬だけ通信が途切れることがあり、合奏ではそれが音切れやリズムのずれとして聞こえてしまう。マンションの共用Wi-Fiやモバイルルーターでは動かないことがあるともされているので、自宅の光回線にLANケーブルでつなぐのが基本になる。LANケーブルは古い規格だと速度が出ないことがあるので、CAT5e以上のものを選ぶと安心。次に、聴くのはスピーカーではなくヘッドホンにすること。スピーカーから相手の音を出すと、その音を自分のマイクが拾って相手に送り返してしまい、相手には自分の音が遅れて聞こえる『エコー』になる。音もれの少ない密閉型のヘッドホンが向いている。ギターはエフェクトをかけたい場合も、まずは Hi-Z の入力にまっすぐつなぎ、パソコン側のエフェクトは遅れの原因になるので、使いすぎないようにする。Windows では、ASIO(=音の遅れを小さくするためのドライバーの仕組み)に対応したインターフェースを使うことが推奨されている。UR22C は対応しているので、SYNCROOM の設定でドライバーを ASIO に切り替え、バッファサイズ(=音をまとめて処理する量。小さいほど遅れが減るが、パソコンへの負担が増える)を音が途切れない範囲で小さくしよう。対応する環境は更新されることがあるので、始める前に公式サイトの最新の案内を確認しておくこと。",
       },
     },
+    {
+      id: "avid_s1_eucon_ethernet",
+      order: 203,
+      title: "フェーダーコントローラーをEthernetでPro Toolsにつなぐ(Avid S1 + ネットワークスイッチ + iPad)",
+      category: "配線問題",
+      hook: "マウスでフェーダーを1本ずつ動かすのに疲れて、Avid S1を導入した。この機材は、USBでもMIDIでもなく、LANケーブル(Ethernet)でパソコンとつながる。iPadは横に置いて、S1から充電だけする。どこに何を挿すのか、配線しよう。",
+      patch: {
+        scenario:
+          "あなたは自宅スタジオで、Mac Studio の Pro Tools を使ってミックスをしている。今回、8本の電動フェーダーが付いたコントローラー「Avid S1」を買った。S1 は、Avid の EUCON(ユーコン)という仕組みを使い、Ethernet(=LANケーブルでつなぐ有線ネットワーク)でパソコンとやりとりする。Mac の Ethernet ポートはインターネット用にも使いたいので、8ポートのネットワークスイッチ(=LANケーブルの分岐器)「Netgear GS108」を間に入れ、S1 の Ethernet と Mac の Ethernet を、それぞれスイッチにつなぐ。S1 の背面にある USB(Type-A)は、横に置く iPad の充電専用なので、iPad の USB-C へ USBケーブルでつなぐ(iPad の画面にはメーターなどを Wi-Fi 経由で表示する)。S1 の FOOTSWITCH 端子には、足で踏むスイッチ「Boss FS-5U」を TSケーブルでつなぐ。オーディオインターフェースとの配線は、すでに済んでいるものとして省略する。S1 の電源(付属のACアダプター)の配線も省略する。",
+        equipment: [
+          {
+            id: "s1",
+            label: "Avid S1(EUCONコントローラー)",
+            icon: "S1",
+            ports: [
+              { id: "eth", label: "ETHERNET (RJ45)", type: "ethernet", dir: "out" },
+              { id: "usb", label: "USB Type-A (タブレット充電用)", type: "usb", dir: "out" },
+              { id: "fs", label: "FOOTSWITCH (φ6.3)", type: "ts", dir: "in" },
+            ],
+          },
+          {
+            id: "sw",
+            label: "Netgear GS108(ネットワークスイッチ)",
+            icon: "GS108",
+            ports: [
+              { id: "p1", label: "PORT 1", type: "ethernet", dir: "in" },
+              { id: "p2", label: "PORT 2", type: "ethernet", dir: "in" },
+            ],
+          },
+          { id: "mac", label: "Mac Studio(Pro Tools + EUCON Workstation)", icon: "Mac", ports: [{ id: "eth", label: "Ethernet", type: "ethernet", dir: "out" }] },
+          { id: "ipad", label: "iPad(Avid Control)", icon: "iPad", ports: [{ id: "usbc", label: "USB-C", type: "usb", dir: "in" }] },
+          { id: "fsw", label: "Boss FS-5U(フットスイッチ)", icon: "FS-5U", ports: [{ id: "out", label: "OUTPUT (φ6.3)", type: "ts", dir: "out" }] },
+        ],
+        cablePalette: ["ethernet", "usb", "midi", "ts", "trs", "power"],
+        correctConnections: [
+          { from: "s1.eth", to: "sw.p1", cable: "ethernet" },
+          { from: "mac.eth", to: "sw.p2", cable: "ethernet" },
+          { from: "s1.usb", to: "ipad.usbc", cable: "usb" },
+          { from: "fsw.out", to: "s1.fs", cable: "ts" },
+        ],
+        explain:
+          "DAWを手で操作するコントローラーには、大きく2つの流れがある。1つは、以前の単元で扱った Behringer X-Touch のように、Mackie Control(MCU)や HUI という仕組みで、MIDI(=楽器どうしが演奏情報をやりとりする規格)の信号を使ってDAWを動かすもの。もう1つが、今回の Avid S1 が使う EUCON で、こちらは Ethernet、つまりLANケーブルでつなぐ。MIDI よりも多くの情報を速くやりとりできるので、トラック名を細かく表示したり、プラグインのつまみを細かく動かしたりするのが得意とされる。S1 には音声の入出力も MIDI 端子もないので、オーディオケーブルや MIDIケーブルを探しても挿す場所はない。パソコン側には『EUCON Workstation』というソフトを入れ、同じネットワークにいる S1 を見つけて接続する。Mac に直接 LANケーブルでつなぐこともできるが、Mac の LAN ポートが1つしかないときは、今回のようにネットワークスイッチを間に入れると、インターネットの接続と S1 を両方とも有線で使える。S1 自体は Wi-Fi ではつながらず、有線のEthernetが必要。いっぽう iPad の Avid Control アプリは Wi-Fi でつながるので、背面の USB 端子は iPad の充電にだけ使う(この USB はデータのやりとりには使われない)。FOOTSWITCH 端子には、足で踏むスイッチをつなぎ、録音の開始・停止などの操作を割り当てられるとされる。演奏しながら両手がふさがっているときに便利。S1 は最大4台まで横に並べて連結でき、フェーダーの数を増やせる。動作に必要なソフトのバージョンや対応する DAW は更新されることがあるので、導入前に Avid の最新の案内を確認しておこう。",
+      },
+    },
   ],
 };
