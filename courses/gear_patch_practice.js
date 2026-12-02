@@ -9497,5 +9497,64 @@ window.COURSES["gear_patch_practice"] = {
           "DMX(正式にはDMX512)は、照明の卓からライトへ『何番のつまみを、どのくらいの値にするか』を送るためのデジタル信号。1本の線に512個分(=512チャンネル)の値を流し、それぞれのライトは、自分に割り当てられた番号(DMXアドレス)から必要な数だけ値を読み取る。今回の Obey 40 は、16チャンネルずつ区切られた12台分のライトを操作できる卓で、1台目のライトを1番から、2台目を17番から、3台目を33番からと、16ずつずらして設定するのが基本になる。配線は、卓から全部のライトへ1本ずつ引くのではなく、ライトの DMX OUT から次のライトの DMX IN へ、数珠つなぎ(デイジーチェーン)にする。ここで大事なのが2点。1つ目はケーブル選び。DMXケーブルとマイクケーブルは、端子の形が同じ3ピンXLRでも、中の電線の性質(インピーダンス=信号の通りやすさを表す値)が違う。DMXケーブルは高速なデジタル信号を通すために110Ωで作られていて、マイクケーブルで代用すると、短い距離では動いても、本数が増えたり距離が長くなったりしたときに信号が乱れ、ライトがチカチカしたり、勝手に色が変わったりする原因になる。2つ目はターミネーター。数珠つなぎの最後のライトの DMX OUT に、120Ωの抵抗が入ったターミネーターを挿しておくと、線の終わりで信号が跳ね返って次の信号とぶつかるのを防げる。DMXの1本の系統につなげるのは、一般に32台までが目安とされる。もう1つ注意したいのは、DMXの線と音響の線を混同しないこと。照明のケーブルを誤ってミキサーやスピーカーにつなぐと、雑音が出たり、機材を傷めたりするおそれがある。現場では、DMXケーブルに色テープを巻くなどして、音響用のマイクケーブルとはっきり区別しておこう。",
       },
     },
+    {
+      id: "syncroom_online_session_wired_lan",
+      order: 202,
+      title: "SYNCROOMでオンラインセッションをする(Steinberg UR22C + 有線LAN + 密閉型ヘッドホン)",
+      category: "配線問題",
+      hook: "遠くに住むバンド仲間と、ヤマハのSYNCROOMでリアルタイムにセッションしたい。歌とギターをインターフェースに入れ、パソコンはWi-Fiではなく有線LANでルーターにつなぐ。スピーカーで鳴らすと相手に自分の音がはね返ってしまうので、聴くのはヘッドホンだ。遅れの少ない配線を組もう。",
+      patch: {
+        scenario:
+          "あなたは自宅から、ヤマハのオンライン合奏サービス「SYNCROOM」(=インターネット越しに、離れた場所の仲間と同時に演奏できる無料のソフト)で、ギターを弾きながら歌う。機材は、ボーカル用マイク「Shure SM58」、エレキギター「Fender Player Stratocaster」、オーディオインターフェース「Steinberg UR22C」、Windowsのノートパソコン、家のルーター(=家の中のネットワークをまとめる機器)、光回線のONU(=光ファイバーの信号を家庭用のネットワーク信号に変える装置)、密閉型ヘッドホン「Audio-Technica ATH-M50x」。SM58 は UR22C の INPUT 1(XLRとフォーンの兼用)へ XLRケーブルで、ギターは INPUT 2 を Hi-Z(=ギター用の高いインピーダンス)に切り替えたうえで TSケーブル(=ギター用のシールドケーブル)でつなぐ。UR22C の USB-C はパソコンの USB-C へ。ヘッドホンは UR22C の PHONES へ。パソコンの LAN ポートからルーターの LAN ポートへ、ルーターの WAN(INTERNET)ポートから ONU の LAN ポートへ、それぞれ LANケーブルでつなぐ(Wi-Fi は使わない)。UR22C の MAIN OUTPUT(スピーカー用)は今回は使わない。電源の配線は省略する。",
+        equipment: [
+          { id: "mic", label: "Shure SM58(ボーカル)", icon: "SM58", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          { id: "gtr", label: "Fender Player Stratocaster", icon: "Strat", ports: [{ id: "out", label: "OUTPUT (φ6.3)", type: "ts", dir: "out" }] },
+          {
+            id: "ur",
+            label: "Steinberg UR22C(オーディオインターフェース)",
+            icon: "UR22C",
+            ports: [
+              { id: "in1", label: "INPUT 1 (XLR/フォーン兼用)", type: "xlr", dir: "in" },
+              { id: "in2", label: "INPUT 2 (Hi-Z ON)", type: "ts", dir: "in" },
+              { id: "phones", label: "PHONES (φ6.3)", type: "trs", dir: "out" },
+              { id: "mainL", label: "MAIN OUTPUT L (TRS)", type: "trs", dir: "out" },
+              { id: "mainR", label: "MAIN OUTPUT R (TRS)", type: "trs", dir: "out" },
+              { id: "usb", label: "USB-C", type: "usb", dir: "out" },
+            ],
+          },
+          {
+            id: "pc",
+            label: "Windowsノートパソコン(SYNCROOM)",
+            icon: "PC",
+            ports: [
+              { id: "usbin", label: "USB-C", type: "usb", dir: "in" },
+              { id: "lan", label: "LAN (有線)", type: "ethernet", dir: "out" },
+            ],
+          },
+          {
+            id: "router",
+            label: "家のルーター",
+            icon: "Router",
+            ports: [
+              { id: "lan", label: "LAN ポート", type: "ethernet", dir: "in" },
+              { id: "wan", label: "WAN (INTERNET) ポート", type: "ethernet", dir: "out" },
+            ],
+          },
+          { id: "onu", label: "光回線のONU", icon: "ONU", ports: [{ id: "lan", label: "LAN ポート", type: "ethernet", dir: "in" }] },
+          { id: "hp", label: "Audio-Technica ATH-M50x(密閉型)", icon: "M50x", ports: [{ id: "in", label: "φ6.3 プラグ", type: "trs", dir: "in" }] },
+        ],
+        cablePalette: ["xlr", "ts", "trs", "usb", "ethernet", "optical"],
+        correctConnections: [
+          { from: "mic.out", to: "ur.in1", cable: "xlr" },
+          { from: "gtr.out", to: "ur.in2", cable: "ts" },
+          { from: "ur.usb", to: "pc.usbin", cable: "usb" },
+          { from: "ur.phones", to: "hp.in", cable: "trs" },
+          { from: "pc.lan", to: "router.lan", cable: "ethernet" },
+          { from: "router.wan", to: "onu.lan", cable: "ethernet" },
+        ],
+        explain:
+          "オンラインで合奏するときにいちばんの敵になるのは、音の遅れ(レイテンシー)。自分の音が相手に届くまでに、インターフェースでデジタルに変える時間、パソコンの処理の時間、ネットワークを通る時間が積み重なる。この中で、自分で減らしやすいのがネットワークの部分で、SYNCROOMの公式マニュアルでも、Wi-Fi(無線)は通信が不安定になりやすく遅れも増えるため、有線で接続するよう案内されている。無線は、電子レンジや近所の電波とぶつかって、一瞬だけ通信が途切れることがあり、合奏ではそれが音切れやリズムのずれとして聞こえてしまう。マンションの共用Wi-Fiやモバイルルーターでは動かないことがあるともされているので、自宅の光回線にLANケーブルでつなぐのが基本になる。LANケーブルは古い規格だと速度が出ないことがあるので、CAT5e以上のものを選ぶと安心。次に、聴くのはスピーカーではなくヘッドホンにすること。スピーカーから相手の音を出すと、その音を自分のマイクが拾って相手に送り返してしまい、相手には自分の音が遅れて聞こえる『エコー』になる。音もれの少ない密閉型のヘッドホンが向いている。ギターはエフェクトをかけたい場合も、まずは Hi-Z の入力にまっすぐつなぎ、パソコン側のエフェクトは遅れの原因になるので、使いすぎないようにする。Windows では、ASIO(=音の遅れを小さくするためのドライバーの仕組み)に対応したインターフェースを使うことが推奨されている。UR22C は対応しているので、SYNCROOM の設定でドライバーを ASIO に切り替え、バッファサイズ(=音をまとめて処理する量。小さいほど遅れが減るが、パソコンへの負担が増える)を音が途切れない範囲で小さくしよう。対応する環境は更新されることがあるので、始める前に公式サイトの最新の案内を確認しておくこと。",
+      },
+    },
   ],
 };
