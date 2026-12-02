@@ -9662,5 +9662,72 @@ window.COURSES["gear_patch_practice"] = {
           "TASCAM Model 12 は、アナログのミキサー、SDカードに録音できるマルチトラックレコーダー(=パートごとに別々のトラックで録れる録音機)、パソコン用のオーディオインターフェースの3役を1台でこなす機材。メーカーの仕様では、SDカードに最大12トラック(10チャンネル分+全体のステレオミックス)を同時に録音できる。ポイントは、各チャンネルの音が、ミキサーのつまみで作ったPAのバランスとは別に、1本ずつのトラックとして残ること。リハーサル中にPAのバランスが多少おかしくても、あとでパソコンに取り込めば、ボーカルだけ大きくする、キックだけEQを変える、といったミックスのやり直しができる。入力の選び方にも注意しよう。ベースのようなパッシブの楽器は、INST IN(=高いインピーダンスで受ける楽器用入力)に挿すと、音がやせずにそのまま録れる。Model 12 の仕様表では、INST IN があるのは CH1〜7 と CH9 とされているので、どのチャンネルに楽器を直接挿せるのかは事前に確認しておく。キーボードは左右2本の出力を持つステレオの音源なので、ステレオ用の CH9 と CH10 にまとめて入れると、1本のフェーダーで左右をいっしょに扱える。多くのキーボードの出力はアンバランスのフォーン端子なので、ここでは TSケーブルを使っている。出力は役割で分ける。MAIN OUTPUT は客席(ここではスタジオ全体)に向けたメインのスピーカー用。AUX OUT は、各チャンネルのつまみで『モニターにどれだけ送るか』を別に決められる出力で、ボーカリストが自分の声を聴きやすいバランスを、メインとは別に作れる。ドラマーはドラムの生音が大きく、スピーカーのモニターでは聴き取りにくいので、ヘッドホンで返すのが現実的。録音したデータは、SDカードからパソコンへ移すほか、USB でパソコンにつないでインターフェースとして直接録ることもできる。",
       },
     },
+    {
+      id: "v_accordion_fr8x_di_midi",
+      order: 205,
+      title: "電子アコーディオンを2系統でPAへ送り、MIDIで外部音源も鳴らす(Roland FR-8x + Radial ProD2 + INTEGRA-7)",
+      category: "配線問題",
+      hook: "バンドに電子アコーディオンのRoland FR-8xが加わった。右手の鍵盤(トレブル)と左手のボタン(ベース)の音を別々の出力から出せるので、ミキサーでも別のチャンネルに分けたい。さらにMIDIで外部の音源モジュールを鳴らし、ストリングスを重ねる。DIボックスを使って、ステージの配線を組もう。",
+      patch: {
+        scenario:
+          "会場は、小さなライブバー。ミキサー「Yamaha MG12XU」はステージ横に置いてある。アコーディオン奏者は「Roland FR-8x」(=本物のアコーディオンのように蛇腹を動かして弾く、音源を内蔵した電子アコーディオン)を使う。FR-8x の OUTPUT L/MONO(Treble)と R/MONO(Bass)は、アンバランスのフォーン端子。設定で、右手の鍵盤の音を L に、左手のベース・ボタンの音を R に分けて出す。2本の出力は、ステレオDI「Radial ProD2」の CH1 INPUT と CH2 INPUT へ TSケーブルでつなぎ、ProD2 の CH1 OUTPUT と CH2 OUTPUT(XLR)から、ミキサーの CH1 と CH2 のマイク入力へ XLRケーブルでつなぐ。さらに FR-8x の MIDI OUT から、音源モジュール「Roland INTEGRA-7」の MIDI IN へ MIDIケーブルでつなぎ、INTEGRA-7 の OUTPUT L と R(TRS、バランス)を、ミキサーのステレオチャンネル CH9/10 の LINE IN L と R へ TRSケーブルでつなぐ。FR-8x の本体スピーカーは、メニューでオフにしておく。電源の配線は省略する。",
+        equipment: [
+          {
+            id: "fr8x",
+            label: "Roland FR-8x(V-Accordion)",
+            icon: "FR-8x",
+            ports: [
+              { id: "outL", label: "OUTPUT L/MONO (Treble)", type: "ts", dir: "out" },
+              { id: "outR", label: "OUTPUT R/MONO (Bass)", type: "ts", dir: "out" },
+              { id: "midiOut", label: "MIDI OUT", type: "midi", dir: "out" },
+            ],
+          },
+          {
+            id: "di",
+            label: "Radial ProD2(ステレオDI)",
+            icon: "ProD2",
+            ports: [
+              { id: "in1", label: "CH1 INPUT (1/4\")", type: "ts", dir: "in" },
+              { id: "in2", label: "CH2 INPUT (1/4\")", type: "ts", dir: "in" },
+              { id: "xlr1", label: "CH1 OUTPUT (XLR)", type: "xlr", dir: "out" },
+              { id: "xlr2", label: "CH2 OUTPUT (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          {
+            id: "module",
+            label: "Roland INTEGRA-7(音源モジュール)",
+            icon: "INTGR7",
+            ports: [
+              { id: "midiIn", label: "MIDI IN", type: "midi", dir: "in" },
+              { id: "outL", label: "OUTPUT L (TRS)", type: "trs", dir: "out" },
+              { id: "outR", label: "OUTPUT R (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+          {
+            id: "mixer",
+            label: "Yamaha MG12XU(ミキサー)",
+            icon: "MG12XU",
+            ports: [
+              { id: "ch1", label: "CH1 MIC (XLR)", type: "xlr", dir: "in" },
+              { id: "ch2", label: "CH2 MIC (XLR)", type: "xlr", dir: "in" },
+              { id: "ch9L", label: "CH9/10 LINE IN L", type: "trs", dir: "in" },
+              { id: "ch9R", label: "CH9/10 LINE IN R", type: "trs", dir: "in" },
+            ],
+          },
+        ],
+        cablePalette: ["ts", "trs", "xlr", "midi", "usb", "speaker"],
+        correctConnections: [
+          { from: "fr8x.outL", to: "di.in1", cable: "ts" },
+          { from: "fr8x.outR", to: "di.in2", cable: "ts" },
+          { from: "di.xlr1", to: "mixer.ch1", cable: "xlr" },
+          { from: "di.xlr2", to: "mixer.ch2", cable: "xlr" },
+          { from: "fr8x.midiOut", to: "module.midiIn", cable: "midi" },
+          { from: "module.outL", to: "mixer.ch9L", cable: "trs" },
+          { from: "module.outR", to: "mixer.ch9R", cable: "trs" },
+        ],
+        explain:
+          "アコーディオンは、右手で弾く鍵盤側(トレブル=高い音域のメロディー)と、左手で押すボタン側(ベース=低音と伴奏の和音)で、役割がはっきり分かれた楽器。Roland FR-8x の仕様では、2つの出力が『L/Mono(Treble)』『R/Mono(Bass)』と表記されていて、右手と左手の音を別々に取り出せる。これをミキサーの別のチャンネルに分けて受けると、右手のメロディーだけ少し大きくする、左手の低音だけEQで整理してバンドのベースとぶつからないようにする、といった調整がPA側でできる。1本だけ挿した場合は、まとめたモノラルの音が出る(L/MONO という表記はその意味)。出力はアンバランスのフォーン端子なので、ステージからミキサーまでの距離が長いと雑音を拾いやすい。そこでステレオDI(=アンバランスの楽器の信号を、雑音に強いバランスのマイクレベル信号に変える箱)の Radial ProD2 を間に入れ、XLRケーブルでミキサーのマイク入力に送る。今回はミキサーがすぐ横にあるが、大きな会場でステージボックスを通す場合も、同じ配線のまま対応できる。MIDI OUT からは、弾いた鍵盤やボタンの情報(=音そのものではなく、どの音をどの強さで弾いたかというデータ)が出るので、INTEGRA-7 のような外部の音源モジュールを鳴らして、ストリングスやブラスを重ねられる。音源モジュールからの音声は別のケーブルでミキサーへ戻す必要があり、MIDIケーブルだけでは音は出ない点に注意。INTEGRA-7 の出力はバランスのTRSなので、そのままTRSケーブルでミキサーのライン入力へつなげる。最後に、本体のスピーカーはメニューでオフにできる。PAから音を出すときにオンのままだと、本体の音がボーカルマイクなどに回り込み、音がにごったり、ハウリングの原因になったりするので、本番前に確認しておこう。",
+      },
+    },
   ],
 };
