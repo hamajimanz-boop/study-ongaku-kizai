@@ -9850,5 +9850,62 @@ window.COURSES["gear_patch_practice"] = {
           "Radial HotShot ABo は、1本のマイクの信号を、足元のスイッチで OUTPUT A か OUTPUT B のどちらか片方へ送る箱。電源のいらない(パッシブの)機材で、スイッチを踏むたびに行き先が切り替わり、手を離してもその状態が保たれる(ラッチ式)。ふだんは A にしておけば、歌は客席のミキサーへ届き、モニター卓にも分けて届く。曲間にリーダーがスイッチを踏んで B に切り替えると、声はモニター卓のトーク専用チャンネルだけに届き、客席のスピーカーからは流れない。モニターエンジニアは、そのチャンネルを自分のヘッドホンだけに返しておけば、ステージからの指示をこっそり受け取れる。大事なのは、B に切り替えている間は A に声が出ないということ。しゃべり終わったら A に戻し忘れると、次の曲の歌が客席に出ない事故になるので、リハーサルで切り替えの動作と、戻し忘れたときの合図をバンドとPAで決めておこう。メーカーの資料では、出力のレベルを下げるパッド(=信号を一定量小さくするスイッチ)や、OUTPUT B 側のアース(=電気の逃げ道)を切り離すグラウンドリフトのスイッチも付いているとされる。客席側とステージ袖側で電源の系統が違い、ブーンというハムノイズが出るときは、グラウンドリフトを試すとよい。同じ考え方で、エンジニア自身が使うトークバックマイクを、ステージのスピーカー用とインカム用に切り替える使い方もある。なお、コンデンサーマイクに切り替えスイッチを挟む場合は、ファンタム電源(=ミキサーからマイクに送る電気)がどちらの出力側から届くかによって、切り替えたときに電源が途切れることがあるので、ダイナミックマイクの SM58 のほうが扱いやすい。",
       },
     },
+    {
+      id: "iridium_amp_ir_stereo_direct",
+      order: 209,
+      title: "ペダル型のアンプ・シミュレーターで、アンプもマイクも使わずにギターをステレオで録る(Strymon Iridium + Scarlett 2i2)",
+      category: "配線問題",
+      hook: "マンションなので、ギターアンプを大きな音で鳴らしてマイクで録ることはできない。足元に置く小さな箱が、アンプとスピーカーの響きまで作ってくれるなら、そのままインターフェースへ線でつなげばいい。ステレオの出力と、響きのデータを読み込むためのUSBもつないで、配線を組もう。",
+      patch: {
+        scenario:
+          "あなたは自宅で作曲するギタリスト。エレキギター「Fender Player II Stratocaster」の出力を、TSケーブルで、ペダル型のアンプ・シミュレーター(=アンプとスピーカーの音をデジタルで再現する機材)「Strymon Iridium」の IN へつなぐ。Iridium の裏にある入力切り替えスイッチは MONO にしておく。Iridium の OUT L と OUT R(フォーン)は、オーディオインターフェース「Focusrite Scarlett 2i2(4th Gen)」の INPUT 1 と INPUT 2(どちらも LINE に設定)へ、TSケーブルでつなぐ。Iridium の USB 端子は、スピーカーの響きのデータ(IR)をパソコンから読み込むために、Mac の USB 端子へつなぐ。Scarlett の USB-C も Mac へ。モニターは、Scarlett の PHONES に挿したヘッドホン「Audio-Technica ATH-M50x」で聴く。Iridium と Scarlett の電源の配線は省略する。",
+        equipment: [
+          { id: "guitar", label: "Fender Player II Stratocaster", icon: "Strat", ports: [{ id: "out", label: "OUTPUT JACK", type: "ts", dir: "out" }] },
+          {
+            id: "iridium",
+            label: "Strymon Iridium(アンプ・シミュレーター)",
+            icon: "Iridium",
+            ports: [
+              { id: "in", label: "IN (MONOに設定)", type: "ts", dir: "in" },
+              { id: "outL", label: "OUT L", type: "ts", dir: "out" },
+              { id: "outR", label: "OUT R", type: "ts", dir: "out" },
+              { id: "usb", label: "USB (IRの読み込み用)", type: "usb", dir: "out" },
+            ],
+          },
+          {
+            id: "scarlett",
+            label: "Focusrite Scarlett 2i2(4th Gen)",
+            icon: "2i2",
+            ports: [
+              { id: "in1", label: "INPUT 1 (LINE)", type: "ts", dir: "in" },
+              { id: "in2", label: "INPUT 2 (LINE)", type: "ts", dir: "in" },
+              { id: "hp", label: "PHONES OUT", type: "trs", dir: "out" },
+              { id: "usb", label: "USB-C", type: "usb", dir: "out" },
+            ],
+          },
+          {
+            id: "mac",
+            label: "Mac mini(DAW + Strymon Impulse Manager)",
+            icon: "Mac",
+            ports: [
+              { id: "usb1", label: "USB 1", type: "usb", dir: "in" },
+              { id: "usb2", label: "USB 2", type: "usb", dir: "in" },
+            ],
+          },
+          { id: "headphones", label: "Audio-Technica ATH-M50x", icon: "M50x", ports: [{ id: "in", label: "φ6.3 プラグ", type: "trs", dir: "in" }] },
+        ],
+        cablePalette: ["ts", "trs", "xlr", "usb", "midi", "speaker"],
+        correctConnections: [
+          { from: "guitar.out", to: "iridium.in", cable: "ts" },
+          { from: "iridium.outL", to: "scarlett.in1", cable: "ts" },
+          { from: "iridium.outR", to: "scarlett.in2", cable: "ts" },
+          { from: "iridium.usb", to: "mac.usb1", cable: "usb" },
+          { from: "scarlett.usb", to: "mac.usb2", cable: "usb" },
+          { from: "scarlett.hp", to: "headphones.in", cable: "trs" },
+        ],
+        explain:
+          "ふつうのギターの録音は、アンプを鳴らし、スピーカーの前にマイクを立てて録る。Strymon Iridium は、そのアンプの音色と、スピーカーとマイクで録ったときの響きの両方を、ペダルの中で作ってしまう機材。スピーカーの響きは IR(インパルス・レスポンス=実際のスピーカーとマイクで測った『響き方の記録データ』)という仕組みで再現している。そのため出力は、マイクで録ったあとのような音になっていて、インターフェースのライン入力に直接つなげば、大きな音を出さずに完成形に近いギターの音が録れる。ここで注意したいのは、インターフェースの入力を INST(=ギターを直接挿すための楽器用の設定)ではなく LINE にすること。Iridium の出力は、ギター本体の弱い信号ではなく、機材を通って大きくなったライン信号なので、楽器用の設定のままだと音が大きすぎて割れることがある。逆に、ギター本体は Iridium の IN へ挿す。Iridium の入力切り替えは、ギターのようにモノラルの楽器なら MONO に。STEREO は、ステレオで出てくる機材(ステレオのエフェクターなど)を前に置くときの設定。出力の OUT L と OUT R を2本とも使うと、Iridium の中の部屋の響き(ルームリバーブ)が左右に広がって録れる。1本だけ使う場合は OUT L からモノラルで録れる。USB は音を送るためのものではなく、パソコンのアプリ(Strymon Impulse Manager)から、自分で選んだスピーカーの響きのデータを Iridium に読み込むための線。ここを音の録音用だと思って、インターフェースの代わりにしようとしても録音はできないので注意しよう。",
+      },
+    },
   ],
 };
