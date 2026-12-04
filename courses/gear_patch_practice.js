@@ -9907,5 +9907,49 @@ window.COURSES["gear_patch_practice"] = {
           "ふつうのギターの録音は、アンプを鳴らし、スピーカーの前にマイクを立てて録る。Strymon Iridium は、そのアンプの音色と、スピーカーとマイクで録ったときの響きの両方を、ペダルの中で作ってしまう機材。スピーカーの響きは IR(インパルス・レスポンス=実際のスピーカーとマイクで測った『響き方の記録データ』)という仕組みで再現している。そのため出力は、マイクで録ったあとのような音になっていて、インターフェースのライン入力に直接つなげば、大きな音を出さずに完成形に近いギターの音が録れる。ここで注意したいのは、インターフェースの入力を INST(=ギターを直接挿すための楽器用の設定)ではなく LINE にすること。Iridium の出力は、ギター本体の弱い信号ではなく、機材を通って大きくなったライン信号なので、楽器用の設定のままだと音が大きすぎて割れることがある。逆に、ギター本体は Iridium の IN へ挿す。Iridium の入力切り替えは、ギターのようにモノラルの楽器なら MONO に。STEREO は、ステレオで出てくる機材(ステレオのエフェクターなど)を前に置くときの設定。出力の OUT L と OUT R を2本とも使うと、Iridium の中の部屋の響き(ルームリバーブ)が左右に広がって録れる。1本だけ使う場合は OUT L からモノラルで録れる。USB は、パソコンのアプリ(Strymon Impulse Manager)から、自分で選んだスピーカーの響きのデータを Iridium に読み込んだり、本体のソフトを更新したりするための線。メーカーの説明では、録音はアナログの出力からインターフェースへつなぐ形が案内されているので、USB をインターフェースの代わりにするものだと思い込まないようにしよう。",
       },
     },
+    {
+      id: "ua6176_split_mode_pre_and_comp",
+      order: 210,
+      title: "チャンネルストリップのマイクプリとコンプを切り離し、別々の仕事をさせる(Universal Audio 6176 の SPLIT + Apollo x8)",
+      category: "配線問題",
+      hook: "Universal Audio 6176 は、真空管のマイクプリ(610)と、名機1176のコンプを1台にまとめた機材。ふだんは中でつながっているが、正面のスイッチを SPLIT にすると、2台の別々の機材として使える。歌はマイクプリだけで素直に録り、同時にコンプは、DAWの中のベースにかける外部エフェクトとして働かせよう。",
+      patch: {
+        scenario:
+          "あなたは自宅スタジオでボーカルを録りながら、すでに録ってあるベースのトラックにも、本物の1176をかけたいと考えている。チャンネルストリップ(=マイクプリ・コンプなどを1台にまとめた機材)「Universal Audio 6176」の正面の JOIN/SPLIT スイッチを SPLIT にして、マイクプリ(610)の部分と、コンプ(1176)の部分を切り離す。ボーカルマイク「Neumann TLM 103」は XLRケーブルで 6176 背面の MIC INPUT へ。610 の LINE OUTPUT(XLR)から、オーディオインターフェース「Universal Audio Apollo x8」背面の LINE IN 5 へつなぐ。Apollo x8 の LINE OUT 3 からは、DAW のベースの音を 6176 の 1176 LINE INPUT(XLR)へ送り、1176 の OUTPUT(XLR)を Apollo x8 の LINE IN 6 へ戻す。6176 と Apollo の間は、片側が XLR、もう片側がフォーン(TRS)のバランスケーブルを使う(パレットでは『TRSフォーン(バランス)』を選ぶ)。Apollo x8 は Thunderbolt で Mac Studio へつなぐ(この配線は済んでいる)。電源の配線は省略する。",
+        equipment: [
+          { id: "mic", label: "Neumann TLM 103(ボーカルマイク)", icon: "TLM103", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          {
+            id: "ua6176",
+            label: "Universal Audio 6176(SPLITに設定)",
+            icon: "6176",
+            ports: [
+              { id: "micIn", label: "610 MIC INPUT (XLR)", type: "xlr", dir: "in" },
+              { id: "preOut", label: "610 LINE OUTPUT (XLR)", type: "xlr", dir: "out" },
+              { id: "compIn", label: "1176 LINE INPUT (XLR)", type: "xlr", dir: "in" },
+              { id: "compOut", label: "1176 OUTPUT (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          {
+            id: "apollo",
+            label: "Universal Audio Apollo x8(オーディオインターフェース)",
+            icon: "x8",
+            ports: [
+              { id: "lineIn5", label: "LINE IN 5 (TRS)", type: "trs", dir: "in" },
+              { id: "lineIn6", label: "LINE IN 6 (TRS)", type: "trs", dir: "in" },
+              { id: "lineOut3", label: "LINE OUT 3 (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+        ],
+        cablePalette: ["xlr", "trs", "ts", "usb", "speaker"],
+        correctConnections: [
+          { from: "mic.out", to: "ua6176.micIn", cable: "xlr" },
+          { from: "ua6176.preOut", to: "apollo.lineIn5", cable: "trs" },
+          { from: "apollo.lineOut3", to: "ua6176.compIn", cable: "trs" },
+          { from: "ua6176.compOut", to: "apollo.lineIn6", cable: "trs" },
+        ],
+        explain:
+          "6176 は、真空管マイクプリの 610 と、FET(=トランジスタの一種)のコンプ 1176LN を2Uのケースにまとめた機材。JOIN にすると、マイクプリの出力が中でコンプの入力につながり、『マイク→プリ→コンプ』の1本のチェーンになる。SPLIT にすると中のつながりが切れ、背面にある、それぞれの入力と出力を使って、2台の独立した機材として扱える。今回のように、歌は後からコンプのかけ方を変えられるよう、マイクプリだけで録っておき(=かけ録りしない)、コンプは別の仕事に回す、という使い分けができるのが SPLIT の利点。ここでの最大の注意点は、Apollo x8 の入力の選び方。610 の出力はすでにマイクプリで大きくしたライン信号なので、Apollo のマイクプリが入る CH1〜4 のマイク入力に挿すと、2回増幅して音が割れたり、雑音が増えたりする。メーカーの説明書では、x8 の背面の LINE IN 5〜8 はバランスのフォーン端子で、マイクプリを通らないライン入力とされているので、こちらを使う。1176 は、DAW から見ると外部エフェクト(ハードウェア・インサート)になる。DAW の『I/O』のような外部機材用のプラグインで、ベースのトラックの音を LINE OUT 3 から送り、LINE IN 6 で受け取るよう設定する。外に出て戻ってくるまでには、ごくわずかな時間の遅れ(レイテンシー)が生じるので、そのプラグインの遅れの測定機能で補正しておくと、ほかのトラックとタイミングがずれない。最後に、6176 の端子は XLR、Apollo の端子はフォーンと、形が違う。どちらもバランス接続なので、片側が XLR、もう片側が TRS のケーブルを使えば、雑音に強いまま形の違いを橋渡しできる。TS(モノラル・アンバランス)の変換を使うと、バランスの利点が失われるので注意しよう。",
+      },
+    },
   ],
 };
