@@ -10112,5 +10112,44 @@ window.COURSES["gear_patch_practice"] = {
           "電子ドラムの音源モジュールの多くには、外の音を取り込んで、ドラムの音と混ぜてヘッドホンや出力へ送る入力が付いている。Roland の仕様表では、TD-17 の MIX IN はステレオミニの端子で、ヘッドホンの PHONES もステレオミニ、MASTER OUTPUT は L/MONO と R の2つのフォーン端子とされている。スマホの音を MIX IN に入れれば、ドラムと曲が1つのヘッドホンにまとまり、スピーカーを鳴らさずに、夜でも曲に合わせて練習できる。ケーブルは、両端がステレオミニ(3極・TRS)のものを使う。スマホのイヤホン端子は、イヤホンマイク用に4極(TRRS)になっているが、マイクを使わずに音を出すだけなら、3極のステレオミニのプラグを挿しても左右の音は出る。4極どうしのケーブルを挿すと、機種によっては左右の音が正しく出ないことがあるので、ここでは3極を選ぶのが確実。イヤホン端子のない iPhone などは、USB-C(または Lightning)からイヤホン端子への変換アダプターを使う。仕様表では TD-17 は Bluetooth のオーディオ受信にも対応している(廉価版の TD-17-L は非対応)とされ、ケーブルなしで曲を流すこともできる。曲の音量はスマホ側で調整し、ドラムとのバランスを取ろう。スマホの音量を最大にすると音が歪むことがあるので、8割くらいにして、足りなければモジュール側で調整する。USB COMPUTER 端子は、パソコンとつなぐと MIDI と音声の両方をやりとりできる端子。仕様表の注記では、音声をやりとりするには専用のドライバーを入れ、モジュールの設定を切り替える必要があるとされているので、録音の前に説明書の手順で準備しておこう。MASTER OUTPUT は、アンプやミキサーにつないで外のスピーカーで鳴らすときの出口。ヘッドホンで練習するだけなら使わない。最後に、電子ドラムでいちばん近所に響くのは、音ではなく、キックペダルを踏む振動。防振マットや、テニスボールを使った台などで、床に伝わる振動を減らす対策もあわせて考えよう。",
       },
     },
+    {
+      id: "gomixer_prox_smartphone_hikigatari",
+      order: 215,
+      title: "スマートフォンで弾き語り動画を撮る。歌とギターをスマホ用の小さなミキサーでまとめる(Roland GO:MIXER PRO-X)",
+      category: "配線問題",
+      hook: "SNSに弾き語り動画を上げたい。スマホの内蔵マイクで撮ると、部屋の響きばかりが入り、歌とギターのバランスも取れない。マイクとギターの音を手のひらサイズのミキサーでまとめ、デジタルのままスマホのカメラアプリへ送るよう配線しよう。",
+      patch: {
+        scenario:
+          "あなたは自宅で、エレアコ(=ピックアップとプリアンプを内蔵したアコースティックギター)「Yamaha APX600」を弾きながら歌う動画を、スマートフォン「iPhone 15」(USB-C端子)で撮る。歌はダイナミックマイク「Shure SM58」で拾い、XLRケーブルでスマホ用オーディオミキサー「Roland GO:MIXER PRO-X」の MIC 端子(XLR/フォーンのコンボ)へ。ギターはTSのシールドで GUITAR/BASS 端子へ。GO:MIXER PRO-X の USB 端子(micro-B)と iPhone 15 を、付属の USB-C ↔ micro-B ケーブルでつなぎ、デジタルのまま音を送る。自分の歌とギターの聞こえ方を確かめるため、ヘッドホン「Audio-Technica ATH-M20x」を HEADPHONE 端子(ステレオミニ)へつなぐ。LINE IN 1・2 と、アナログ接続用の SMARTPHONE IN/OUT 端子は今回は使わない。",
+        equipment: [
+          { id: "mic", label: "Shure SM58(ダイナミックマイク)", icon: "SM58", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          { id: "gtr", label: "Yamaha APX600(エレアコ)", icon: "APX", ports: [{ id: "out", label: "OUTPUT (フォーン)", type: "ts", dir: "out" }] },
+          {
+            id: "gomixer",
+            label: "Roland GO:MIXER PRO-X",
+            icon: "GO:MIX",
+            ports: [
+              { id: "micIn", label: "MIC (XLR/フォーン コンボ)", type: "xlr", dir: "in" },
+              { id: "gtrIn", label: "GUITAR/BASS (フォーン・Hi-Z)", type: "ts", dir: "in" },
+              { id: "lineIn1", label: "LINE IN 1 (ステレオミニ)", type: "trs", dir: "in" },
+              { id: "phoneAnalog", label: "SMARTPHONE IN/OUT (4極ミニ)", type: "trrs", dir: "out" },
+              { id: "usb", label: "USB (micro-B・スマホ接続)", type: "usb", dir: "out" },
+              { id: "hpOut", label: "HEADPHONE (ステレオミニ)", type: "trs", dir: "out" },
+            ],
+          },
+          { id: "phone", label: "iPhone 15", icon: "iPhone", ports: [{ id: "usbc", label: "USB-C", type: "usb", dir: "in" }] },
+          { id: "hp", label: "Audio-Technica ATH-M20x", icon: "M20x", ports: [{ id: "in", label: "ステレオミニ IN", type: "trs", dir: "in" }] },
+        ],
+        cablePalette: ["xlr", "ts", "trs", "trrs", "usb", "rca"],
+        correctConnections: [
+          { from: "mic.out", to: "gomixer.micIn", cable: "xlr" },
+          { from: "gtr.out", to: "gomixer.gtrIn", cable: "ts" },
+          { from: "gomixer.usb", to: "phone.usbc", cable: "usb" },
+          { from: "gomixer.hpOut", to: "hp.in", cable: "trs" },
+        ],
+        explain:
+          "GO:MIXER PRO-X は、スマートフォンにつないで使う、手のひらサイズのオーディオミキサー。Roland の仕様表では、マイク用の XLR/フォーンのコンボ端子(48V のファンタム電源付き)、ギターやベースを直接挿せるハイ・インピーダンス(Hi-Z)対応の GUITAR/BASS 端子、ステレオミニの LINE IN が2つ、ヘッドホン端子などを備えている。それぞれの音量をつまみで調整して1つのステレオの音にまとめ、スマホのカメラアプリや配信アプリへ送る、という使い方をする。スマホとのつなぎ方は2通りある。1つは USB 端子を使うデジタル接続で、メーカーの説明では、USB-C または Lightning の端子を持つ機種とつなげるとされる。もう1つは、SMARTPHONE IN/OUT 端子と4極(TRRS)のケーブルを使うアナログ接続で、イヤホン端子のある古いスマホでも使える。iPhone 15 は USB-C 端子なので、付属の USB-C ↔ micro-B ケーブルを使うデジタル接続が素直。アナログ接続より雑音が入りにくく、音量の扱いも安定しやすい。ギターは、ピックアップの信号を受けるのに向いた GUITAR/BASS 端子へ。APX600 はプリアンプを内蔵したアクティブのギターなので、音が大きすぎて歪むときは、本体の PAD スイッチ(=入力の大きさを下げるスイッチ)をオンにする。SM58 はダイナミックマイクなので、ファンタム電源のスイッチはオフでよい。コンデンサーマイクに替えるときだけオンにしよう。ヘッドホン端子は、仕様表ではマイク付きヘッドセットも挿せる4極(CTIA 規格)のステレオミニとされているが、ふつうの3極のヘッドホンもそのまま使える。撮影の前に、ヘッドホンで歌とギターのバランスを確認し、実際に短く撮って再生してみると、音が小さすぎる・割れているといった失敗に気づける。最後に、動画を撮影するアプリによっては、外部の音声入力ではなく内蔵マイクを使ってしまうものがある。撮った映像の音が部屋の響きばかりなら、アプリの設定や、外部入力に対応したアプリを選んでいるかを確認しよう。",
+      },
+    },
   ],
 };
