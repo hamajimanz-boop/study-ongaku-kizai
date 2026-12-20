@@ -10455,5 +10455,55 @@ window.COURSES["gear_patch_practice"] = {
           "エレキギターのピックアップは、とても高いインピーダンス(=信号の出口の『抵抗』のようなもの)で、弱い信号を出す。この信号を、ふつうのシールドケーブルで長く引き回すと、ケーブルが長くなるほど高い音が削られて、こもった音になる。さらに、アンバランス(=芯線1本と、まわりの網線でできた)のケーブルは雑音を拾いやすい。15メートルのシールドケーブルを床に這わせると、『ジー』という雑音も増える。Radial SGI は、この問題を解決するための2つ1組の箱。送信機の SGI-TX が、ギターの弱い信号を受け取って、長い距離に強いバランスの信号に変え、ふつうのマイクケーブル(XLR)で送り出す。メーカーや販売店の資料では、最大で約 100 メートル(300 フィート)まで送れるとされる。受信機の SGI-RX が、それを再びギターアンプ向けの信号に戻して、アンプに渡す。メーカーの資料では、電気を使うのは送信機の TX だけで、受信機の RX は電源の要らないパッシブの回路とされる。TX には付属の 15V の AC アダプターをつなぐ(新しい版では、エフェクターボード用の 9〜15V の電源でも動くとされる)。TX には『DRAG』というつまみもある。ギターをアンプに直接つないだときの、少しまろやかな音の感じを再現するため、ピックアップに負荷をかける回路で、つまみを回して、直接つないだときに近い音に合わせる。また、SGI にはグラウンドリフト(=アース線の経路を切り離す)スイッチがあり、コントロールルームとブースの電源の違いで『ブーン』というハムノイズが出たときに使う。配線の順番は『ギター → TX → マイクケーブル → RX → アンプ』。TX の出力はマイクケーブルと同じ XLR なので、スタジオの壁の差し込み口(タイライン)を通して送ることもできる。ここで1つ注意。RX の出力や SGI の XLR を、オーディオインターフェースやミキサーのマイク入力と取り違えないこと。SGI はアンプへギターの信号を届けるための道具で、録音のための DI ではない。録音には、アンプの前に立てた SM57 の音を、別のマイクケーブルでインターフェースに戻して使う。ワウやファズなど、ギターに近いところでつなぎたいエフェクターがあれば、ギターと TX の間(コントロールルーム側)に入れると、ギタリストが自分の足元で操作できる。",
       },
     },
+    {
+      id: "self_powered_usb_hub_midi_controllers",
+      order: 222,
+      title: "MIDIコントローラー3台が、ときどき認識されなくなる。ACアダプター付きのUSBハブで電気を足す(Anker A7505 + Launchpad X + nanoKONTROL2 + MiniLab 3)",
+      category: "配線問題",
+      hook: "MacBook Air に USB 端子が足りないので、安い USB ハブにMIDIコントローラーを3台つないだら、パッドが暗くなったり、急に認識されなくなったりする。原因は電気の不足。ACアダプターから電気をもらうセルフパワーのハブに替えて、オーディオインターフェースはパソコンに直接つなぐ配線にしよう。",
+      patch: {
+        scenario:
+          "MacBook Air(USB-C 端子が2つ)で Ableton Live を使う。つなぎたいのは、パッドのコントローラー「Novation Launchpad X」、フェーダーとつまみのコントローラー「Korg nanoKONTROL2」、25鍵のキーボード「Arturia MiniLab 3」の3台(どれも USB の電気だけで動くバスパワー)と、オーディオインターフェース「Focusrite Scarlett 2i2(第4世代)」。3台のコントローラーは、ACアダプター付きの7ポート USB ハブ「Anker A7505」にまとめ、ハブの親機側のケーブルを Mac の USB-C 端子1へ(USB-C 変換アダプター経由)。Scarlett 2i2 は、ハブを通さず Mac の USB-C 端子2へ直接つなぐ。ハブの AC アダプターは電源タップへ挿す。",
+        equipment: [
+          {
+            id: "mac",
+            label: "MacBook Air",
+            icon: "MacBk",
+            ports: [
+              { id: "usbc1", label: "USB-C 1", type: "usb", dir: "in" },
+              { id: "usbc2", label: "USB-C 2", type: "usb", dir: "in" },
+            ],
+          },
+          {
+            id: "hub",
+            label: "Anker A7505(7ポート USB ハブ・12V ACアダプター付き)",
+            icon: "Hub",
+            ports: [
+              { id: "up", label: "親機側 USB (パソコンへ)", type: "usb", dir: "out" },
+              { id: "p1", label: "USB PORT 1", type: "usb", dir: "in" },
+              { id: "p2", label: "USB PORT 2", type: "usb", dir: "in" },
+              { id: "p3", label: "USB PORT 3", type: "usb", dir: "in" },
+              { id: "dc", label: "DC IN (12V)", type: "power", dir: "in" },
+            ],
+          },
+          { id: "tap", label: "電源タップ(ACアダプターを挿す)", icon: "Tap", ports: [{ id: "out", label: "AC OUT (ACアダプター)", type: "power", dir: "out" }] },
+          { id: "lp", label: "Novation Launchpad X", icon: "LPX", ports: [{ id: "usb", label: "USB-C", type: "usb", dir: "out" }] },
+          { id: "nano", label: "Korg nanoKONTROL2", icon: "nanoK2", ports: [{ id: "usb", label: "USB (Mini-B)", type: "usb", dir: "out" }] },
+          { id: "mini", label: "Arturia MiniLab 3", icon: "MiniLab3", ports: [{ id: "usb", label: "USB-C", type: "usb", dir: "out" }] },
+          { id: "iface", label: "Focusrite Scarlett 2i2(第4世代)", icon: "2i2", ports: [{ id: "usb", label: "USB-C", type: "usb", dir: "out" }] },
+        ],
+        cablePalette: ["usb", "midi", "power", "trs", "ethernet"],
+        correctConnections: [
+          { from: "lp.usb", to: "hub.p1", cable: "usb" },
+          { from: "nano.usb", to: "hub.p2", cable: "usb" },
+          { from: "mini.usb", to: "hub.p3", cable: "usb" },
+          { from: "hub.up", to: "mac.usbc1", cable: "usb" },
+          { from: "tap.out", to: "hub.dc", cable: "power" },
+          { from: "iface.usb", to: "mac.usbc2", cable: "usb" },
+        ],
+        explain:
+          "多くの MIDI コントローラーは、USB ケーブル1本で、データのやりとりと電気の両方をまかなう『バスパワー』で動く。USB の決まりでは、1つの端子から取り出せる電気の量に上限があり(USB 2.0 の端子で 500mA、USB 3.0 で 900mA が基本とされる)、電源を持たない『バスパワーのハブ』は、パソコンの端子1つ分の電気を、つないだ全部の機材で分け合うことになる。光るパッドがたくさんある Launchpad のようなコントローラーは、電気を多めに使う機材の代表で、Novation のマニュアルにも、明るさを低くしないと電源が入らない機器がある、という注意が書かれている。電気が足りないと、パッドが暗くなる、ときどき認識が切れる、パソコンを起動し直さないと戻らない、といった症状が出る。ライブ中にこれが起きると致命的。そこで、AC アダプターから電気をもらう『セルフパワー』のハブを使う。Anker A7505 は、12V・3A の AC アダプターが付属する7ポートのハブで、つないだ機材には、パソコンではなくアダプターから電気が届く。Native Instruments や Nektar などのメーカーも、USB ハブを使うなら電源付きのものを、と案内している。もう1つの大切なポイントは、オーディオインターフェースはハブを通さず、パソコンに直接つなぐこと。オーディオは、データが一瞬でも遅れると『プチッ』という音切れになる。ハブの中で他の機材とデータの道を分け合うより、専用の端子を1つ使う方が安定する。MIDI コントローラーのデータはとても小さいので、ハブにまとめても困ることは少ない。パレットの MIDI ケーブル(5ピン)は使わない。この3台は、USB ケーブルの中で MIDI のデータを送る『USB-MIDI』の機材なので、5ピンの MIDI ケーブルは要らない。うまく動かないときは、1台ずつパソコンに直接つないで、機材の故障なのかハブの問題なのかを切り分けよう。Mac の『システム情報』の USB の項目でも、どの機材が認識されているかを確認できる。",
+      },
+    },
   ],
 };
