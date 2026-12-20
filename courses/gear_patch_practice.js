@@ -10242,5 +10242,89 @@ window.COURSES["gear_patch_practice"] = {
           "カセットの4トラックMTR(マルチトラック・レコーダー)は、1本のカセットテープに4つのトラックを別々に録れる機材で、1980〜90年代の宅録の定番だった。取扱説明書では、424MKIII の背面の TAPE OUTPUTS は、テープの各トラックの音を、ミキサー部を通さずにそのまま取り出す端子で、1番の端子からトラック1、2番からトラック2、という対応になっているとされる。ここから4本別々に取り込めば、DAW の上で、歌だけ音量を上げる、ギターだけ EQ をかける、といったミックスのやり直しができる。逆に LINE OUT は、4つのトラックを MTR の中で混ぜた2本(ステレオ)の出力なので、ここから取り込むと、当時のミックスのバランスのまま固定されてしまう。端子は RCA(ピン)で、資料では -10dBV の民生機の音の大きさとされる。インターフェースの入力はフォーンなので、片側が RCA、もう片側がフォーンの変換ケーブルを使う。どの入力も、マイクではなくライン・レベルの信号として受けるのがポイント。4i4 の前面のコンボ端子は、フォーン側に挿せばラインの信号を受けられるが、INST(楽器用)をオンにするとギター向けの受け方になるので、オフにしておく。テープの音量はプロ機材の基準(+4dBu)より小さめなので、インターフェースのゲイン(背面の LINE IN は機種により固定)や DAW 側で、足りない分を補おう。取り込みでは、配線以外の注意点も大きい。まず、テープを録ったときと同じ速さで再生すること。424MKIII にはテープの速さの切り替えがあるので、録音時の設定と違うと、音程もテンポも変わってしまう。次に、録音時に使っていたノイズリダクション(=テープの『サー』という雑音を抑える仕組み)の設定も、録音時と同じにして再生する。設定が合っていないと、音がこもったり、逆にシャリシャリしたりする。最後に、古いテープは伸びたり切れたりしやすいので、何度も再生せず、最初の1回で4本をまとめて取り込むのが安全。4トラックを同時に録れる配線にしておく意味は、ここにもある。",
       },
     },
+    {
+      id: "ableton_link_two_laptops_lan",
+      order: 218,
+      title: "2台のノートパソコンのテンポを、MIDIケーブルではなくLANでそろえる(Ableton Link + Ableton Live 12 ×2 + Netgear GS305)",
+      category: "配線問題",
+      hook: "友だちと2人で、それぞれのノートパソコンのAbleton Liveを持ち寄ってライブをする。片方がテンポを変えても、もう片方がぴったりついてくるようにしたい。MIDIクロックのケーブルは使わず、LANケーブルとスイッチングハブでつなぐAbleton Linkの配線をしよう。",
+      patch: {
+        scenario:
+          "演奏者Aは MacBook Pro、演奏者Bは Windows のノートパソコンで、どちらも Ableton Live 12 を使う。2台のパソコンは、5ポートのスイッチングハブ「Netgear GS305」に LANケーブルでつなぎ、同じネットワークに入れる(MacBook Pro には LAN 端子がないので、USB-C の LAN アダプターを付けた状態とする)。音は、それぞれのパソコンにつないだオーディオインターフェース「Focusrite Scarlett 2i2(第4世代)」の LINE OUTPUTS L/R から、ステージのミキサー「Yamaha MG10XU」へ送る。Aの2i2は MG10XU の CH5/6、Bの2i2は CH7/8(どちらもステレオのライン入力)に入れる。電源の配線は省略する。",
+        equipment: [
+          {
+            id: "pcA",
+            label: "演奏者AのMacBook Pro(Ableton Live 12)",
+            icon: "MacBk",
+            ports: [
+              { id: "lan", label: "LAN (USB-C LANアダプター)", type: "ethernet", dir: "out" },
+              { id: "usb", label: "USB-C", type: "usb", dir: "out" },
+            ],
+          },
+          {
+            id: "pcB",
+            label: "演奏者BのWindowsノートパソコン(Ableton Live 12)",
+            icon: "PC",
+            ports: [
+              { id: "lan", label: "LAN", type: "ethernet", dir: "out" },
+              { id: "usb", label: "USB", type: "usb", dir: "out" },
+            ],
+          },
+          {
+            id: "hub",
+            label: "Netgear GS305(5ポート スイッチングハブ)",
+            icon: "GS305",
+            ports: [
+              { id: "p1", label: "PORT 1 (LAN)", type: "ethernet", dir: "in" },
+              { id: "p2", label: "PORT 2 (LAN)", type: "ethernet", dir: "in" },
+            ],
+          },
+          {
+            id: "ifA",
+            label: "Aの Focusrite Scarlett 2i2(第4世代)",
+            icon: "2i2",
+            ports: [
+              { id: "usb", label: "USB-C", type: "usb", dir: "in" },
+              { id: "outL", label: "LINE OUTPUT L (TRS)", type: "trs", dir: "out" },
+              { id: "outR", label: "LINE OUTPUT R (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+          {
+            id: "ifB",
+            label: "Bの Focusrite Scarlett 2i2(第4世代)",
+            icon: "2i2",
+            ports: [
+              { id: "usb", label: "USB-C", type: "usb", dir: "in" },
+              { id: "outL", label: "LINE OUTPUT L (TRS)", type: "trs", dir: "out" },
+              { id: "outR", label: "LINE OUTPUT R (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+          {
+            id: "mixer",
+            label: "Yamaha MG10XU(ミキサー)",
+            icon: "MG10XU",
+            ports: [
+              { id: "ch5", label: "CH5/6 LINE IN L (フォーン)", type: "trs", dir: "in" },
+              { id: "ch6", label: "CH5/6 LINE IN R (フォーン)", type: "trs", dir: "in" },
+              { id: "ch7", label: "CH7/8 LINE IN L (フォーン)", type: "trs", dir: "in" },
+              { id: "ch8", label: "CH7/8 LINE IN R (フォーン)", type: "trs", dir: "in" },
+            ],
+          },
+        ],
+        cablePalette: ["ethernet", "midi", "usb", "trs", "xlr"],
+        correctConnections: [
+          { from: "pcA.lan", to: "hub.p1", cable: "ethernet" },
+          { from: "pcB.lan", to: "hub.p2", cable: "ethernet" },
+          { from: "pcA.usb", to: "ifA.usb", cable: "usb" },
+          { from: "pcB.usb", to: "ifB.usb", cable: "usb" },
+          { from: "ifA.outL", to: "mixer.ch5", cable: "trs" },
+          { from: "ifA.outR", to: "mixer.ch6", cable: "trs" },
+          { from: "ifB.outL", to: "mixer.ch7", cable: "trs" },
+          { from: "ifB.outR", to: "mixer.ch8", cable: "trs" },
+        ],
+        explain:
+          "Ableton Link は、同じネットワークにつながった機器どうしで、テンポ(=曲の速さ)と拍の位置(フェーズ)を自動でそろえる仕組み。Ableton のマニュアルでは、パソコンが同期したい機器と同じネットワークにつながっていればよく、安定した Wi-Fi でも有線の LAN でもよいとされている。だから、2台のパソコンの間に MIDI ケーブルを渡す必要はなく、LAN ケーブルをスイッチングハブ(=LAN ケーブルを何本もつないで、1つのネットワークにまとめる箱)に挿すだけでよい。パレットの MIDI ケーブルはわざと置いた『はずれ』。MIDI クロックでの同期は、片方が親(マスター)、もう片方が子(スレーブ)という上下関係になるが、Link には親がいない。どちらかがテンポを変えると、全員のテンポが一緒に変わる。あとから参加した人も、今の拍の位置に合わせて入ってくる。設定は、両方の Live で、画面上部の『Link』ボタンをオンにするだけ。つながると、ボタンの横に、つながっている相手の数が表示される。再生と停止まで合わせたいときは、Live の設定にある『Start Stop Sync』もオンにする(オフのままだと、テンポと拍は合っても、再生ボタンはそれぞれで押すことになる)。ライブでは、会場の Wi-Fi は、お客さんのスマートフォンなどで混み合って不安定になりやすい。自分たちで持ち込んだスイッチングハブと LAN ケーブルでつなぐ方が確実なので、ここでは有線にした。なお、Ableton のヘルプでは、Link は VPN(=インターネット越しに別の場所とつなぐための仕組み)の上では動かないとされている。また、Link がそろえるのはテンポと拍だけで、音そのものは送らない。音は、これまでどおり、それぞれのオーディオインターフェースからミキサーへケーブルで送る。2i2 のライン出力は TRS(バランス)なので、ミキサーのステレオ・ライン入力へ、左右を取り違えないように挿そう。Link は Live のほかにも、対応するアプリや機材が多くあるので、iPad のアプリや対応するハードウェアを同じネットワークに入れて、一緒にテンポをそろえることもできる。",
+      },
+    },
   ],
 };
