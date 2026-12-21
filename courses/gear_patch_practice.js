@@ -10539,5 +10539,59 @@ window.COURSES["gear_patch_practice"] = {
           "ディレイは、弾いた音を少し遅らせて繰り返し、やまびこのような効果を作るエフェクター。繰り返しの間隔(ディレイ・タイム)を曲のテンポに合わせると、音がリズムに溶け込んで気持ちよく響く。例えばテンポ120の曲なら、4分音符1つ分は 60 ÷ 120 = 0.5 秒(500ms)。曲が変わるたびにこれをつまみで合わせるのは大変なので、拍に合わせて足でスイッチを何回か叩き、その間隔をディレイ・タイムにする『タップテンポ』を使う。Boss のマニュアルでは、DD-8 は本体のペダルスイッチではテンポを入力できず、TEMPO/EXP 端子に外付けのフットスイッチ(FS-5U、FS-6、FS-7)をつないで入力するとされている。FS-7 のように2つのスイッチを持つものは、1本のケーブルで2つのスイッチの信号を送るため、先端(チップ)とその根元の輪(リング)が別々の線になったステレオ(TRS)のケーブルを使う。ふつうのモノラル(TS)のギター用ケーブルでは、片方のスイッチの信号しか届かない。マニュアルでは、FS-6 や FS-7 を使う場合、テンポの入力は B のスイッチで行うとされ、もう片方のスイッチは、ルーパー(=弾いたフレーズを録音して繰り返す機能)の操作などに使える。また、FS-7 側のモードや極性(=踏んだときに電気がつながるか切れるか)のスイッチを、マニュアルどおりに合わせる必要がある。合っていないと、踏んでいないのに踏んだと判断されたり、反応しなかったりする。なお、日本語版のマニュアルでは、抵抗入りのケーブル(音量を下げるためのもの)は使わないよう注意されている。ギターから DD-8 へ、DD-8 からアンプへは、ふつうのギター用ケーブルでつなぐ。DD-8 はステレオの入出力を持つが、アンプが1台なら『A/MONO』の端子だけを使えばよい。タップテンポは、曲の頭の1小節で、4分音符に合わせて2〜4回踏むのが基本。踏む回数が少なすぎると間隔が安定しないので、バンドのドラマーのカウントに合わせて踏む練習をしておこう。",
       },
     },
+    {
+      id: "voco_loco_vocal_guitar_pedals",
+      order: 224,
+      title: "歌に、ギター用のペダルで歪みとディレイをかける(Radial Voco-Loco + Boss DS-1 + DD-8)",
+      category: "配線問題",
+      hook: "サビだけ、歌をラジオのように歪ませて、やまびこも付けたい。手元にはギター用のペダルがある。でも、マイクのケーブルはペダルの端子に挿さらないし、変換プラグで無理につないでも、音が小さすぎたり雑音が増えたりする。マイクとペダルの間を取り持つ専用機『Radial Voco-Loco』を使って、足元で歌のエフェクトを切り替える配線をしよう。",
+      patch: {
+        scenario:
+          "ボーカルマイク「Shure Beta 58A」を、「Radial Voco-Loco」の MIC INPUT へ XLR でつなぐ。Voco-Loco の SEND から、歪みのペダル「Boss DS-1」、ディレイ(=やまびこのように音を繰り返すエフェクター)「Boss DD-8」の順に通し、DD-8 の OUTPUT A/MONO から Voco-Loco の RECEIVE へ戻す。Voco-Loco の LINE OUTPUT から、会場のミキサー「Yamaha MG10XU」のチャンネル1の MIC 入力へ XLR で送る。電源の配線は省略する。",
+        equipment: [
+          { id: "mic", label: "Shure Beta 58A(ボーカルマイク)", icon: "β58A", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          {
+            id: "voco",
+            label: "Radial Voco-Loco(マイク用エフェクト・スイッチャー)",
+            icon: "Voco",
+            ports: [
+              { id: "mic", label: "MIC INPUT (XLR)", type: "xlr", dir: "in" },
+              { id: "send", label: "SEND (フォーン)", type: "ts", dir: "out" },
+              { id: "recv", label: "RECEIVE (フォーン)", type: "ts", dir: "in" },
+              { id: "out", label: "LINE OUTPUT (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          {
+            id: "ds1",
+            label: "Boss DS-1(ディストーション)",
+            icon: "DS-1",
+            ports: [
+              { id: "in", label: "INPUT (フォーン)", type: "ts", dir: "in" },
+              { id: "out", label: "OUTPUT (フォーン)", type: "ts", dir: "out" },
+            ],
+          },
+          {
+            id: "dd8",
+            label: "Boss DD-8(デジタル・ディレイ)",
+            icon: "DD-8",
+            ports: [
+              { id: "inA", label: "INPUT A/MONO (フォーン)", type: "ts", dir: "in" },
+              { id: "outA", label: "OUTPUT A/MONO (フォーン)", type: "ts", dir: "out" },
+            ],
+          },
+          { id: "mixer", label: "Yamaha MG10XU(会場のミキサー)", icon: "MG10XU", ports: [{ id: "ch1", label: "CH1 MIC (XLR)", type: "xlr", dir: "in" }] },
+        ],
+        cablePalette: ["xlr", "ts", "trs", "midi", "speaker"],
+        correctConnections: [
+          { from: "mic.out", to: "voco.mic", cable: "xlr" },
+          { from: "voco.send", to: "ds1.in", cable: "ts" },
+          { from: "ds1.out", to: "dd8.inA", cable: "ts" },
+          { from: "dd8.outA", to: "voco.recv", cable: "ts" },
+          { from: "voco.out", to: "mixer.ch1", cable: "xlr" },
+        ],
+        explain:
+          "マイクの信号はとても小さく、ギター用のペダルが想定している信号とは大きさが違う。端子の形も、マイクは XLR、ペダルはフォーンで合わない。Voco-Loco は、内蔵のマイクプリアンプ(=マイクの小さな音を大きくする回路)で声を持ち上げ、ペダルに合う信号にして SEND から送り出す。ペダルを通った音は RECEIVE に戻り、元の声と混ぜて LINE OUTPUT からミキサーへ送られる。SEND は『行き』、RECEIVE は『帰り』で、逆につなぐと音が出ない。SEND と RECEIVE は、ふつうのギター用ケーブル(TS)でつなぐアンバランスの端子なので、長く引き回さず、ペダルは Voco-Loco のすぐ近くに置こう。音量は、まずマイクの入力、次に SEND、最後に RECEIVE の順に合わせる。SEND が大きすぎると、ペダルの入り口で意図しない歪みになる。MIX のつまみで元の声を残しておくと、強く歪ませても歌詞が聞き取りやすい。足元のスイッチを踏むと、サビだけエフェクトをかけ、曲の間のMCでは素の声に戻せる。歪みは小さな音まで持ち上げるので、足元の返しスピーカーの音を拾ってハウリング(=『キーン』と鳴り続ける現象)を起こしやすい。リハーサルで、エフェクトを入れた状態の音量を必ず確かめ、曲間は切っておくのが安全。Beta 58A はダイナミックマイクなので、48V の電源スイッチは切ったままでよい。コンデンサーマイクを使うときだけ入れる。なお、付属の電源は 15V なので、ふつうの 9V のペダル用電源とつなぎ間違えないこと。ペダル用の電源を使う場合は、必要な電流がマニュアルに書かれているので確認しよう。",
+      },
+    },
   ],
 };
