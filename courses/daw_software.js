@@ -353,18 +353,18 @@ window.COURSES["daw_software"] = {
     {
       id: "presonus_studio_one",
       order: 6,
-      title: "PreSonus / Studio One",
+      title: "PreSonus / Studio One(現Fender Studio Pro)",
       category: "DAWソフトウェア",
-      hook: "オーディオインターフェーカーとして名前を知っている人も多いPreSonusだが、自社DAW「Studio One」の開発には元Steinbergの技術者たちが関わっている。",
+      hook: "オーディオインターフェースのメーカーとして知られるPreSonusのDAW「Studio One」。元Steinbergの技術者たちと作り上げたこのソフトは、2026年1月に「Fender Studio Pro」へ名前が変わった。",
       image: "daw_presonus_card.png",
       sections: [
         {
           heading: "会社の正体・沿革",
           dialogue: [
             { who: "mina", text: "PreSonusってオーディオインターフェースのイメージが強いですけど、DAWも作っているんですね。" },
-            { who: "sensei", text: "そうなんだ。PreSonus(プリソーナス)は1995年、アメリカ・ルイジアナ州立大学の電気工学卒業生Jim Odom(ジム・オドム)とBrian Smith(ブライアン・スミス)によって、Odomの自宅ガレージで創業されたんだ。本拠地は現在もルイジアナ州バトンルージュだよ。" },
+            { who: "sensei", text: "そうなんだ。PreSonus(プリソーナス)は1995年、アメリカ・ルイジアナ州立大学の電気工学卒業生Jim Odom(ジム・オドム)とBrian Smith(ブライアン・スミス)によって、Odomの自宅ガレージで創業されたんだ。場所はルイジアナ州バトンルージュだよ。" },
             { who: "mina", text: "DAWはいつから作り始めたんですか?" },
-            { who: "sensei", text: "元々はオーディオインターフェースやマイクプリアンプなどのハードウェアメーカーとして知られていたんだけど、2009年に自社DAW「Studio One」を発表してソフトウェア事業に本格参入したんだ。開発には、Steinbergの元技術者Wolfgang Kundrus・Matthias Juwanが設立したドイツの新興企業KristalLabsが協力した経緯があるんだよ。" },
+            { who: "sensei", text: "元々はオーディオインターフェースやマイクプリアンプなどのハードウェアメーカーとして知られていたんだけど、2009年に自社DAW「Studio One」を発表してソフトウェア事業に本格参入したんだ。開発には、Steinbergの元技術者Wolfgang Kundrus・Matthias Juwanが設立したドイツの新興企業KristalLabsが2006年から協力していて、2009年にPreSonusがこの会社を取り込んだんだよ。" },
           ],
         },
         {
@@ -380,16 +380,16 @@ window.COURSES["daw_software"] = {
           heading: "企業としての変遷",
           dialogue: [
             { who: "mina", text: "PreSonusは他の会社を買収したりしているんですか?" },
-            { who: "sensei", text: "2015年にはMOTU(Mark of the Unicorn)を買収したんだ。老舗2社が同じグループ傘下に入るという業界再編の一例になったんだよ(MOTUは現在も独立ブランドとして運営されている)。" },
+            { who: "sensei", text: "あるよ。2009年にStudio Oneを共同開発していたKristalLabs、2012年に音楽配信・販促サービスのNimbit、2013年に楽譜作成ソフト「Notion」などの資産、2014年にスピーカーメーカーのWorxAudioを手に入れているんだ。ソフトとライブ音響の両方に手を広げてきたわけだね。" },
             { who: "mina", text: "PreSonus自体も今はどこかの傘下なんですか?" },
-            { who: "sensei", text: "そうなんだ。その後PreSonus自体は大手楽器メーカーのFender Musical Instruments Corporation(フェンダー)傘下に入っているんだ。ギター・アンプで知られるFenderがDAW・オーディオインターフェース事業も持つという構図になっているんだよ。" },
+            { who: "sensei", text: "そうなんだ。2021年11月に、ギター・アンプで知られるFender Musical Instruments Corporation(フェンダー)が買収を発表して、その傘下に入ったんだ。そして2026年1月13日、Studio Oneは「Fender Studio Pro」に改名されて、バージョン8として発売された。オーディオインターフェースのQuantumやAudioBoxもFenderの名前に変わったけど、モニタースピーカーのErisやデジタルミキサーのStudioLiveなどはPreSonusブランドのまま続くと発表されているよ。" },
           ],
         },
         {
           heading: "業界内でのポジション",
           dialogue: [
             { who: "mina", text: "Studio Oneはどんな層に使われているんですか?" },
-            { who: "sensei", text: "後発DAWながら、直感的な操作性とハードウェア連携の良さから、宅録・DTM層を中心に着実にシェアを伸ばしてきたんだ。無料の下位グレード「Studio One Prime」を用意して、有料版へのステップアップを促す価格戦略も特徴だよ。" },
+            { who: "sensei", text: "後発DAWながら、直感的な操作性とハードウェア連携の良さから、宅録・DTM層を中心に着実にシェアを伸ばしてきたんだ。以前は無料の「Studio One Prime」や低価格の「Artist」もあったけど、2024年10月のバージョン7から1つのエディションにまとめられて、どちらも提供が終わったよ。今の無料の入口は、2025年5月に出た録音アプリ「Fender Studio」だね。" },
             { who: "mina", text: "他にも似たビジネスモデルの会社があるんですか?" },
             { who: "sensei", text: "「ハードウェアメーカーが自社DAWを持つ」という構図は、後述のUniversal Audio(LUNA)とも共通するパターンなんだ。機材とソフトを両方売ることで囲い込みを図る近年のビジネスモデルの一例といえるよ。" },
           ],
@@ -399,8 +399,8 @@ window.COURSES["daw_software"] = {
           dialogue: [
             { who: "mina", text: "PreSonusについてよくある誤解はありますか?" },
             { who: "sensei", text: "「PreSonusはずっとDAWメーカーだった」と思われがちだけど、実際は2009年まではオーディオインターフェース等のハードウェア専業メーカーで、DAW参入は比較的後発なんだ。" },
-            { who: "mina", text: "MOTUとの関係も誤解されやすいですか?" },
-            { who: "sensei", text: "「PreSonusとMOTUは同じ製品ラインになった」と誤解されることがあるけど、2015年の買収後もMOTUは独立したブランド・製品ライン(Digital Performer等)として運営されているんだ。" },
+            { who: "mina", text: "「Studio One」と「Fender Studio Pro」は別のソフトなんですか?" },
+            { who: "sensei", text: "いや、中身は同じ系統のソフトで、名前が変わったんだ。Studio One 7の次の版がFender Studio Pro 8にあたるよ。ややこしいのは、無料アプリの「Fender Studio」と、本格DAWの「Fender Studio Pro」が別物だという点。「Pro」が付くかどうかで見分けよう。" },
           ],
         },
       ],
@@ -408,13 +408,14 @@ window.COURSES["daw_software"] = {
         { q: "PreSonusが創業されたのはどこの州か?", choices: ["カリフォルニア州", "ルイジアナ州", "テキサス州", "ニューヨーク州"], answer: 1, explain: "1995年、ルイジアナ州バトンルージュでOdomの自宅ガレージから創業された。" },
         { q: "Studio Oneが発表されたのはいつか?", choices: ["1995年", "2002年", "2009年", "2015年"], answer: 2, explain: "2009年にPreSonusの自社DAW「Studio One」が発表された。" },
         { q: "Studio One開発に協力した、元Steinberg技術者が設立した会社は?", choices: ["KristalLabs", "Cockos", "Bitwig", "Emagic"], answer: 0, explain: "元Steinberg技術者が設立したドイツのKristalLabsが開発に協力した。" },
-        { q: "PreSonusが2015年に買収した老舗音楽ソフト・ハードウェア会社は?", choices: ["Cakewalk", "MOTU(Mark of the Unicorn)", "Cockos", "Ableton"], answer: 1, explain: "2015年、PreSonusはMOTUを買収した(MOTUは独立ブランドとして継続)。" },
-        { q: "現在PreSonus自体の親会社になっている大手楽器メーカーはどこか?", choices: ["Yamaha", "Roland", "Fender", "Gibson"], answer: 2, explain: "PreSonusはFender Musical Instruments Corporation傘下に入っている。" },
-        { q: "Studio Oneの無料の下位グレードの名称は?", choices: ["Studio One Prime", "Studio One Lite", "Studio One Free", "Studio One Basic"], answer: 0, explain: "無料版「Studio One Prime」を用意し、有料版への導線としている。" },
+        { q: "PreSonusが2013年に資産を取得した楽譜作成ソフトはどれか?", choices: ["Sibelius", "Notion", "Finale", "Dorico"], answer: 1, explain: "2013年、PreSonusは楽譜作成ソフト「Notion」などの資産を取得した。" },
+        { q: "現在PreSonus自体の親会社になっている大手楽器メーカーはどこか?", choices: ["Yamaha", "Roland", "Fender", "Gibson"], answer: 2, explain: "2021年11月に買収が発表され、Fender Musical Instruments Corporation傘下に入った。" },
+        { q: "2026年1月、Studio Oneは何という名前に変わったか?", choices: ["Fender Studio Pro", "Fender Play", "PreSonus Studio 8", "Notion Studio"], answer: 0, explain: "2026年1月13日に「Fender Studio Pro」へ改名され、バージョン8として発売された。" },
       ],
       furtherLearning: {
         articles: [
           { title: "スタジオ・ワン - Wikipedia", url: "https://ja.wikipedia.org/wiki/Studio_One" },
+          { title: "Studio One becomes Fender Studio Pro(Sound On Sound・英語)", url: "https://www.soundonsound.com/news/studio-one-becomes-fender-studio-pro" },
         ],
       },
     },
@@ -559,7 +560,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Reason Studiosって社名が変わったんですね。" },
             { who: "sensei", text: "そうなんだ。現在Reason Studios(リーズン・スタジオズ)と名乗るこの会社は、1994年にスウェーデン・ストックホルムで、Ernst Nathorst-Böös(エルンスト・ナートホルスト=ベース)、Marcus Zetterquist(マルクス・ゼッターキスト)、Peter Jubel(ペーター・ユーベル)によってPropellerhead(プロペラヘッド)として創業されたんだ。" },
             { who: "mina", text: "看板製品のReasonが出るまでの流れは?" },
-            { who: "sensei", text: "最初のヒット製品は、ループ素材のテンポを音質劣化なく自在に変えられるサンプルエディタ「ReCycle」だよ。続いてRolandの往年の名機を再現した「ReBirth RB-338」を発表して、その後2000年に看板製品「Reason」を発表したんだ。2019年、社名を製品名に合わせて「Reason Studios」に改称したんだよ。" },
+            { who: "sensei", text: "最初のヒット製品は、ループ素材のテンポを音質劣化なく自在に変えられるサンプルエディタ「ReCycle」だよ。続いてRolandの往年の名機を再現した「ReBirth RB-338」を発表して、その後2000年に看板製品「Reason」を発表したんだ。2019年、社名を製品名に合わせて「Reason Studios」に改称したんだよ。そして2026年1月には、カナダの音楽サービス会社LANDR(ランダー)が買収を発表したんだ。" },
           ],
         },
         {
@@ -568,14 +569,14 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Reasonの「仮想スタジオラック」ってどんな発想なんですか?" },
             { who: "sensei", text: "Reason最大の特徴は「仮想ラック」という画面構成だよ。実機のハードウェアシンセ・エフェクターがラックに積まれていて、背面でケーブルを繋いで信号を送るという、実際のスタジオ機材ラックをそのまま模した独特なインターフェースを持つんだ。" },
             { who: "mina", text: "音源やエフェクトの追加方法も独特なんですか?" },
-            { who: "sensei", text: "音源・エフェクトは「Rack Extension」という独自形式の拡張モジュールとして追加できるんだ。これはVST/AUのような一般的なプラグイン規格とは別のReason独自のエコシステムだったんだよ(後述の通り現在はVST/AU/AAXにも対応しているよ)。" },
+            { who: "sensei", text: "2012年から、音源・エフェクトを「Rack Extension」という独自形式の拡張モジュールで追加できるようになったんだ。VST/AUのような一般的なプラグイン規格とは別の、Reason独自のエコシステムだったんだよ(後述の通り、2017年からは他社のVSTプラグインも読み込めるようになっているよ)。" },
           ],
         },
         {
           heading: "2019年の大きな方針転換",
           dialogue: [
             { who: "mina", text: "2019年に何か大きな変化があったんですか?" },
-            { who: "sensei", text: "2019年の社名変更と同時に、Reason自体をVST/AU/AAXプラグインとして他のDAW(Pro Tools、Cubase、Ableton Liveなど)の中で使えるようにするという大きな仕様変更が行われたんだ。これはそれまで「独立したDAWとしてのReason」という立場を貫いてきた会社にとって、大きな路線転換だったんだよ。" },
+            { who: "sensei", text: "2019年の社名変更と同じ時期に出たReason 11で、Reasonのラック部分を「Reason Rack Plugin」として他のDAW(Cubase、Ableton Live、Logic Proなど)の中で使えるようにしたんだ。最初はVSTとAUで、Pro Tools用のAAX版は2020年5月のReason 11.3で加わったよ。それまで「独立したDAWとしてのReason」という立場を貫いてきた会社にとって、大きな路線転換だったんだよ。" },
             { who: "mina", text: "この変更でユーザーは何ができるようになったんですか?" },
             { who: "sensei", text: "この変更により、ユーザーは使い慣れた他社DAWをメインに使いながら、Reasonの仮想ラックの世界観を音源・エフェクトの一つとして呼び出せるようになったんだ。" },
           ],
@@ -593,9 +594,9 @@ window.COURSES["daw_software"] = {
           heading: "よくある誤解・豆知識",
           dialogue: [
             { who: "mina", text: "Reason StudiosがPropellerheadを買収したんですか?" },
-            { who: "sensei", text: "いや、それは誤解だよ。実際はPropellerhead自身が製品名に合わせて社名変更しただけで、別会社への買収ではないんだ。" },
+            { who: "sensei", text: "いや、それは誤解だよ。2019年の件は、Propellerhead自身が製品名に合わせて社名を変えただけなんだ。会社の持ち主が変わったのはそれとは別の話で、2026年1月に発表されたLANDRによる買収のほうだね。Reasonは独自のブランドとして続けるとされているよ。" },
             { who: "mina", text: "Reasonはプラグインが使えないというイメージもありますよね。" },
-            { who: "sensei", text: "「Reasonはプラグインが使えない」というのは現在は誤りだよ。2019年以降、Rack Extensionに加えて一般的なVST/AUプラグインも読み込めるようになっているんだ。" },
+            { who: "sensei", text: "「Reasonはプラグインが使えない」というのは現在は誤りだよ。2017年のReason 9.5から、Rack Extensionに加えて他社のVSTプラグインも読み込めるようになっているんだ。ただしMacのAU形式には対応していないとされるから、Reasonの中で使うならVST版を入れよう。" },
           ],
         },
       ],
@@ -604,12 +605,13 @@ window.COURSES["daw_software"] = {
         { q: "Propellerheadの最初のヒット製品はどれか?", choices: ["Reason", "ReCycle", "ReBirth RB-338", "Rack Extension"], answer: 1, explain: "ループのテンポを音質劣化なく変えられる「ReCycle」が最初のヒット製品。" },
         { q: "Reasonの画面構成最大の特徴は何と呼ばれるか?", choices: ["セッションビュー", "仮想ラック", "The Grid", "ピアノロール"], answer: 1, explain: "実機ラックを模した「仮想ラック」がReason最大の特徴。" },
         { q: "会社がPropellerheadからReason Studiosに社名変更したのはいつか?", choices: ["2000年", "2010年", "2019年", "2023年"], answer: 2, explain: "2019年に社名を製品名に合わせてReason Studiosに変更した。" },
-        { q: "2019年の方針転換で、Reason自体が何として使えるようになったか?", choices: ["無料アプリ", "他のDAW内で動くVST/AU/AAXプラグイン", "スマホアプリのみ", "ブラウザ上のWebアプリ"], answer: 1, explain: "Reasonが他社DAWの中で動くVST/AU/AAXプラグインとして使えるようになった。" },
+        { q: "2019年の方針転換で、Reasonのラックは何として使えるようになったか?", choices: ["無料アプリ", "他のDAW内で動くプラグイン", "スマホアプリのみ", "ブラウザ上のWebアプリ"], answer: 1, explain: "Reason 11の「Reason Rack Plugin」で、他社DAWの中で使えるようになった(Pro Tools用のAAX版は2020年に追加)。" },
         { q: "Reason独自の音源・エフェクト拡張モジュールの名称は?", choices: ["Rack Extension", "Max for Live", "AAX", "ReaScript"], answer: 0, explain: "Rack ExtensionがReason独自の拡張モジュール形式。" },
       ],
       furtherLearning: {
         articles: [
           { title: "Reason Studios - Music Making Software That Sounds Like You", url: "https://www.reasonstudios.com/" },
+          { title: "LANDR acquires Reason Studios(CDM・英語)", url: "https://cdm.link/landr-acquires-reason/" },
         ],
       },
     },
@@ -618,7 +620,7 @@ window.COURSES["daw_software"] = {
       order: 10,
       title: "MOTU / Digital Performer",
       category: "DAWソフトウェア",
-      hook: "初代Macintoshが登場した直後からMac用の音楽ソフトを作り続けてきた老舗。今ではPreSonusグループの一員として独自ブランドを保っている。",
+      hook: "初代Macintoshが登場した直後からMac用の音楽ソフトを作り続けてきた老舗。大手の傘下に入るDAWメーカーが多いなか、独自の道を歩み続けている。",
       image: "daw_motu_card.png",
       sections: [
         {
@@ -627,14 +629,14 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "MOTUって「初代Macの頃から」ってhookにありましたけど、そんなに古いんですか?" },
             { who: "sensei", text: "そうなんだ。MOTU(Mark of the Unicorn、モツ)は1980年、アメリカ・マサチューセッツ州ケンブリッジで設立されたんだ。1984年に発売された初代Apple Macintosh向けに開発された最初期のアプリケーションの一つ「Professional Composer(楽譜作成ソフト)」を手がけたことで知られているんだよ。" },
             { who: "mina", text: "看板製品のDigital Performerはいつからあるんですか?" },
-            { who: "sensei", text: "1985年、MIDIシーケンスソフト「Performer」を発売したんだ。これが後の看板製品Digital Performerの前身になるんだよ。同じ1985年、複数MIDIポートと正確な同期を実現するハードウェア「MIDI Time Piece」も発売して、ソフトとハードウェア両方の草分け的存在となったんだ。" },
+            { who: "sensei", text: "1985年、MIDIシーケンスソフト「Performer」を発売したんだ。1990年には、これにオーディオの録音・再生を組み合わせた「Digital Performer」が登場する。同じ1990年ごろには、複数のMIDIポートと同期機能を1台にまとめたハードウェア「MIDI Time Piece」も出して、ソフトとハードウェアの両方を手がける会社になっていったんだ。" },
           ],
         },
         {
           heading: "製品としての特徴",
           dialogue: [
             { who: "mina", text: "Digital Performerの特徴は?" },
-            { who: "sensei", text: "音楽制作全般に加え、映像音楽・ポストプロダクション(映像とのシンクロ、サラウンドミキシング等)にも強みを持つ総合型DAWとして進化してきたんだ。長年Mac専用だったけど、現在はWindows版も提供されているよ。" },
+            { who: "sensei", text: "音楽制作全般に加え、映像音楽・ポストプロダクション(映像とのシンクロ、サラウンドミキシング等)にも強みを持つ総合型DAWとして進化してきたんだ。長年Mac専用だったけど、2012年のバージョン8からはWindows版も提供されているよ。" },
             { who: "mina", text: "MIDIに強いというのはどういうことですか?" },
             { who: "sensei", text: "MIDIシーケンサーとしての歴史が長いことから、MIDI編集機能の緻密さ・伝統に定評があってね。映画・TV音楽のスコアリング(劇伴制作)分野で根強いユーザー層を持っているんだ。" },
           ],
@@ -642,10 +644,10 @@ window.COURSES["daw_software"] = {
         {
           heading: "企業としての変遷",
           dialogue: [
-            { who: "mina", text: "MOTUは今どこの傘下なんですか?" },
-            { who: "sensei", text: "2015年、PreSonusによって買収されたんだ。ただし現在もMOTUというブランド名・Digital Performerという製品名は維持されていてね。PreSonusの他製品(Studio One)とは別ラインとして開発が続けられているんだよ。" },
+            { who: "mina", text: "MOTUも、どこか大きな会社の傘下なんですか?" },
+            { who: "sensei", text: "いや、MOTUは大手に買収されたという発表が見当たらない会社で、今もマサチューセッツ州ケンブリッジを拠点にした独立系の非公開企業(=株式を市場に出していない会社)とされているんだ。SteinbergがYamaha、PreSonusがFenderの傘下に入ったのとは対照的だね。" },
             { who: "mina", text: "ハードウェアでも有名なんですよね?" },
-            { who: "sensei", text: "そう。ハードウェア面でもMOTUはオーディオインターフェース(828シリーズなど)で長年高い評価を得ていてね。ソフトとハードウェアの両輪で事業を展開してきた点はPreSonus・Universal Audioとも共通するビジネスモデルなんだ。" },
+            { who: "sensei", text: "そう。ハードウェア面でもMOTUはオーディオインターフェースで長年高い評価を得ていてね。代表格の828は2001年に初代が出て、今も改良版が続いているよ。ソフトとハードウェアの両輪で事業を展開してきた点はPreSonus・Universal Audioとも共通するビジネスモデルなんだ。" },
           ],
         },
         {
@@ -654,7 +656,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "MOTUはどんな層に支持されているんですか?" },
             { who: "sensei", text: "Pro Tools・Logic Proほどの知名度はないんだけど、劇伴・スコアリング分野や、MIDI主体の制作(オーケストラ音源の緻密な打ち込み等)を行う層から根強く支持されている「玄人好みのDAW」という位置づけだよ。" },
             { who: "mina", text: "歴史の長さでも際立っているんですか?" },
-            { who: "sensei", text: "そう。「初代Macintosh時代から続く老舗」という歴史の長さは、Pro Tools(1991年〜)やCubase(1984年設立)と並び、DAW業界の中でもかなり古参の部類に入るんだ。" },
+            { who: "sensei", text: "そう。「初代Macintosh時代から続く老舗」という歴史の長さは、Pro Tools(1991年〜)やCubase(1989年〜)と並び、DAW業界の中でもかなり古参の部類に入るんだ。" },
           ],
         },
         {
@@ -662,16 +664,16 @@ window.COURSES["daw_software"] = {
           dialogue: [
             { who: "mina", text: "MOTUの読み方って決まっているんですか?" },
             { who: "sensei", text: "「MOTU=モーツ」と読まれることもあるけど、一般的には「モツ」または頭文字通り「エムオーティーユー」と呼ばれることが多いんだ(表記・読み方は情報源により揺れがある)。" },
-            { who: "mina", text: "買収されて製品が統合されたんじゃないんですか?" },
-            { who: "sensei", text: "「PreSonusに買収されたので製品も統合された」というのは誤りだよ。Digital PerformerはMOTU独自のブランドとして現在も継続して開発・販売されているんだ。" },
+            { who: "mina", text: "PerformerとDigital Performerは同じものですか?" },
+            { who: "sensei", text: "系統は同じだけど、別の段階の製品だよ。1985年のPerformerはMIDIだけを扱うシーケンスソフトで、1990年のDigital Performerは、そこにオーディオを扱う機能を加えたものなんだ。" },
           ],
         },
       ],
       quiz: [
         { q: "MOTUが設立されたのはどこの都市か?", choices: ["ロサンゼルス", "ケンブリッジ(マサチューセッツ州)", "シアトル", "マイアミ"], answer: 1, explain: "1980年、マサチューセッツ州ケンブリッジで設立された。" },
         { q: "MOTUが1985年に発売したMIDIシーケンスソフトは何か?", choices: ["Performer", "Cubase", "Logic", "Reason"], answer: 0, explain: "「Performer」が後のDigital Performerの前身となるMIDIシーケンスソフト。" },
-        { q: "MOTUが1985年に発売したハードウェア製品は?", choices: ["MIDI Time Piece", "Apollo", "HDXカード", "828インターフェース"], answer: 0, explain: "複数MIDIポートと同期を実現する「MIDI Time Piece」を発売した。" },
-        { q: "MOTUを2015年に買収した会社はどこか?", choices: ["PreSonus", "Avid", "Yamaha", "Fender"], answer: 0, explain: "2015年、PreSonusがMOTUを買収した。" },
+        { q: "複数のMIDIポートと同期機能をまとめた、MOTUのハードウェア製品は?", choices: ["MIDI Time Piece", "Apollo", "HDXカード", "Scarlett"], answer: 0, explain: "1990年ごろに登場した「MIDI Time Piece」。複数のMIDIポートと同期機能を1台にまとめた。" },
+        { q: "1990年のDigital Performerは、1985年のPerformerに何を加えたものか?", choices: ["オーディオを扱う機能", "楽譜の印刷機能", "映像の編集機能", "歌声の合成機能"], answer: 0, explain: "MIDIシーケンスソフトのPerformerに、オーディオを扱う機能を加えて登場した。" },
         { q: "Digital Performerが特に強みを持つ分野は?", choices: ["映画・TV音楽のスコアリング(劇伴制作)", "スマホゲームの効果音", "ライブ配信専用機能", "写真編集"], answer: 0, explain: "MIDI編集の緻密さから映像音楽・劇伴制作分野で根強い支持がある。" },
         { q: "MOTUが長年高い評価を得ているハードウェア製品ジャンルは?", choices: ["ギターアンプ", "オーディオインターフェース", "マイクロフォン", "スタジオモニター"], answer: 1, explain: "828シリーズなどのオーディオインターフェースで高い評価を得てきた。" },
       ],
@@ -684,18 +686,18 @@ window.COURSES["daw_software"] = {
     {
       id: "cakewalk_bandlab",
       order: 11,
-      title: "Cakewalk by BandLab",
+      title: "Cakewalk / Sonar(BandLab)",
       category: "DAWソフトウェア",
-      hook: "大手楽器メーカーの倒産に巻き込まれて一度は消えかけたDAWが、シンガポールのテック企業に拾われて完全無料ソフトとして生まれ変わった話。",
+      hook: "大手楽器メーカーの経営難で一度は開発が止まったDAWが、シンガポールのテック企業に拾われて無料ソフトとして復活し、今は「Cakewalk Sonar」に引き継がれた話。",
       image: "daw_cakewalk_card.png",
       sections: [
         {
           heading: "会社の正体・沿革",
           dialogue: [
-            { who: "mina", text: "Cakewalkは倒産に巻き込まれかけたってhookにありましたけど?" },
-            { who: "sensei", text: "そうなんだ。まずCakewalk(ケイクウォーク)は1987年、Twelve Tone Systems社によって設立されたアメリカのDAWブランドでね。長年Windows環境の定番DAWとして親しまれ、2000年代には音声エンジンを刷新した看板製品「SONAR」ブランドを展開していたんだ。" },
-            { who: "mina", text: "それがどうして倒産に巻き込まれたんですか?" },
-            { who: "sensei", text: "2007年にRoland、2013年にGibson(ギブソン、ギターで有名な楽器メーカー)がCakewalkを買収したんだ。しかし2018年、Gibsonが経営再建(倒産・事業整理)の過程でギター事業に注力する方針を固めてね。Cakewalkを含む非ギター系事業が手放されることになったんだよ。" },
+            { who: "mina", text: "Cakewalkは一度開発が止まったって本当ですか?" },
+            { who: "sensei", text: "そうなんだ。まずCakewalk(ケイクウォーク)は1987年、Greg Hendershott(グレッグ・ヘンダーショット)が作ったTwelve Tone Systems社から生まれたアメリカのブランドでね。長年Windows環境の定番DAWとして親しまれ、2000年代には音声エンジンを刷新した看板製品「SONAR」ブランドを展開していたんだ。" },
+            { who: "mina", text: "それがどうして止まってしまったんですか?" },
+            { who: "sensei", text: "2008年にRolandが株の過半数を持つ親会社になって、2013年にGibson(ギブソン、ギターで有名な楽器メーカー)がそれを引き継いだんだ。でもGibsonは経営が苦しくなって、2017年11月にCakewalk製品の開発終了を発表した。Gibson自身も翌2018年5月に、会社を立て直すための破産手続きを申し立てているよ。" },
           ],
         },
         {
@@ -704,7 +706,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "それでCakewalkはどうやって助かったんですか?" },
             { who: "sensei", text: "2018年2月、シンガポールのテック企業BandLab Technologiesが、Cakewalk社の資産と知的財産権を買収したことを発表したんだ。BandLabはSONARを「Cakewalk by BandLab」として再生させて、全機能を無料で提供するという大胆な方針転換を行ったんだよ。" },
             { who: "mina", text: "有料ソフトが無料になったのはすごいですね。" },
-            { who: "sensei", text: "そう。これにより、かつては高額な買い切りソフトだったSONAR(Cakewalk)が、現在は完全無料の高機能DAWとして配布されているんだ(BandLab自体はSNS型の音楽制作プラットフォーム・クラウドサービスを別途展開していて、そちらで収益を得るビジネスモデルと考えられるよ)。" },
+            { who: "sensei", text: "そう。かつては高額なソフトだったSONARの後継が無料になって、大きな話題になったんだ。ただ、この「Cakewalk by BandLab」は2025年にサポートが終わって、今は後継の「Cakewalk Sonar」に引き継がれているよ。Sonarは、BandLabの無料アカウントがあれば無料で使えて、一部の機能や特典は有料会員(BandLab Membership)向け、という形だね。" },
           ],
         },
         {
@@ -713,7 +715,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "無料でどれくらい本格的なことができるんですか?" },
             { who: "sensei", text: "長年のWindows DAWとしての開発の蓄積があってね。MIDI編集・オーディオ編集ともに機能が充実しているんだ。無料でありながらVST3対応、マルチトラックのミキシング・マスタリング機能なども備えた本格仕様なんだよ。" },
             { who: "mina", text: "何か制約はあるんですか?" },
-            { who: "sensei", text: "Windows専用(macOS版は提供されていない)という制約がある点は、Cakewalk選定における重要な注意点になるね。" },
+            { who: "sensei", text: "Cakewalk SonarはWindows専用で、Windows 11以降が必要とされている点が重要な注意点になるね。同じCakewalkの名前でも、シンプルな作りの「Cakewalk Next」というDAWならMacでも使えるよ。" },
           ],
         },
         {
@@ -722,14 +724,14 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Cakewalkはどんな層に使われているんですか?" },
             { who: "sensei", text: "「無料でここまでできるのか」という驚きの声とともに、予算の限られる初心者・学生層から根強い支持を得ているんだ。一方でプロの現場での標準採用例はPro Tools等に比べると少なくて、主に個人制作・学習用途での存在感が大きいんだよ。" },
             { who: "mina", text: "業界の再編劇の中でも珍しい例なんですか?" },
-            { who: "sensei", text: "「大手企業に買収されては業態が変わる」という業界の再編劇(Yamaha×Steinberg、PreSonus×MOTU等)の中でも、Cakewalkの「倒産→救済→無料化」という経緯は特に劇的な事例として語られることが多いんだ。" },
+            { who: "sensei", text: "「大手企業に買収されては業態が変わる」という業界の再編劇(Yamaha×Steinberg、Fender×PreSonus等)の中でも、Cakewalkの「開発終了→救済→無料化」という経緯は特に劇的な事例として語られることが多いんだ。" },
           ],
         },
         {
           heading: "よくある誤解",
           dialogue: [
             { who: "mina", text: "無料版は機能制限があるんじゃないんですか?" },
-            { who: "sensei", text: "「無料版は機能制限版」と誤解されがちだけど、Cakewalk by BandLabは基本的に旧SONAR Platinum相当のフル機能が無料で提供されているんだ(細部の対応状況は都度公式情報を確認するのが望ましいよ)。" },
+            { who: "sensei", text: "半分は当たっているよ。以前のCakewalk by BandLabは、旧SONARの機能をほぼそのまま無料で使えたんだ。今のCakewalk Sonarは、無料でも録音・打ち込み・ミックスまでできるけど、すべての機能を使うには有料会員になる必要があるんだ。どこまで無料かは変わることがあるので、公式サイトで確かめよう。" },
             { who: "mina", text: "BandLabって聞いたことないですけど、有名な会社なんですか?" },
             { who: "sensei", text: "「BandLabは日本ではあまり聞かない」と思われがちだけど、モバイルアプリ「BandLab」はSNS的な音楽制作アプリとして世界的に広く使われているんだ。Cakewalkはそのグループ会社の一員という位置づけなんだよ。" },
           ],
@@ -737,15 +739,15 @@ window.COURSES["daw_software"] = {
       ],
       quiz: [
         { q: "Cakewalkが最初に設立されたのはいつか?", choices: ["1987年", "1994年", "2004年", "2009年"], answer: 0, explain: "1987年、Twelve Tone Systems社によって設立された。" },
-        { q: "2013年にCakewalkを買収した楽器メーカーはどこか?", choices: ["Fender", "Gibson", "Yamaha", "Roland"], answer: 1, explain: "ギターメーカーのGibsonが2013年にCakewalkを買収した。" },
-        { q: "2018年にGibsonがCakewalkを手放すことになった背景は?", choices: ["新製品の失敗", "経営再建(倒産・事業整理)でギター事業に注力する方針になったため", "訴訟に負けたため", "自然災害の被害"], answer: 1, explain: "Gibsonの経営再建の過程で非ギター事業が手放されることになった。" },
+        { q: "2013年にCakewalkを買収した楽器メーカーはどこか?", choices: ["Fender", "Gibson", "Yamaha", "Roland"], answer: 1, explain: "ギターメーカーのGibsonが2013年にRolandから株を引き継いだ。" },
+        { q: "2017年11月にGibsonがCakewalkについて発表したことは?", choices: ["新製品の発売", "製品の開発終了", "Mac版の発売", "Rolandへの売却"], answer: 1, explain: "経営が苦しくなったGibsonは、Cakewalk製品の開発終了を発表した。翌2018年2月にBandLab Technologiesが資産を買収して復活する。" },
         { q: "Cakewalkの資産・知的財産権を買収したシンガポールの企業はどこか?", choices: ["BandLab Technologies", "Splice", "SoundCloud", "Spotify"], answer: 0, explain: "2018年、BandLab TechnologiesがCakewalkの資産を買収した。" },
-        { q: "BandLab買収後のCakewalkの価格方針は?", choices: ["価格が2倍になった", "完全無料で提供されている", "サブスク専用になった", "招待制の有料ベータのみ"], answer: 1, explain: "「Cakewalk by BandLab」として全機能が無料で提供されている。" },
-        { q: "現在のCakewalk by BandLabが対応しているOSは?", choices: ["Windowsのみ", "macOSのみ", "Linuxのみ", "全OS対応"], answer: 0, explain: "Windows専用で、macOS版は提供されていない。" },
+        { q: "2025年にサポートが終わった「Cakewalk by BandLab」の後継ソフトは?", choices: ["Cakewalk Sonar", "Digital Performer", "Fender Studio Pro", "Samplitude"], answer: 0, explain: "後継は「Cakewalk Sonar」。無料でも使えるが、すべての機能を使うには有料会員になる必要がある。" },
+        { q: "Cakewalk Sonarが対応しているOSは?", choices: ["Windowsのみ", "macOSのみ", "Linuxのみ", "全OS対応"], answer: 0, explain: "Windows専用(Windows 11以降)。Macで使えるのは別製品の「Cakewalk Next」。" },
       ],
       furtherLearning: {
         articles: [
-          { title: "Cakewalk by BandLab", url: "https://www.bandlab.com/products/cakewalk" },
+          { title: "Cakewalk Sonar 公式ページ(英語)", url: "https://www.cakewalk.com/sonar" },
         ],
       },
     },
@@ -858,7 +860,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Waveformは業界標準を狙っているんですか?" },
             { who: "sensei", text: "Pro Tools・Logic Proのような業界標準の座を狙うというより、「低価格でLinuxを含む幅広いOSに対応する現実的な選択肢」というニッチな立ち位置で根強い支持を得ているんだ。" },
             { who: "mina", text: "似たような復活劇が他にもあるんですか?" },
-            { who: "sensei", text: "「一度大手に飲み込まれたソフトが、開発者自身の手に戻って生き延びる」という経緯は、後述のCakewalkの「倒産→BandLabによる救済」とはまた違う形の、DAW業界における復活劇の一例といえるね。" },
+            { who: "sensei", text: "「一度大手に飲み込まれたソフトが、開発者自身の手に戻って生き延びる」という経緯は、後述のCakewalkの「開発終了→BandLabによる救済」とはまた違う形の、DAW業界における復活劇の一例といえるね。" },
           ],
         },
         {
