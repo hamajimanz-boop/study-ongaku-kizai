@@ -10818,5 +10818,49 @@ window.COURSES["gear_patch_practice"] = {
           "ADAT(=光ケーブル1本で複数の音を送るデジタルの方式)は、48kHz までなら1本で8チャンネルを送れる。Pulse 16 の16チャンネルを全部使うには、録音の『行き』に2本、再生の『帰り』に2本、合わせて4本の光ケーブルが要る。光ケーブルは一方通行なので、入力だけ、出力だけをつないでも片道しか使えない。必ず『片方の OUT から、相手の IN へ』とつなぎ、1番は1番、2番は2番とそろえる。入れ違えると、1〜8番のつもりの音が9〜16番に出てきて、探し回ることになる。Pulse 16 には光の端子が4組あり、96kHz の録音では1本で送れる数が4チャンネルに減る代わりに、4組全部を使って16チャンネルを保てる作りになっている。ただし、受ける側の光の端子が2組なら、96kHz では8チャンネルまでになる。もう1つの要は、デジタルの時計(クロック)を1台に決めること。UFX III を親(マスター)にするなら、Pulse 16 のクロックの設定を ADAT の入力に合わせる。両方が親になると、『プチプチ』というノイズの原因になる。DAW では、外部コンプの往復に、Pulse 16 の LINE OUT 1 と LINE IN 3 に当たる番号を指定する。Pro Tools ならハードウェア・インサート、Logic Pro なら I/O プラグインが、そのための機能。往復の途中で変換が入り、音がわずかに遅れるので、DAW の遅延補正や、遅れを測る機能で合わせよう。Pulse 16 の端子は音量の大きいライン信号用で、マイクプリアンプは付いていない。マイクをつなぎたいなら、別のマイクプリを通してから入れる。Prophet-6 の出力はアンバランスなので TS ケーブルで、バランスの入出力を持つ dbx 160A は TRS ケーブルでつなぐ。ADAT のケーブルの長さは、Ferrofish のマニュアルでは最長10mとされている。",
       },
     },
+    {
+      id: "sm7db_vs_sm7b_cloudlifter",
+      order: 229,
+      title: "声の小さい人のために音を持ち上げる。プリアンプ内蔵のSM7dBと、外付けのCloudlifterを使うSM7B(Shure SM7dB + SM7B + Cloudlifter CL-1 + Scarlett 2i2)",
+      category: "配線問題",
+      hook: "対談の収録で、2人とも声が静か。放送局のような太い音で録れる Shure SM7B は、出てくる信号がとても小さく、インターフェースのつまみをほとんど全開にしないと足りない。そこで、1本は増幅の回路が中に入った『SM7dB』、もう1本は手持ちの SM7B に外付けの『Cloudlifter』を足して使う。どこに何を挟むのかを考えて配線しよう。",
+      patch: {
+        scenario:
+          "話し手Aは「Shure SM7dB」で、オーディオインターフェース「Focusrite Scarlett 2i2」の MIC 入力1へ、XLR で直接つなぐ。話し手Bは「Shure SM7B」で、「Cloudlifter CL-1」の入力へ XLR でつなぎ、CL-1 の出力から Scarlett 2i2 の MIC 入力2へ、もう1本の XLR でつなぐ。Scarlett 2i2 は USB で「MacBook Air」へ。Scarlett 2i2 の 48V のスイッチは入れておく。",
+        equipment: [
+          { id: "sm7db", label: "Shure SM7dB(話し手A・プリアンプ内蔵)", icon: "SM7dB", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          { id: "sm7b", label: "Shure SM7B(話し手B)", icon: "SM7B", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          {
+            id: "cl1",
+            label: "Cloudlifter CL-1(外付けのブースター)",
+            icon: "CL-1",
+            ports: [
+              { id: "in", label: "MIC IN (XLR)", type: "xlr", dir: "in" },
+              { id: "out", label: "MIC OUT (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          {
+            id: "iface",
+            label: "Focusrite Scarlett 2i2(48V ON)",
+            icon: "2i2",
+            ports: [
+              { id: "mic1", label: "MIC 入力 1 (XLR)", type: "xlr", dir: "in" },
+              { id: "mic2", label: "MIC 入力 2 (XLR)", type: "xlr", dir: "in" },
+              { id: "usb", label: "USB-C", type: "usb", dir: "out" },
+            ],
+          },
+          { id: "mac", label: "MacBook Air(録音用)", icon: "Mac", ports: [{ id: "usb", label: "USB-C", type: "usb", dir: "in" }] },
+        ],
+        cablePalette: ["xlr", "trs", "ts", "usb", "power"],
+        correctConnections: [
+          { from: "sm7db.out", to: "iface.mic1", cable: "xlr" },
+          { from: "sm7b.out", to: "cl1.in", cable: "xlr" },
+          { from: "cl1.out", to: "iface.mic2", cable: "xlr" },
+          { from: "iface.usb", to: "mac.usb", cable: "usb" },
+        ],
+        explain:
+          "SM7B は、息の音や部屋の響きを拾いにくく、話し声が落ち着いて聞こえるので、放送やポッドキャストで人気がある。弱点は、出力がとても小さいこと。静かな声では、インターフェースのつまみを最大近くまで上げることになり、機種によっては『サー』というノイズが目立つ。解決策は、マイクに近い場所で、先に信号を持ち上げること。SM7dB は、SM7B と同じ音の性格のまま、小さな増幅の回路を中に入れたマイクで、背面のスイッチで +18dB と +28dB を選べる。Shure の案内では、静かな声やポッドキャストには +28dB、声の大きい人には +18dB が目安とされる。回路を使わない『バイパス』にすれば、ふつうの SM7B と同じように使える。Cloudlifter CL-1 は、同じ役割を外付けの箱でするもので、マイクとインターフェースの間に挟むと、最大で約25dB 持ち上がるとされる。どちらも、電気はインターフェースの 48V(ファンタム電源=XLR ケーブルを通して送る電気)からもらう。だから、専用の電源アダプターは要らない。パレットの電源ケーブルは使わない。48V を入れ忘れると、SM7dB は自動でバイパスになり、音は出るが小さいまま。CL-1 は、電気がないと働かない。『マイクが壊れた』と思ったら、まず 48V のランプを確かめよう。SM7B の側では、48V は CL-1 が受け取って止め、マイクまでは送らない作りになっている。だから、つなぐ順番は必ず『マイク → CL-1 → インターフェース』。音量は、先にマイク側の増幅を決め、最後にインターフェースのつまみを合わせる。Shure の説明書も、この順番をすすめている。すでに SM7B を持っているなら CL-1 を足す、これから買うなら SM7dB を選ぶ、と考えると、荷物とケーブルの数で比べやすい。最近の低ノイズのインターフェースなら、どちらもなしで足りる場合もあるので、まずは手持ちの機材で録って確かめてみよう。",
+      },
+    },
   ],
 };
