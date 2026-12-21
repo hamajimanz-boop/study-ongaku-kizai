@@ -10696,5 +10696,57 @@ window.COURSES["gear_patch_practice"] = {
           "アナログの機材どうしは、電圧で会話をする。ここでは役割の違う3種類の信号が出てくる。CV は『どの高さの音か』、GATE は『いつ鳴らし、いつ止めるか』、SYNC は『いま何拍目か』を伝える。見た目は同じミニプラグなので、挿す場所を間違えやすい。MS-20 mini とつなぐときは、SQ-1 の設定を2つ変える必要がある。1つ目は音程の規格。工場出荷時の SQ-1 は、1オクターブを1ボルトで表す『V/Oct』だが、MS-20 mini は、1オクターブ上がるごとに電圧が2倍になる『Hz/V』という規格。Korg の案内では、CV A RANGE を 8V に設定すると Hz/V になる。合っていないと、つまみを回しても、でたらめな音程になる。2つ目は GATE の極性(=電圧の向き)。MS-20 mini は『マイナス(負論理)』で、SQ-1 の工場出荷時は『プラス(正論理)』。このままでは、オンとオフが逆になり、音が止まらなくなる。SQ-1 の設定で GATE をマイナスに変えよう。『音が鳴りっぱなし』は、この組み合わせで最も多いつまずきで、Korg の公式の質問集にも載っている。volca beats へは、SYNC の線だけでよい。リズムの並びは volca の中に入っていて、SQ-1 からは進むタイミングだけを受け取る。テンポが半分や倍になってしまうときは、SQ-1 のステップの細かさ(分解能)の設定が volca と合っているかを確かめる。littleBits OUT は、別の電子工作キット専用の端子なので、今回は使わない。音の出力は CV とは別物で、オーディオインターフェースのライン入力へつなぐ。CV や GATE の線をスピーカーにつながるオーディオの入力に挿すと、大きなノイズが出ることがあるので、挿し間違いに気をつけよう。",
       },
     },
+    {
+      id: "big_knob_passive_two_speakers",
+      order: 227,
+      title: "電源のいらないモニターコントローラーで、2組のスピーカーを切り替えて聴き比べる(Mackie Big Knob Passive + Yamaha HS5 + JBL 305P MkII)",
+      category: "配線問題",
+      hook: "ミックスを2組のスピーカーで聴き比べたい。でもオーディオインターフェースのスピーカー用の出力は1組しかなく、毎回ケーブルを挿し直すのは面倒だし、大きな音が出そうで怖い。電源のいらない『Mackie Big Knob Passive』を間に入れて、ボタン1つでスピーカーを切り替え、大きなつまみで音量を決められる机を作ろう。",
+      patch: {
+        scenario:
+          "オーディオインターフェース「Focusrite Scarlett 2i2」の LINE OUTPUT L と R を、「Mackie Big Knob Passive」の SOURCE INPUT A の L と R へつなぐ。Big Knob Passive の MONITOR OUT A の L と R を、いつも使うスピーカー「Yamaha HS5」の左右へ、MONITOR OUT B の L と R を、聴き比べ用の「JBL 305P MkII」の左右へつなぐ。すべて両端がフォーンのバランスケーブル(TRS)を使う。スピーカーの電源の配線は省略する。",
+        equipment: [
+          {
+            id: "iface",
+            label: "Focusrite Scarlett 2i2(オーディオインターフェース)",
+            icon: "2i2",
+            ports: [
+              { id: "outL", label: "LINE OUTPUT L (TRS)", type: "trs", dir: "out" },
+              { id: "outR", label: "LINE OUTPUT R (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+          {
+            id: "knob",
+            label: "Mackie Big Knob Passive(モニターコントローラー)",
+            icon: "BigKnob",
+            ports: [
+              { id: "aL", label: "SOURCE INPUT A L (TRS)", type: "trs", dir: "in" },
+              { id: "aR", label: "SOURCE INPUT A R (TRS)", type: "trs", dir: "in" },
+              { id: "bL", label: "SOURCE INPUT B L (TRS)", type: "trs", dir: "in" },
+              { id: "bR", label: "SOURCE INPUT B R (TRS)", type: "trs", dir: "in" },
+              { id: "monAL", label: "MONITOR OUT A L (TRS)", type: "trs", dir: "out" },
+              { id: "monAR", label: "MONITOR OUT A R (TRS)", type: "trs", dir: "out" },
+              { id: "monBL", label: "MONITOR OUT B L (TRS)", type: "trs", dir: "out" },
+              { id: "monBR", label: "MONITOR OUT B R (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+          { id: "hsL", label: "Yamaha HS5(左)", icon: "HS5", ports: [{ id: "in", label: "INPUT (TRS)", type: "trs", dir: "in" }] },
+          { id: "hsR", label: "Yamaha HS5(右)", icon: "HS5", ports: [{ id: "in", label: "INPUT (TRS)", type: "trs", dir: "in" }] },
+          { id: "jblL", label: "JBL 305P MkII(左)", icon: "305P", ports: [{ id: "in", label: "INPUT (TRS)", type: "trs", dir: "in" }] },
+          { id: "jblR", label: "JBL 305P MkII(右)", icon: "305P", ports: [{ id: "in", label: "INPUT (TRS)", type: "trs", dir: "in" }] },
+        ],
+        cablePalette: ["trs", "speaker", "xlr", "rca", "usb"],
+        correctConnections: [
+          { from: "iface.outL", to: "knob.aL", cable: "trs" },
+          { from: "iface.outR", to: "knob.aR", cable: "trs" },
+          { from: "knob.monAL", to: "hsL.in", cable: "trs" },
+          { from: "knob.monAR", to: "hsR.in", cable: "trs" },
+          { from: "knob.monBL", to: "jblL.in", cable: "trs" },
+          { from: "knob.monBR", to: "jblR.in", cable: "trs" },
+        ],
+        explain:
+          "モニターコントローラーは、オーディオインターフェースとスピーカーの間に入り、音量の調整と、スピーカーの切り替えを手元でできるようにする機械。Big Knob Passive の『パッシブ』は、電源を使わず、音を大きくする回路を持たないという意味。つまみは音を小さくする働きだけをし、右いっぱいに回したときが『入ってきた音のまま』になる。増幅しない分、余計なノイズを足しにくいのが長所。一方、音量が足りないときに、この機械で持ち上げることはできない。入力は2組(A と B)、出力も2組(A と B)ある。今回は、入力 A と、出力の A・B を使う。入力 B は空けておき、あとからスマホやCDプレーヤーをつなげば、ボタンで参考曲に切り替えられる。HS5 と 305P MkII は、どちらもアンプを内蔵したスピーカーなので、つなぐのはライン信号用の TRS ケーブル。パレットの『スピーカーケーブル』は、パワーアンプからアンプ非内蔵のスピーカーへつなぐための線なので、ここでは使わない。聴き比べで大切なのは、2組の音量をそろえること。人の耳は、少し大きいだけの音を『良い音』と感じやすい。それぞれのスピーカーの背面のつまみで、切り替えても同じ大きさに聞こえるように合わせておこう。安全のための順番もある。電源は、オーディオインターフェースを先に、スピーカーを最後に入れ、切るときはその逆。スピーカーを切り替えるときは、マニュアルでも、つまみをいったん下げてからゆっくり上げるよう案内されている。電源のない機械では信号の力を補えないので、出力側のケーブルは必要以上に長くしない方がよい。使わない側のスピーカーは、ボタンが切れていれば鳴らないので、つないだままで構わない。",
+      },
+    },
   ],
 };
