@@ -10748,5 +10748,75 @@ window.COURSES["gear_patch_practice"] = {
           "モニターコントローラーは、オーディオインターフェースとスピーカーの間に入り、音量の調整と、スピーカーの切り替えを手元でできるようにする機械。Big Knob Passive の『パッシブ』は、電源を使わず、音を大きくする回路を持たないという意味。つまみは音を小さくする働きだけをし、右いっぱいに回したときが『入ってきた音のまま』になる。増幅しない分、余計なノイズを足しにくいのが長所。一方、音量が足りないときに、この機械で持ち上げることはできない。入力は2組(A と B)、出力も2組(A と B)ある。今回は、入力 A と、出力の A・B を使う。入力 B は空けておき、あとからスマホやCDプレーヤーをつなげば、ボタンで参考曲に切り替えられる。HS5 と 305P MkII は、どちらもアンプを内蔵したスピーカーなので、つなぐのはライン信号用の TRS ケーブル。パレットの『スピーカーケーブル』は、パワーアンプからアンプ非内蔵のスピーカーへつなぐための線なので、ここでは使わない。聴き比べで大切なのは、2組の音量をそろえること。人の耳は、少し大きいだけの音を『良い音』と感じやすい。それぞれのスピーカーの背面のつまみで、切り替えても同じ大きさに聞こえるように合わせておこう。安全のための順番もある。電源は、オーディオインターフェースを先に、スピーカーを最後に入れ、切るときはその逆。スピーカーを切り替えるときは、マニュアルでも、つまみをいったん下げてからゆっくり上げるよう案内されている。電源のない機械では信号の力を補えないので、出力側のケーブルは必要以上に長くしない方がよい。使わない側のスピーカーは、ボタンが切れていれば鳴らないので、つないだままで構わない。",
       },
     },
+    {
+      id: "pulse16_adat_16ch_line_io",
+      order: 228,
+      title: "光ケーブル4本で、ライン入出力を16チャンネル増やす。シンセの常設と、外部コンプの往復を1台で(Ferrofish Pulse 16 + RME Fireface UFX III)",
+      category: "配線問題",
+      hook: "シンセが増えて、オーディオインターフェースのライン入力が足りない。使うたびに挿し替えるのはもう嫌だ。入力と出力を16本ずつ持つ変換機『Ferrofish Pulse 16』を足せば、シンセも外部のコンプも、つなぎっぱなしにできる。光ケーブル4本の『行き』と『帰り』を、正しい番号どうしでつなごう。",
+      patch: {
+        scenario:
+          "DAW の録音は 48kHz。変換機「Ferrofish Pulse 16」と、オーディオインターフェース「RME Fireface UFX III」を、光ケーブル(ADAT)でつなぐ。録音側は、Pulse 16 の ADAT OUT 1 を UFX III の ADAT 1 IN へ、ADAT OUT 2 を ADAT 2 IN へ。再生側は、UFX III の ADAT 1 OUT を Pulse 16 の ADAT IN 1 へ、ADAT 2 OUT を ADAT IN 2 へ。シンセ「Sequential Prophet-6」の左右の出力は、Pulse 16 の LINE IN 1 と 2 へ常設する。外部コンプ「dbx 160A」は、Pulse 16 の LINE OUT 1 から INPUT へ送り、OUTPUT から LINE IN 3 へ戻す。",
+        equipment: [
+          {
+            id: "p6",
+            label: "Sequential Prophet-6(シンセ)",
+            icon: "P-6",
+            ports: [
+              { id: "outL", label: "OUTPUT L/MONO (フォーン)", type: "ts", dir: "out" },
+              { id: "outR", label: "OUTPUT R (フォーン)", type: "ts", dir: "out" },
+            ],
+          },
+          {
+            id: "pulse",
+            label: "Ferrofish Pulse 16(16入出力の変換機)",
+            icon: "Pulse16",
+            ports: [
+              { id: "line1", label: "LINE IN 1 (TRS)", type: "trs", dir: "in" },
+              { id: "line2", label: "LINE IN 2 (TRS)", type: "trs", dir: "in" },
+              { id: "line3", label: "LINE IN 3 (TRS)", type: "trs", dir: "in" },
+              { id: "lout1", label: "LINE OUT 1 (TRS)", type: "trs", dir: "out" },
+              { id: "adatOut1", label: "ADAT OUT 1 (ch1〜8)", type: "optical", dir: "out" },
+              { id: "adatOut2", label: "ADAT OUT 2 (ch9〜16)", type: "optical", dir: "out" },
+              { id: "adatIn1", label: "ADAT IN 1 (ch1〜8)", type: "optical", dir: "in" },
+              { id: "adatIn2", label: "ADAT IN 2 (ch9〜16)", type: "optical", dir: "in" },
+            ],
+          },
+          {
+            id: "comp",
+            label: "dbx 160A(コンプレッサー)",
+            icon: "160A",
+            ports: [
+              { id: "in", label: "INPUT (TRS)", type: "trs", dir: "in" },
+              { id: "out", label: "OUTPUT (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+          {
+            id: "ufx",
+            label: "RME Fireface UFX III(オーディオインターフェース)",
+            icon: "UFX III",
+            ports: [
+              { id: "adat1In", label: "ADAT 1 IN(光)", type: "optical", dir: "in" },
+              { id: "adat2In", label: "ADAT 2 IN(光)", type: "optical", dir: "in" },
+              { id: "adat1Out", label: "ADAT 1 OUT(光)", type: "optical", dir: "out" },
+              { id: "adat2Out", label: "ADAT 2 OUT(光)", type: "optical", dir: "out" },
+            ],
+          },
+        ],
+        cablePalette: ["optical", "ts", "trs", "xlr", "aes", "usb"],
+        correctConnections: [
+          { from: "p6.outL", to: "pulse.line1", cable: "ts" },
+          { from: "p6.outR", to: "pulse.line2", cable: "ts" },
+          { from: "pulse.adatOut1", to: "ufx.adat1In", cable: "optical" },
+          { from: "pulse.adatOut2", to: "ufx.adat2In", cable: "optical" },
+          { from: "ufx.adat1Out", to: "pulse.adatIn1", cable: "optical" },
+          { from: "ufx.adat2Out", to: "pulse.adatIn2", cable: "optical" },
+          { from: "pulse.lout1", to: "comp.in", cable: "trs" },
+          { from: "comp.out", to: "pulse.line3", cable: "trs" },
+        ],
+        explain:
+          "ADAT(=光ケーブル1本で複数の音を送るデジタルの方式)は、48kHz までなら1本で8チャンネルを送れる。Pulse 16 の16チャンネルを全部使うには、録音の『行き』に2本、再生の『帰り』に2本、合わせて4本の光ケーブルが要る。光ケーブルは一方通行なので、入力だけ、出力だけをつないでも片道しか使えない。必ず『片方の OUT から、相手の IN へ』とつなぎ、1番は1番、2番は2番とそろえる。入れ違えると、1〜8番のつもりの音が9〜16番に出てきて、探し回ることになる。Pulse 16 には光の端子が4組あり、96kHz の録音では1本で送れる数が4チャンネルに減る代わりに、4組全部を使って16チャンネルを保てる作りになっている。ただし、受ける側の光の端子が2組なら、96kHz では8チャンネルまでになる。もう1つの要は、デジタルの時計(クロック)を1台に決めること。UFX III を親(マスター)にするなら、Pulse 16 のクロックの設定を ADAT の入力に合わせる。両方が親になると、『プチプチ』というノイズの原因になる。DAW では、外部コンプの往復に、Pulse 16 の LINE OUT 1 と LINE IN 3 に当たる番号を指定する。Pro Tools ならハードウェア・インサート、Logic Pro なら I/O プラグインが、そのための機能。往復の途中で変換が入り、音がわずかに遅れるので、DAW の遅延補正や、遅れを測る機能で合わせよう。Pulse 16 の端子は音量の大きいライン信号用で、マイクプリアンプは付いていない。マイクをつなぎたいなら、別のマイクプリを通してから入れる。Prophet-6 の出力はアンバランスなので TS ケーブルで、バランスの入出力を持つ dbx 160A は TRS ケーブルでつなぐ。ADAT のケーブルの長さは、Ferrofish のマニュアルでは最長10mとされている。",
+      },
+    },
   ],
 };
