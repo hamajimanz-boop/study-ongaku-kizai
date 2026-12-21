@@ -10634,5 +10634,67 @@ window.COURSES["gear_patch_practice"] = {
           "通話のゲストを番組に入れるときの難しさは、音を『もらう』だけでなく『返す』必要があること。しかも、ゲスト自身の声まで返すと、相手は自分の声が遅れて聞こえて、とても話しにくくなる。そこで、ゲスト本人の声だけを抜いたミックスを返す。これを『ミックスマイナス』と呼ぶ。PodTrak P4 のスマートフォン接続端子は、この処理を自動でしてくれる。マニュアルによると、スマホから来た音はチャンネル3に入り、チャンネル3を除いた音がモノラルでスマホへ返される。1本のケーブルで行きと帰りの両方を送るので、プラグが4つの部分に分かれた4極(TRRS)のミニケーブルを使う。ふつうの3極(TRS)のケーブルでは、こちらの声を送るマイク用の線がなく、相手にこちらの声が届かない。チャンネル3は、XLR のマイクとスマホのどちらかを選んで使うので、スマホをつないだら、本体のスイッチをスマホ側に切り替えること。このとき INPUT 3 のマイクは使えない。スマホは機内モードにはできないので、通知音を切り、充電を十分にしておこう。イヤホン端子のないスマホでは、マイクにも対応した変換アダプターが必要になる。音楽用の安い変換アダプターには、マイクの信号を通さないものもあるので注意。ヘッドホンを全員が着けるのは、ゲストの声をスピーカーで鳴らすと、それをマイクが拾ってしまうため。P4 はヘッドホンの端子が4つあり、それぞれ音量を変えられる。SM58 はダイナミックマイクなので、ファンタム電源(=ケーブルを通してマイクに送る48Vの電気)は要らない。通話の音質は回線に左右されるので、大事な回は、ゲストにも手元で声を録音してもらい、あとで差し替えると音がよくなる。収録の前に、録音してよいかをゲストに確認することも忘れずに。",
       },
     },
+    {
+      id: "sq1_ms20mini_volca_beats",
+      order: 226,
+      title: "小さなシーケンサー1台で、アナログシンセとドラムマシンを同時に走らせる(Korg SQ-1 + MS-20 mini + volca beats)",
+      category: "配線問題",
+      hook: "パソコンを使わず、つまみを回しながらフレーズを作りたい。Korg SQ-1 は、16個のつまみで音の並びを作る小さなステップシーケンサー(=音を順番に自動で鳴らす機械)。音程の電圧、音を出す合図、テンポの合図の3種類を別々の線で送って、MS-20 mini にベースを、volca beats にリズムを演奏させよう。",
+      patch: {
+        scenario:
+          "シーケンサー「Korg SQ-1」の CV-A OUT(音程の電圧)を「Korg MS-20 mini」の VCO 1+2 CV IN へ、GATE-A OUT(音を出す合図)を TRIG IN へ、それぞれミニプラグのパッチケーブルでつなぐ。SQ-1 の SYNC OUT(テンポの合図)は「Korg volca beats」の SYNC IN へつなぐ。音は、MS-20 mini の SIGNAL OUT をオーディオインターフェース「Focusrite Scarlett 4i4」の LINE INPUT 3 へ、volca beats の PHONES を LINE INPUT 4 へ、どちらもモノラルで送る(片側ミニプラグ、片側フォーンのケーブルを使う)。",
+        equipment: [
+          {
+            id: "sq1",
+            label: "Korg SQ-1(ステップシーケンサー)",
+            icon: "SQ-1",
+            ports: [
+              { id: "cvA", label: "CV-A OUT (ミニ)", type: "cv", dir: "out" },
+              { id: "gateA", label: "GATE-A OUT (ミニ)", type: "cv", dir: "out" },
+              { id: "sync", label: "SYNC OUT (ミニ)", type: "cv", dir: "out" },
+              { id: "lb", label: "littleBits OUT (ミニ)", type: "cv", dir: "out" },
+            ],
+          },
+          {
+            id: "ms20",
+            label: "Korg MS-20 mini(アナログシンセ)",
+            icon: "MS-20",
+            ports: [
+              { id: "cv", label: "VCO 1+2 CV IN (ミニ)", type: "cv", dir: "in" },
+              { id: "trig", label: "TRIG IN (ミニ)", type: "cv", dir: "in" },
+              { id: "out", label: "SIGNAL OUT (モノラルミニ)", type: "ts", dir: "out" },
+            ],
+          },
+          {
+            id: "volca",
+            label: "Korg volca beats(ドラムマシン)",
+            icon: "volca",
+            ports: [
+              { id: "syncIn", label: "SYNC IN (ミニ)", type: "cv", dir: "in" },
+              { id: "phones", label: "PHONES (ミニ・ライン出力兼用)", type: "ts", dir: "out" },
+            ],
+          },
+          {
+            id: "iface",
+            label: "Focusrite Scarlett 4i4(オーディオインターフェース)",
+            icon: "4i4",
+            ports: [
+              { id: "line3", label: "LINE INPUT 3 (フォーン)", type: "ts", dir: "in" },
+              { id: "line4", label: "LINE INPUT 4 (フォーン)", type: "ts", dir: "in" },
+            ],
+          },
+        ],
+        cablePalette: ["cv", "ts", "midi", "usb", "xlr"],
+        correctConnections: [
+          { from: "sq1.cvA", to: "ms20.cv", cable: "cv" },
+          { from: "sq1.gateA", to: "ms20.trig", cable: "cv" },
+          { from: "sq1.sync", to: "volca.syncIn", cable: "cv" },
+          { from: "ms20.out", to: "iface.line3", cable: "ts" },
+          { from: "volca.phones", to: "iface.line4", cable: "ts" },
+        ],
+        explain:
+          "アナログの機材どうしは、電圧で会話をする。ここでは役割の違う3種類の信号が出てくる。CV は『どの高さの音か』、GATE は『いつ鳴らし、いつ止めるか』、SYNC は『いま何拍目か』を伝える。見た目は同じミニプラグなので、挿す場所を間違えやすい。MS-20 mini とつなぐときは、SQ-1 の設定を2つ変える必要がある。1つ目は音程の規格。工場出荷時の SQ-1 は、1オクターブを1ボルトで表す『V/Oct』だが、MS-20 mini は、1オクターブ上がるごとに電圧が2倍になる『Hz/V』という規格。Korg の案内では、CV A RANGE を 8V に設定すると Hz/V になる。合っていないと、つまみを回しても、でたらめな音程になる。2つ目は GATE の極性(=電圧の向き)。MS-20 mini は『マイナス(負論理)』で、SQ-1 の工場出荷時は『プラス(正論理)』。このままでは、オンとオフが逆になり、音が止まらなくなる。SQ-1 の設定で GATE をマイナスに変えよう。『音が鳴りっぱなし』は、この組み合わせで最も多いつまずきで、Korg の公式の質問集にも載っている。volca beats へは、SYNC の線だけでよい。リズムの並びは volca の中に入っていて、SQ-1 からは進むタイミングだけを受け取る。テンポが半分や倍になってしまうときは、SQ-1 のステップの細かさ(分解能)の設定が volca と合っているかを確かめる。littleBits OUT は、別の電子工作キット専用の端子なので、今回は使わない。音の出力は CV とは別物で、オーディオインターフェースのライン入力へつなぐ。CV や GATE の線をスピーカーにつながるオーディオの入力に挿すと、大きなノイズが出ることがあるので、挿し間違いに気をつけよう。",
+      },
+    },
   ],
 };
