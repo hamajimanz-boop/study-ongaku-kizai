@@ -10862,5 +10862,60 @@ window.COURSES["gear_patch_practice"] = {
           "SM7B は、息の音や部屋の響きを拾いにくく、話し声が落ち着いて聞こえるので、放送やポッドキャストで人気がある。弱点は、出力がとても小さいこと。静かな声では、インターフェースのつまみを最大近くまで上げることになり、機種によっては『サー』というノイズが目立つ。解決策は、マイクに近い場所で、先に信号を持ち上げること。SM7dB は、SM7B と同じ音の性格のまま、小さな増幅の回路を中に入れたマイクで、背面のスイッチで +18dB と +28dB を選べる。Shure の案内では、静かな声やポッドキャストには +28dB、声の大きい人には +18dB が目安とされる。回路を使わない『バイパス』にすれば、ふつうの SM7B と同じように使える。Cloudlifter CL-1 は、同じ役割を外付けの箱でするもので、マイクとインターフェースの間に挟むと、最大で約25dB 持ち上がるとされる。どちらも、電気はインターフェースの 48V(ファンタム電源=XLR ケーブルを通して送る電気)からもらう。だから、専用の電源アダプターは要らない。パレットの電源ケーブルは使わない。48V を入れ忘れると、SM7dB は自動でバイパスになり、音は出るが小さいまま。CL-1 は、電気がないと働かない。『マイクが壊れた』と思ったら、まず 48V のランプを確かめよう。SM7B の側では、48V は CL-1 が受け取って止め、マイクまでは送らない作りになっている。だから、つなぐ順番は必ず『マイク → CL-1 → インターフェース』。音量は、先にマイク側の増幅を決め、最後にインターフェースのつまみを合わせる。Shure の説明書も、この順番をすすめている。すでに SM7B を持っているなら CL-1 を足す、これから買うなら SM7dB を選ぶ、と考えると、荷物とケーブルの数で比べやすい。最近の低ノイズのインターフェースなら、どちらもなしで足りる場合もあるので、まずは手持ちの機材で録って確かめてみよう。",
       },
     },
+    {
+      id: "jc120_line_out_stereo_chorus_pa",
+      order: 230,
+      title: "JC-120のステレオコーラスを、マイクを立てずに左右のままPAへ送る(Roland JC-120 + Radial ProD2 + Yamaha MG12XU)",
+      category: "配線問題",
+      hook: "練習スタジオでおなじみの Roland JC-120。左右のスピーカーから広がるコーラスが魅力なのに、客席のスピーカーからは、なぜか平らな音にしか聞こえない。マイク1本では、片方のスピーカーの音しか拾えていないからだ。背面のステレオの LINE OUT から、左右の音をそのまま PA(=客席に音を届ける音響設備)へ送る配線をしよう。",
+      patch: {
+        scenario:
+          "ギター「Fender Telecaster」を、ギターアンプ「Roland JC-120」のチャンネル2の HIGH 入力へつなぐ。JC-120 の背面の LINE OUT L/MONO と R を、ステレオの DI(=楽器の信号を、長いケーブルで送れるマイク用の信号に変える箱)「Radial ProD2」の INPUT 1 と 2 へ、ギター用ケーブル2本でつなぐ。ProD2 の OUTPUT 1 と 2 から、会場のミキサー「Yamaha MG12XU」のチャンネル1と2の MIC 入力へ、XLR でつなぐ。ミキサーでは、チャンネル1を左、チャンネル2を右に振る。",
+        equipment: [
+          { id: "guitar", label: "Fender Telecaster", icon: "Tele", ports: [{ id: "out", label: "OUTPUT (フォーン)", type: "ts", dir: "out" }] },
+          {
+            id: "jc",
+            label: "Roland JC-120(ギターアンプ)",
+            icon: "JC-120",
+            ports: [
+              { id: "in", label: "CH-2 INPUT HIGH (フォーン)", type: "ts", dir: "in" },
+              { id: "send", label: "EFFECTS LOOP SEND (フォーン)", type: "ts", dir: "out" },
+              { id: "lineL", label: "LINE OUT L/MONO (フォーン)", type: "ts", dir: "out" },
+              { id: "lineR", label: "LINE OUT R (フォーン)", type: "ts", dir: "out" },
+            ],
+          },
+          {
+            id: "di",
+            label: "Radial ProD2(ステレオDI)",
+            icon: "ProD2",
+            ports: [
+              { id: "in1", label: "INPUT 1 (フォーン)", type: "ts", dir: "in" },
+              { id: "in2", label: "INPUT 2 (フォーン)", type: "ts", dir: "in" },
+              { id: "out1", label: "OUTPUT 1 (XLR)", type: "xlr", dir: "out" },
+              { id: "out2", label: "OUTPUT 2 (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          {
+            id: "mixer",
+            label: "Yamaha MG12XU(会場のミキサー)",
+            icon: "MG12XU",
+            ports: [
+              { id: "ch1", label: "CH1 MIC (XLR)", type: "xlr", dir: "in" },
+              { id: "ch2", label: "CH2 MIC (XLR)", type: "xlr", dir: "in" },
+            ],
+          },
+        ],
+        cablePalette: ["ts", "xlr", "speaker", "trs", "midi"],
+        correctConnections: [
+          { from: "guitar.out", to: "jc.in", cable: "ts" },
+          { from: "jc.lineL", to: "di.in1", cable: "ts" },
+          { from: "jc.lineR", to: "di.in2", cable: "ts" },
+          { from: "di.out1", to: "mixer.ch1", cable: "xlr" },
+          { from: "di.out2", to: "mixer.ch2", cable: "xlr" },
+        ],
+        explain:
+          "JC-120 は、パワーアンプとスピーカーを2組持つステレオのギターアンプ。コーラス(=音程をわずかに揺らした音を重ねて、広がりを出す効果)は、片方のスピーカーから元の音、もう片方から揺らした音を出し、空気の中で混ざることで生まれるとされる。だから、片方のスピーカーの前にマイクを1本立てただけでは、あの広がりは PA に届かない。背面の LINE OUT は L/MONO と R の2つの端子を持ち、ミキサーや録音機に、モノラルでもステレオでも送れる。ステレオで送るときは、2本ともつなぎ、ミキサーで左右に振り分ける。両方を真ん中のままにすると、せっかくの広がりがなくなってしまう。LINE OUT は、プラグがモノラルの『アンバランス』の端子。ステージから客席後ろのミキサーまで長く引くと、ノイズを拾いやすい。そこで、アンプのすぐ近くに DI を置き、そこから先をノイズに強い XLR のケーブルで送る。ProD2 は2チャンネル分が1台に入った、電源のいらない DI なので、1台で左右をまかなえる。背面の EFFECTS LOOP SEND は、外部のエフェクターへ送るための端子で、PA へ送る出力ではない。ギターを挿すのは、コーラスやエフェクトが使えるチャンネル2の側。LINE OUT の音は、スピーカーやマイクを通っていないので、耳で聴くアンプの音より、高い音が硬く感じられることがある。その場合は、ミキサーのイコライザーで高音を少し下げるか、マイクも1本足して混ぜる。電源を入れる順番も大切で、Roland の説明書では、LINE OUT につないだ機器以外の電源を入れ、次に JC-120、最後に LINE OUT の先の機器を入れるよう案内されている。会場のミキサーの電源が先に入っているときは、そのチャンネルをミュートしておき、PA の担当者にひと声かけてから、アンプの電源を入れよう。",
+      },
+    },
   ],
 };
