@@ -56,6 +56,19 @@ CARDS = {
         "Reason Studios", "1994年設立(旧Propellerhead)、2026年LANDRが買収発表　スウェーデン",
         "仮想ラックにケーブルを繋いで音を作る独自の世界観。",
         ["仮想ラックの画面", "2019年に他社DAW用プラグイン化", "Rack Extension(独自拡張規格)"]),
+    # 以下は2026-12-22 見直し
+    "images/daw_tracktion_card.png": (
+        "Tracktion / Waveform", "2002年発売、2013年に開発者が権利を買い戻し　イギリス生まれ",
+        "大手の手に渡った末、開発者本人が買い戻し復活。",
+        ["旧名Tracktion→2017年Waveformに改名", "Windows/macOS/Linux対応", "開発フレームワークJUCEの生みの親"]),
+    "images/daw_magix_card.png": (
+        "Samplitude", "1992年発売(Amiga)、2025年にMAGIXからBoris FXへ　ドイツ",
+        "Amiga用サンプルエディタから始まったドイツ育ちのDAW。",
+        ["上位版Sequoia(放送・マスタリング向け)", "2025年8月にBoris FXが買収", "オーディオ編集の緻密さに定評"]),
+    "images/daw_harrison_card.png": (
+        "Harrison / Mixbus", "1975年創業(コンソール)、2009年にMixbus発売　アメリカ",
+        "老舗コンソールメーカーがArdour土台に自社の音を移植。",
+        ["本業は大型ミキシングコンソール", "オープンソースArdourがベース", "2023年にSSLが買収(Audiotonixグループ)"]),
 }
 
 if __name__ == "__main__":

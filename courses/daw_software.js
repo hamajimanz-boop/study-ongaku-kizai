@@ -25,7 +25,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Pro Toolsって最初からAvidが作ったソフトなんですか?" },
             { who: "sensei", text: "実はそうじゃないんだ。Pro Toolsを開発・販売しているのはAvid Technology(エイビッド・テクノロジー)だけど、Pro Tools自体を生み出したのは、1984年にPeter Gotcher(ピーター・ガッチャー)とEvan Brooks(エヴァン・ブルックス)が創業したDigidesign(デジデザイン)という別会社だったんだ。" },
             { who: "mina", text: "じゃあAvidはどこで登場するんですか?" },
-            { who: "sensei", text: "映像編集システムで知られていたAvid Technologyが、1994〜1995年頃(資料により表記に幅がある)にDigidesignを買収したんだ。以後Pro ToolsはAvid傘下のブランドとして開発が続けられているんだよ。実はDigidesignは1991年に「Pro Tools」の最初のバージョンを発表していて、Avid傘下入りの前からすでに製品として存在していた点は誤解されやすいんだ。" },
+            { who: "sensei", text: "映像編集システムで知られていたAvid Technologyが、1995年1月にDigidesignとの合併を完了して、傘下に収めたんだ。以後Pro ToolsはAvidのブランドとして開発が続けられているんだよ。実はDigidesignは1991年に「Pro Tools」の最初のバージョンを発表していて、Avid傘下入りの前からすでに製品として存在していた点は誤解されやすいんだ。" },
           ],
         },
         {
@@ -41,9 +41,9 @@ window.COURSES["daw_software"] = {
           heading: "価格体系の変化",
           dialogue: [
             { who: "mina", text: "Pro Toolsの価格体系って変わってきているんですか?" },
-            { who: "sensei", text: "そうなんだ。かつては買い切り型のパッケージ販売が主流だったんだけど、近年はサブスクリプション(年間/月額課金)と買い切り(永続ライセンス)を併用するモデルに移行したんだ。無料版「Pro Tools Intro」やサブスクの下位グレード「Pro Tools Artist」など、価格帯を分けたラインナップで裾野を広げる戦略を取っているよ。" },
+            { who: "sensei", text: "そうなんだ。かつては買い切り型のパッケージ販売が主流だったんだけど、2015年のバージョン12からサブスクリプション(年間/月額課金)が加わったんだ。2022年には買い切り(永続ライセンス)の新規販売をいったんやめたんだけど、利用者の反発が大きくて、2023年に販売店経由で復活した。だから今は両方を併用する形だよ。無料版「Pro Tools Intro」やサブスクの下位グレード「Pro Tools Artist」など、価格帯を分けたラインナップで裾野を広げる戦略を取っているよ。" },
             { who: "mina", text: "他のソフトも同じような流れなんですか?" },
-            { who: "sensei", text: "そう。この「買い切りからサブスクへ」という流れは、後述するAdobeなど他のクリエイティブ業界ソフトとも共通する近年の業界トレンドの一つなんだ。" },
+            { who: "sensei", text: "そう。この「買い切りからサブスクへ」という流れは、Adobe(Photoshopなどの会社)のような他のクリエイティブ業界ソフトとも共通する近年の業界トレンドの一つなんだ。" },
           ],
         },
         {
@@ -52,7 +52,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Pro Toolsは今も業界標準なんですか?" },
             { who: "sensei", text: "そうだね。レコーディングスタジオ・ポストプロダクション業界では今なお事実上の標準(デファクトスタンダード)としての地位が強く、プロの現場で「納品データはPro Tools形式で」と指定されることも多いんだ。一方、個人の宅録・DTM層ではAbleton LiveやFL Studio、Logic Proなどとの競合が激しくなっているよ。" },
             { who: "mina", text: "Avidって他にも何か手がけているんですか?" },
-            { who: "sensei", text: "Avid社自体は放送・映像編集ソフト「Media Composer」も手がける総合メディア企業でね。Pro Toolsは同社の音楽・音声部門の看板製品という位置づけになるんだ。" },
+            { who: "sensei", text: "Avid社自体は放送・映像編集ソフト「Media Composer」も手がける総合メディア企業でね。Pro Toolsは同社の音楽・音声部門の看板製品という位置づけになるんだ。そのAvid自身も、2023年11月に投資会社のSTGに約14億ドルで買収されて、株式市場に上場しない会社になったんだよ。" },
           ],
         },
         {
@@ -67,15 +67,16 @@ window.COURSES["daw_software"] = {
       ],
       quiz: [
         { q: "Pro Toolsを最初に開発した会社はどこか?", choices: ["Avid Technology", "Digidesign", "Steinberg", "Apple"], answer: 1, explain: "Digidesignが1984年に創業し、1991年にPro Toolsの最初のバージョンを発表した。" },
-        { q: "AvidがDigidesignを買収したのはおおよそいつ頃か?", choices: ["1984年", "1991年", "1994〜1995年頃", "2002年"], answer: 2, explain: "資料により表記に幅があるが、1994〜1995年頃にAvidがDigidesignを買収した。" },
+        { q: "AvidがDigidesignを傘下に収めたのはいつか?", choices: ["1984年", "1991年", "1995年", "2002年"], answer: 2, explain: "1995年1月に合併が完了した。1984年はDigidesignの創業、1991年はPro Toolsの最初のバージョンの年。" },
         { q: "Pro Tools独自のプラグイン規格は何と呼ばれるか?", choices: ["VST3", "AU", "AAX", "CLAP"], answer: 2, explain: "Avid Audio eXtension(AAX)がPro Tools独自のプラグイン規格。" },
-        { q: "近年のPro Toolsの価格体系の変化として正しいのは?", choices: ["買い切りのみに統一された", "サブスクリプションと買い切りを併用する形に変化した", "完全無料化された", "価格体系は一切変わっていない"], answer: 1, explain: "サブスク(年間/月額)と買い切り(永続ライセンス)を併用するモデルに移行した。" },
+        { q: "近年のPro Toolsの価格体系の変化として正しいのは?", choices: ["買い切りのみに統一された", "サブスクリプションと買い切りを併用する形に変化した", "完全無料化された", "価格体系は一切変わっていない"], answer: 1, explain: "2022年に買い切り(永続ライセンス)の新規販売がいったん止まったが、2023年に販売店経由で復活し、サブスク(年間/月額)と併用されている。" },
         { q: "Pro Toolsが業界標準としての地位を特に強く持つ分野は?", choices: ["ゲーム開発", "レコーディングスタジオ・ポストプロダクション", "Webデザイン", "写真編集"], answer: 1, explain: "映画・TV・音楽レコーディングの業界標準ワークフローとして定着している。" },
         { q: "Avid Technologyが音楽以外に手がけている有名な製品分野は?", choices: ["ゲームエンジン", "放送・映像編集ソフト(Media Composer)", "スマートフォン", "楽器製造"], answer: 1, explain: "Avidは映像編集ソフト「Media Composer」も手がける総合メディア企業。" },
       ],
       furtherLearning: {
         articles: [
           { title: "Pro Tools - Wikipedia", url: "https://ja.wikipedia.org/wiki/Pro_Tools" },
+          { title: "Digidesign Past & Present | Sound On Sound(1995年の創業者インタビュー)", url: "https://www.soundonsound.com/people/digidesign-past-present" },
         ],
       },
     },
@@ -831,7 +832,7 @@ window.COURSES["daw_software"] = {
           heading: "会社の正体・沿革",
           dialogue: [
             { who: "mina", text: "Tracktionは開発者本人が買い戻したってhookにありましたけど?" },
-            { who: "sensei", text: "そうなんだ。Tracktion(トラクション)は、開発者Julian Storer(ジュリアン・ストーラー)によって2002年に生み出されたDAWでね。2003年、音響機器メーカーMackie(マッキー)がTracktionを買収して、同社のオーディオインターフェース・ミキサー製品に同梱するソフトとして展開したんだ。" },
+            { who: "sensei", text: "そうなんだ。Tracktion(トラクション)は、開発者Julian Storer(ジュリアン・ストーラー)によって2002年に生み出されたDAWでね。2003年ごろ、音響機器メーカーMackie(マッキー)がTracktionを手に入れて(資料によって2003年とも2004年とも書かれている)、同社のオーディオインターフェース・ミキサー製品に同梱するソフトとして展開したんだ。" },
             { who: "mina", text: "それがどうして開発者本人の手に戻ったんですか?" },
             { who: "sensei", text: "しかし2008年1月以降、Mackieからの公式なアップデート・発表が途絶えてね。ユーザーの間では事実上「開発終了」と受け止められる状態が続いたんだ。2013年1月のNAMMショーで、開発者本人のJulian Storerが「自ら権利を買い戻した」ことを発表して、新会社Tracktion Software Corporationとして開発を再開したんだよ。" },
           ],
@@ -840,9 +841,9 @@ window.COURSES["daw_software"] = {
           heading: "Waveformへの改名(2017年)",
           dialogue: [
             { who: "mina", text: "今は製品名が変わっているんですよね?" },
-            { who: "sensei", text: "そう。2017年、Tracktion Software CorporationはDAW製品名を「Waveform」に改名したんだ。会社名は現在もTracktion Software Corporationのままだけど、製品ブランドはWaveformとして展開されているんだよ(ややこしいけど「会社名Tracktion、製品名Waveform」という状態なんだ)。" },
+            { who: "sensei", text: "そう。2017年、Tracktion Software CorporationはDAW製品名を「Waveform」に改名したんだ。会社のほうは今もTracktionの名前のままで、製品ブランドだけがWaveformになっているんだよ(ややこしいけど「会社名Tracktion、製品名Waveform」という状態なんだ)。" },
             { who: "mina", text: "対応OSも幅広いんですか?" },
-            { who: "sensei", text: "macOS・Windows・Linuxに加えて、小型コンピュータ「Raspberry Pi」上でも動作するなど、対応プラットフォームの幅広さも特徴の一つだよ。" },
+            { who: "sensei", text: "macOS・Windowsに加えてLinuxにも対応しているのが特徴の一つだよ。2017年の改名のときは、小型コンピュータ「Raspberry Pi」でも動くことが話題になったんだ。ただ、2026年に出たバージョン14の公式の動作環境に載っているのはmacOS・Windows・Linux(Ubuntu)で、Raspberry Piの名前は見当たらないよ。" },
           ],
         },
         {
@@ -851,7 +852,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Waveformの機能面での特徴は?" },
             { who: "sensei", text: "無制限のオーディオ/MIDIトラック、無制限のプラグインスロットなど、価格帯の割に機能制限が少ない太っ腹な設計を掲げているんだ。無料版「Waveform Free」も提供されていてね。低予算でDAWを始めたいユーザーの選択肢としても知られているよ。" },
             { who: "mina", text: "開発者自身にも面白い経歴があるんですか?" },
-            { who: "sensei", text: "そうなんだ。開発者自身がJUCE(ジュース)という、多くの音楽ソフトで使われるクロスプラットフォーム開発フレームワークの開発者でもあってね。Waveform自体もこのJUCEを土台に作られているんだよ。" },
+            { who: "sensei", text: "そうなんだ。Julian Storerは、多くの音楽ソフトで使われる開発フレームワーク(ソフトを作るための部品集)「JUCE(ジュース)」の生みの親でもあってね。もともとTracktionを作るために書いたプログラムを、部品集として公開したのがJUCEなんだ。" },
           ],
         },
         {
@@ -860,7 +861,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Waveformは業界標準を狙っているんですか?" },
             { who: "sensei", text: "Pro Tools・Logic Proのような業界標準の座を狙うというより、「低価格でLinuxを含む幅広いOSに対応する現実的な選択肢」というニッチな立ち位置で根強い支持を得ているんだ。" },
             { who: "mina", text: "似たような復活劇が他にもあるんですか?" },
-            { who: "sensei", text: "「一度大手に飲み込まれたソフトが、開発者自身の手に戻って生き延びる」という経緯は、後述のCakewalkの「開発終了→BandLabによる救済」とはまた違う形の、DAW業界における復活劇の一例といえるね。" },
+            { who: "sensei", text: "「一度大手に飲み込まれたソフトが、開発者自身の手に戻って生き延びる」という経緯は、前述のCakewalkの「開発終了→BandLabによる救済」とはまた違う形の、DAW業界における復活劇の一例といえるね。" },
           ],
         },
         {
@@ -875,11 +876,11 @@ window.COURSES["daw_software"] = {
       ],
       quiz: [
         { q: "Tracktionの開発者は誰か?", choices: ["Justin Frankel", "Julian Storer", "Karl Steinberg", "Bill Putnam"], answer: 1, explain: "Julian StorerがTracktionを開発した。" },
-        { q: "2003年にTracktionを買収したのはどこか?", choices: ["Avid", "Mackie", "Yamaha", "Gibson"], answer: 1, explain: "音響機器メーカーのMackieが2003年にTracktionを買収した。" },
+        { q: "2003年ごろにTracktionを手に入れ、自社製品に同梱したのはどこか?", choices: ["Avid", "Mackie", "Yamaha", "Gibson"], answer: 1, explain: "音響機器メーカーのMackieが、自社のオーディオインターフェースやミキサーに同梱するソフトとして展開した。" },
         { q: "2013年、Tracktionはどのような経緯で再スタートしたか?", choices: ["新興企業に売却された", "開発者本人が権利を買い戻し新会社を設立した", "無償でオープンソース化された", "国が買収した"], answer: 1, explain: "開発者Julian Storer本人が権利を買い戻し、Tracktion Software Corporationを設立した。" },
         { q: "2017年にTracktionの製品名は何に改名されたか?", choices: ["Waveform", "Reaper", "Cubase", "Studio One"], answer: 0, explain: "2017年に製品名が「Waveform」に改名された。" },
-        { q: "Waveformが対応しているプラットフォームとして正しいものは?", choices: ["Windowsのみ", "macOSのみ", "Windows/macOS/Linux/Raspberry Pi", "iOSのみ"], answer: 2, explain: "Raspberry Piを含む幅広いプラットフォームに対応している。" },
-        { q: "Waveformの土台になっている、開発者自身が手がけたクロスプラットフォーム開発フレームワークは?", choices: ["JUCE", "VST SDK", "AAX SDK", "Core Audio"], answer: 0, explain: "多くの音楽ソフトで使われるJUCEというフレームワークが土台になっている。" },
+        { q: "Waveformが対応しているプラットフォームとして正しいものは?", choices: ["Windowsのみ", "macOSのみ", "Windows/macOS/Linux", "iOSのみ"], answer: 2, explain: "主要なDAWでは珍しく、Linuxにも対応している。" },
+        { q: "Tracktionのために書かれたプログラムから生まれた、多くの音楽ソフトで使われる開発フレームワークは?", choices: ["JUCE", "VST SDK", "AAX SDK", "Core Audio"], answer: 0, explain: "開発者のJulian Storerが、Tracktion用のプログラムを部品集として公開したのがJUCE。" },
       ],
       furtherLearning: {
         articles: [
@@ -890,9 +891,9 @@ window.COURSES["daw_software"] = {
     {
       id: "magix_samplitude",
       order: 14,
-      title: "MAGIX / Samplitude",
+      title: "Samplitude(旧MAGIX、現Boris FX)",
       category: "DAWソフトウェア",
-      hook: "元々はAmiga(アミーガ)という懐かしいコンピュータ用のサンプルエディタとして生まれたソフトが、今もドイツ製DAWとして生き残っている。",
+      hook: "元々はAmiga(アミーガ)という懐かしいコンピュータ用のサンプルエディタとして生まれたドイツ育ちのDAW。長年MAGIXの看板だったが、2025年に映像エフェクトの会社へ引き取られた。",
       image: "daw_magix_card.png",
       sections: [
         {
@@ -900,17 +901,19 @@ window.COURSES["daw_software"] = {
           dialogue: [
             { who: "mina", text: "Samplitudeって元はAmigaのソフトだったんですね。" },
             { who: "sensei", text: "そうなんだ。Samplitude(サンプリチュード)の開発は1992年、Amigaプラットフォーム向けのサンプルエディタとして始まったんだよ。開発を担ったのはドレスデン出身の技術者たちでね。1993年から2000年までは「SEK'D」という会社名で開発が行われていたんだ。" },
-            { who: "mina", text: "今のMAGIXブランドになるまでの流れは?" },
-            { who: "sensei", text: "1995年にはWindows 3.1版が登場して、以後Windows環境のDAWとして開発が続けられていったんだ。1998年に設立された「MAGIX Development GmbH」に開発が引き継がれて、以後はMAGIX(マジックス)というドイツのソフトウェア会社のブランドとして展開されているんだよ。" },
+            { who: "mina", text: "そこからMAGIXのソフトになったんですか?" },
+            { who: "sensei", text: "1995年にはWindows 3.1版が登場して、以後Windows環境のDAWとして開発が続けられていったんだ。2000年前後にSEK'DからMAGIX(マジックス)というドイツのソフトウェア会社へ引き継がれて、その後は長くMAGIXのブランドで展開されたんだよ。" },
+            { who: "mina", text: "今もMAGIXのソフトなんですか?" },
+            { who: "sensei", text: "それが変わったんだ。2025年8月、映像エフェクトのソフトで知られるアメリカのBoris FX(ボリス・エフエックス)が、Samplitude・Sequoia・Music Studioの3つをMAGIXから買収したんだよ。開発者やサポートの人たちはそのまま移って、ドイツに新しくできた子会社で開発を続けているんだ。" },
           ],
         },
         {
-          heading: "会社としてのMAGIX",
+          heading: "育ての親、MAGIXという会社",
           dialogue: [
             { who: "mina", text: "MAGIXってどんな会社なんですか?" },
             { who: "sensei", text: "MAGIX自体は1993年、ドレスデン出身の技術者2名と西ドイツ出身の起業家2名の出会いから設立された会社なんだ。音楽制作ソフトだけでなく、動画編集・写真スライドショー作成ソフトなど、幅広いマルチメディアソフトを手がける総合ソフトウェア企業として成長してきたんだよ。" },
             { who: "mina", text: "初心者向けのソフトもあるんですか?" },
-            { who: "sensei", text: "あるよ。音楽制作の初心者向けには「Music Maker」という別ブランドの入門用ソフトも展開していてね。Samplitudeはその中でもプロ向けの上位ラインという位置づけになるんだ。" },
+            { who: "sensei", text: "あるよ。音楽制作の初心者向けには「Music Maker」という入門用ソフトを展開していてね。Samplitudeは、MAGIX時代にはプロ向けの上位ラインという位置づけだったんだ。2026年3月には動画編集のVegas Proや、Sound Forge・Acid ProもBoris FXに移ったから、MAGIXは一般ユーザー向けのソフトが中心の会社になったといえるね。" },
           ],
         },
         {
@@ -933,7 +936,7 @@ window.COURSES["daw_software"] = {
           heading: "よくある誤解・豆知識",
           dialogue: [
             { who: "mina", text: "MAGIXって音楽ソフト専業なんですか?" },
-            { who: "sensei", text: "「MAGIXは音楽ソフト専業の会社」と思われがちだけど、実際は動画編集ソフト・写真ソフトなども手がける総合マルチメディア企業なんだ。Samplitudeはその一事業ラインに過ぎないんだよ。" },
+            { who: "sensei", text: "「MAGIXは音楽ソフト専業の会社」と思われがちだけど、実際は動画編集ソフト・写真ソフトなども手がける総合マルチメディア企業なんだ。それと「SamplitudeはMAGIXのソフト」という説明も、今では古い情報だから気をつけてね。2025年からはBoris FXの製品だよ。" },
             { who: "mina", text: "最初からWindows用だったわけじゃないんですよね?" },
             { who: "sensei", text: "「Samplitudeは最初からWindows用ソフトだった」というのは誤りだよ。最初期(1992年)はAmigaという当時人気だった別のコンピュータプラットフォーム向けに開発されていたんだ。" },
           ],
@@ -945,11 +948,12 @@ window.COURSES["daw_software"] = {
         { q: "MAGIXという会社が手がけている分野として正しいものは?", choices: ["音楽ソフトのみ", "音楽・動画編集・写真スライドショー等の総合マルチメディアソフト", "ハードウェアの製造のみ", "ゲーム開発のみ"], answer: 1, explain: "MAGIXは音楽だけでなく動画・写真など幅広いマルチメディアソフトを手がける。" },
         { q: "Samplitudeの技術をベースにした放送局・マスタリングスタジオ向け上位版の名称は?", choices: ["Sequoia", "Nuendo", "Sonar", "Mixbus"], answer: 0, explain: "SequoiaがSamplitudeの上位版として放送・マスタリング向けに展開されている。" },
         { q: "Samplitudeが特に評価されている用途は?", choices: ["ゲーム音楽の同時多人数収録", "マスタリング等、オーディオ編集の緻密さが問われる用途", "VR空間での演奏", "ライブ配信専用機能"], answer: 1, explain: "オーディオエンジンの緻密さからマスタリング用途で評価されることが多い。" },
-        { q: "MAGIXの初心者向け音楽制作ソフトのブランド名は?", choices: ["Music Maker", "GarageBand", "Mixcraft", "BandLab"], answer: 0, explain: "「Music Maker」が初心者向けの別ブランドとして展開されている。" },
+        { q: "2025年8月に、SamplitudeとSequoiaをMAGIXから買収した会社は?", choices: ["Boris FX", "Avid", "Steinberg", "BandLab"], answer: 0, explain: "映像エフェクトのソフトで知られるアメリカのBoris FXが買収した。開発チームはドイツの子会社で開発を続けている。" },
       ],
       furtherLearning: {
         articles: [
-          { title: "Samplitude | MAGIX", url: "https://www.magix.com/us/music/samplitude/" },
+          { title: "Samplitude | Boris FX", url: "https://borisfx.com/products/samplitude/" },
+          { title: "Boris FX acquire Sequoia, Samplitude & Music Studio | Sound On Sound", url: "https://www.soundonsound.com/news/boris-fx-acquire-sequoia-samplitude-music-studio" },
         ],
       },
     },
@@ -967,14 +971,14 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Harrisonって高級ミキシングコンソールを作ってきたメーカーなんですね。" },
             { who: "sensei", text: "そうなんだ。Harrison(ハリソン)は1975年、アメリカ・テネシー州ナッシュビルで設立された、大型ミキシングコンソール(操作卓)の老舗メーカーでね。創業者Dave Harrison(デイブ・ハリソン)は元々サクソフォン奏者・レコーディングエンジニアで、スタジオの設計・機材導入を手がける会社「Studio Supply」を経てHarrisonを興したんだ。" },
             { who: "mina", text: "今も現役のメーカーなんですか?" },
-            { who: "sensei", text: "アナログ全盛期からレコーディングスタジオ・放送局向けの大型コンソールで高い評価を受けてきたメーカーでね。現在はAudiotonix(オーディオトニックス)グループの一員として活動しているんだよ。" },
+            { who: "sensei", text: "アナログ全盛期からレコーディングスタジオ・放送局向けの大型コンソールで高い評価を受けてきたメーカーでね。2023年4月に、同じくコンソールの名門のSolid State Logic(SSL)に買収されて、今はSSLと一緒にAudiotonix(オーディオトニックス)グループの一員として活動しているんだよ。" },
           ],
         },
         {
           heading: "Mixbusの開発",
           dialogue: [
             { who: "mina", text: "hookに「自社コンソールの質感を再現した」ってありましたけど、どういうことですか?" },
-            { who: "sensei", text: "2000年代、デジタル録音技術が普及する中で、Harrisonは自社のアナログコンソールの質感をソフトウェアでも提供しようとしたんだ。オープンソースDAW「Ardour(アードア)」をベースにした独自DAW「Mixbus」を開発したんだよ。" },
+            { who: "sensei", text: "デジタル録音が当たり前になる中で、Harrisonは自社のアナログコンソールの質感をソフトウェアでも提供しようとしたんだ。そこでオープンソースDAW「Ardour(アードア)」をベースにした独自DAW「Mixbus」を開発して、2009年に発売したんだよ。" },
             { who: "mina", text: "オープンソースをベースにしているんですね。" },
             { who: "sensei", text: "そう。オープンソースソフトを土台にしながら、Harrison独自のEQ・コンプレッサー・リミッター・アナログサチュレーション(飽和感)の質感や、実機のHarrisonコンソールを模したメーターなどを組み込んでいる点が特徴なんだ。" },
           ],
@@ -983,7 +987,7 @@ window.COURSES["daw_software"] = {
           heading: "製品としての特徴",
           dialogue: [
             { who: "mina", text: "Mixbusの機能面での特徴は?" },
-            { who: "sensei", text: "各チャンネルストライプに、アナログモデリングされた3バンドEQ(ハイパスフィルター込み)、3種類のコンプレッサー、パンニング、サミング(複数トラックの信号を混ぜ合わせる処理)機能を搭載しているんだ。8系統のステレオMixbus(サブミックス用のバス)にはトーンコントロールやテープサチュレーション、コンプレッションが備わっているよ。" },
+            { who: "sensei", text: "各チャンネルストリップに、Harrisonのコンソールをもとにしたイコライザー、コンプレッサー、サミング(複数トラックの信号を混ぜ合わせる処理)などが最初から並んでいるんだ。イコライザーは、発売当初は3バンドだったけど、2026年時点のMixbus 12では名機32Cの4バンドを備えているよ。まとめ役の「Mixbus」(サブミックス用のバス)にも、トーンコントロールやテープサチュレーション、コンプレッションが付いているんだ。" },
             { who: "mina", text: "単なる録音・編集ソフトとは違う性格なんですね。" },
             { who: "sensei", text: "そうなんだ。「実機のHarrisonコンソールで作業しているような操作感」を重視した設計でね。単なる録音・編集ソフトというより「バーチャルなアナログコンソール」としての性格が強いんだ。" },
           ],
@@ -1012,12 +1016,13 @@ window.COURSES["daw_software"] = {
         { q: "Harrisonの本業として正しいものは?", choices: ["ギター製造", "大型ミキシングコンソールの製造", "DAWソフト専業", "マイク製造専業"], answer: 1, explain: "1975年からレコーディングスタジオ・放送局向け大型コンソールを製造してきた。" },
         { q: "Mixbusのベースになっているオープンソースソフトは?", choices: ["Ardour", "Reaper", "Bitwig", "Cakewalk"], answer: 0, explain: "オープンソースDAW「Ardour」をベースにMixbusが開発されている。" },
         { q: "Mixbusの各チャンネルストリップに搭載されている特徴的な機能は?", choices: ["VRヘッドセット連携", "アナログモデリングされたEQ・コンプレッサー・サミング機能", "自動作曲AI", "ライブ配信専用エンコーダー"], answer: 1, explain: "アナログモデリングされたEQ・コンプ・サミングがHarrisonコンソールの質感を再現している。" },
-        { q: "Harrisonが現在所属しているグループ企業はどこか?", choices: ["Audiotonix", "Avid", "Yamaha", "Fender"], answer: 0, explain: "現在Harrisonは Audiotonixグループの一員として活動している。" },
+        { q: "Harrisonが現在所属しているグループ企業はどこか?", choices: ["Audiotonix", "Avid", "Yamaha", "Fender"], answer: 0, explain: "2023年にSolid State Logic(SSL)に買収され、SSLと同じAudiotonixグループの一員になった。" },
         { q: "Mixbusが重視している設計思想は?", choices: ["最新のクラウド連携", "実機のHarrisonコンソールで作業しているような操作感", "ゲーム音楽の効率的な量産", "スマホ単体での完結"], answer: 1, explain: "実機コンソールの操作感・質感を重視した「バーチャルなアナログコンソール」を志向している。" },
       ],
       furtherLearning: {
         articles: [
-          { title: "Mixbus | Harrison Audio", url: "https://harrisonconsoles.com/site/mixbus.html" },
+          { title: "Mixbus 12 | Harrison Audio", url: "https://store.harrisonaudio.com/all-products/mixbus-12" },
+          { title: "Our History | Harrison Audio", url: "https://harrisonaudio.com/explore/our-history" },
         ],
       },
     },
