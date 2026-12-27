@@ -10917,5 +10917,48 @@ window.COURSES["gear_patch_practice"] = {
           "JC-120 は、パワーアンプとスピーカーを2組持つステレオのギターアンプ。コーラス(=音程をわずかに揺らした音を重ねて、広がりを出す効果)は、片方のスピーカーから元の音、もう片方から揺らした音を出し、空気の中で混ざることで生まれるとされる。だから、片方のスピーカーの前にマイクを1本立てただけでは、あの広がりは PA に届かない。背面の LINE OUT は L/MONO と R の2つの端子を持ち、ミキサーや録音機に、モノラルでもステレオでも送れる。ステレオで送るときは、2本ともつなぎ、ミキサーで左右に振り分ける。両方を真ん中のままにすると、せっかくの広がりがなくなってしまう。LINE OUT は、プラグがモノラルの『アンバランス』の端子。ステージから客席後ろのミキサーまで長く引くと、ノイズを拾いやすい。そこで、アンプのすぐ近くに DI を置き、そこから先をノイズに強い XLR のケーブルで送る。ProD2 は2チャンネル分が1台に入った、電源のいらない DI なので、1台で左右をまかなえる。背面の EFFECTS LOOP SEND は、外部のエフェクターへ送るための端子で、PA へ送る出力ではない。ギターを挿すのは、コーラスやエフェクトが使えるチャンネル2の側。LINE OUT の音は、スピーカーやマイクを通っていないので、耳で聴くアンプの音より、高い音が硬く感じられることがある。その場合は、ミキサーのイコライザーで高音を少し下げるか、マイクも1本足して混ぜる。電源を入れる順番も大切で、Roland の説明書では、LINE OUT につないだ機器以外の電源を入れ、次に JC-120、最後に LINE OUT の先の機器を入れるよう案内されている。会場のミキサーの電源が先に入っているときは、そのチャンネルをミュートしておき、PA の担当者にひと声かけてから、アンプの電源を入れよう。",
       },
     },
+    {
+      id: "quad_cortex_neural_capture_amp",
+      order: 231,
+      title: "自分のアンプの音を丸ごと写し取って、小さな機械で持ち運ぶ(Neural DSP Quad Cortex + Marshall JCM800 2203 + Shure SM57)",
+      category: "配線問題",
+      hook: "スタジオに置いてある Marshall の音が最高なのに、重くてライブには持っていけない。Neural DSP の Quad Cortex には、本物のアンプに試験用の音を流し、その反応を学習してそっくりな音を作る『キャプチャ』という機能がある。音の出口と戻り口を間違えずに、アンプを写し取るための配線をしよう。",
+      patch: {
+        scenario: "ギター「Gibson Les Paul」を、マルチエフェクター「Neural DSP Quad Cortex」の INPUT 1 へつなぐ。Quad Cortex の CAPTURE OUT から、真空管アンプ「Marshall JCM800 2203」の INPUT へ、ギター用ケーブルでつなぐ。アンプの SPEAKER OUT から、キャビネット(=スピーカーだけが入った箱)「Marshall 1960A」の 16Ω の入力へ、スピーカーケーブルでつなぐ。キャビネットの前に立てたマイク「Shure SM57」を、Quad Cortex の INPUT 2 へ XLR でつなぐ。アンプの背面のインピーダンス(=スピーカーの電気的な重さ)の切り替えも 16Ω に合わせておく。",
+        equipment: [
+          { id: "guitar", label: "Gibson Les Paul", icon: "LP", ports: [{ id: "out", label: "OUTPUT (フォーン)", type: "ts", dir: "out" }] },
+          {
+            id: "qc",
+            label: "Neural DSP Quad Cortex",
+            icon: "QC",
+            ports: [
+              { id: "in1", label: "INPUT 1 (楽器)", type: "ts", dir: "in" },
+              { id: "in2", label: "INPUT 2 (マイクに設定・XLR)", type: "xlr", dir: "in" },
+              { id: "cap", label: "CAPTURE OUT (フォーン)", type: "ts", dir: "out" },
+              { id: "send1", label: "SEND 1 (フォーン)", type: "ts", dir: "out" },
+            ],
+          },
+          {
+            id: "amp",
+            label: "Marshall JCM800 2203(真空管ヘッド・16Ωに設定)",
+            icon: "2203",
+            ports: [
+              { id: "in", label: "INPUT HIGH (フォーン)", type: "ts", dir: "in" },
+              { id: "spk", label: "SPEAKER OUT", type: "speaker", dir: "out" },
+            ],
+          },
+          { id: "cab", label: "Marshall 1960A(キャビネット)", icon: "1960A", ports: [{ id: "in", label: "MONO INPUT (16Ω)", type: "speaker", dir: "in" }] },
+          { id: "mic", label: "Shure SM57(キャビネットの前)", icon: "SM57", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+        ],
+        cablePalette: ["ts", "speaker", "xlr", "trs", "midi"],
+        correctConnections: [
+          { from: "guitar.out", to: "qc.in1", cable: "ts" },
+          { from: "qc.cap", to: "amp.in", cable: "ts" },
+          { from: "amp.spk", to: "cab.in", cable: "speaker" },
+          { from: "mic.out", to: "qc.in2", cable: "xlr" },
+        ],
+        explain: "キャプチャは、アンプに決まった試験用の音を流し、出てきた音と比べて『この音を入れると、こう変わる』という関係を機械に学ばせる仕組み。だから配線は、Quad Cortex から出て、アンプ、キャビネット、マイクを通り、Quad Cortex に戻ってくる輪になる。送り出しは、専用の CAPTURE OUT を使う。隣の SEND は、ふだんの演奏で外部のエフェクターへ送るための端子で、ここでは使わない。INPUT 1 のギターは、写し取った音と本物のアンプを弾き比べるためにつないでおく。マイクは INPUT 2 へ入れ、本体の設定で入力の種類をマイクにする。以前のソフトの説明書では、マイクを INPUT 1 につなぐよう案内していたので、古い解説と食い違うことがある。迷ったら、本体の画面に出る接続図に従おう。SM57 はダイナミックマイクなので、ファンタム電源(=マイクに送る48Vの電気)は要らない。アンプとキャビネットの間は、必ずスピーカーケーブルを使う。見た目が似たギター用ケーブルは芯が細く、大きな電流を流すと熱を持ったり、アンプを傷めたりするおそれがある。真空管アンプは、スピーカーをつながないまま音を出すと故障の原因になるので、録る前に必ず確かめること。試験用の音は大きく、しばらく続く。耳を守り、近所に響かない時間を選ぼう。マイクで録ったキャプチャには、キャビネットとマイクの音まで含まれている。ライブで使うときに、さらにキャビネットの効果を重ねると、こもった音になりやすい。うまく写し取るコツは、先にアンプのつまみとマイクの位置で『これが好き』という音を作り切ること。写し取れるのは、その瞬間のつまみの位置の音なので、クリーン用、歪み用と、何種類か録っておくと便利だ。",
+      },
+    },
   ],
 };
