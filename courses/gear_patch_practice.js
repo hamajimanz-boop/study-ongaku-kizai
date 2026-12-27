@@ -11048,5 +11048,59 @@ window.COURSES["gear_patch_practice"] = {
         explain: "『ドライ』は加工していない原音、『ウェット』は効果をかけた音のこと。1台のアンプで両方を鳴らすと、原音とディレイが同じスピーカーの中で混ざり、深くかけるほど、弾いた瞬間の芯が埋もれやすい。原音のアンプを独立させると、真ん中の音はいつもはっきりしたまま、左右のディレイの量だけを自由に増やせる。SDE-3000EVH は、この鳴らし方のために3つの出力を持ち、3本のケーブルを挿すと、信号が自動で3つに分かれる。ただし、左右から何が出るかは設定しだい。説明書によると、出力の設定が『STEREO』のときは、左右に『原音+ディレイ』が出る。『Direct Mute』にすると、左右はディレイの音だけになる。『3本つないだのに、左右からも原音が聞こえる』ときは、まずここを確かめよう。SEND は、アンプのプリアンプ部分などをつなぐための端子で、左右のアンプへの出力ではない。役割の違う端子が並んでいるので、名前を読んでから挿すこと。左右のアンプには、JC-40 のような、歪みにくいアンプが向いている。ディレイの音をアンプで歪ませると、繰り返しがつぶれて濁りやすいからだ。歪みがほしいときは、歪みのペダルを SDE-3000EVH の手前に置くと、原音もディレイも同じ歪みになる。アンプを3台つなぐと、それぞれの電源のアースを通る輪ができ、『ブーン』というハムノイズが出ることがある。そんなときも、アンプの電源のアースを外すのは、感電の危険があるので絶対にしない。SDE-3000EVH には、信号側でアースを切るための専用ケーブルが付いているので、説明書の注意を読んで使おう。音量は、真ん中のアンプを先に決め、左右を下げた状態から少しずつ足すと、原音を邪魔しないバランスを見つけやすい。",
       },
     },
+    {
+      id: "linnstrument_hydrasynth_mpe",
+      order: 234,
+      title: "和音の中の1音だけを、指で揺らして曲げる。MPE対応のコントローラーでシンセを弾く(LinnStrument + ASM Hydrasynth Explorer + Scarlett 2i2)",
+      category: "配線問題",
+      hook: "ふつうの鍵盤でピッチベンド(=音の高さをなめらかに変える操作)を使うと、押さえている和音が全部いっしょに曲がってしまう。指1本ごとに別々の表情を付けられるようにしたのが、MPE という MIDI の使い方。パソコンにつながなくても弾けるように、コントローラーとシンセを直接つなごう。",
+      patch: {
+        scenario: "指の動きを読み取るコントローラー「Roger Linn Design LinnStrument」の USB 端子に、USB の電源アダプターから電気を送る。LinnStrument の MIDI OUT を、シンセサイザー「ASM Hydrasynth Explorer」の MIDI IN へ、MIDI ケーブルでつなぐ。Hydrasynth Explorer の OUTPUT L/MONO と R を、オーディオインターフェース「Focusrite Scarlett 2i2」の LINE 入力1と2へ、TRS ケーブル2本でつなぐ。Scarlett 2i2 は USB で「MacBook Air」へつなぎ、演奏を録音する。",
+        equipment: [
+          { id: "adapter", label: "USB の電源アダプター", icon: "5V", ports: [{ id: "usb", label: "USB(電源)", type: "usb", dir: "out" }] },
+          {
+            id: "linn",
+            label: "Roger Linn Design LinnStrument(コントローラー)",
+            icon: "Linn",
+            ports: [
+              { id: "usb", label: "USB(電源を受ける)", type: "usb", dir: "in" },
+              { id: "midiOut", label: "MIDI OUT (5ピンDIN)", type: "midi", dir: "out" },
+              { id: "midiIn", label: "MIDI IN (5ピンDIN)", type: "midi", dir: "in" },
+            ],
+          },
+          {
+            id: "hydra",
+            label: "ASM Hydrasynth Explorer(シンセ)",
+            icon: "Hydra",
+            ports: [
+              { id: "midiIn", label: "MIDI IN (5ピンDIN)", type: "midi", dir: "in" },
+              { id: "midiOut", label: "MIDI OUT (5ピンDIN)", type: "midi", dir: "out" },
+              { id: "outL", label: "OUTPUT L/MONO (TRS)", type: "trs", dir: "out" },
+              { id: "outR", label: "OUTPUT R (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+          {
+            id: "iface",
+            label: "Focusrite Scarlett 2i2",
+            icon: "2i2",
+            ports: [
+              { id: "in1", label: "LINE 入力 1 (TRS)", type: "trs", dir: "in" },
+              { id: "in2", label: "LINE 入力 2 (TRS)", type: "trs", dir: "in" },
+              { id: "usb", label: "USB-C", type: "usb", dir: "out" },
+            ],
+          },
+          { id: "mac", label: "MacBook Air(録音用)", icon: "Mac", ports: [{ id: "usb", label: "USB-C", type: "usb", dir: "in" }] },
+        ],
+        cablePalette: ["midi", "usb", "trs", "xlr", "cv"],
+        correctConnections: [
+          { from: "adapter.usb", to: "linn.usb", cable: "usb" },
+          { from: "linn.midiOut", to: "hydra.midiIn", cable: "midi" },
+          { from: "hydra.outL", to: "iface.in1", cable: "trs" },
+          { from: "hydra.outR", to: "iface.in2", cable: "trs" },
+          { from: "iface.usb", to: "mac.usb", cable: "usb" },
+        ],
+        explain: "MIDI では、音の高さを曲げる情報は、1音ずつではなく『チャンネル』という単位で伝わる。ふつうの鍵盤は、全部の音を1つのチャンネルで送るので、ベンドをかけると和音が丸ごと動く。MPE(=MIDI Polyphonic Expression)は、押さえた音ごとに別々のチャンネルを割り当て、1音ずつ独立して、揺らす、曲げる、押し込むという表情を送れるようにした決まりだ。ケーブルは、昔ながらの MIDI ケーブル1本でよい。大事なのは設定の方。LinnStrument の MIDI の出口は、はじめは USB になっているので、本体の設定で『MIDI JACKS』に切り替える。ここを忘れると、配線が正しくても音が出ない。次に、LinnStrument を音ごとに別のチャンネルを使う『ChPerNote』の MPE 用の状態にし、Hydrasynth の側でも MPE を有効にする。最後に、両方のベンドの幅をそろえる。MPE では上下48半音がよく使われる。幅が違うと、隣の音まで指を滑らせたつもりが、まるで違う高さになってしまう。『音は出るのに音程がおかしい』ときは、ここを疑おう。LinnStrument はそれ自体では音を出さないので、音は Hydrasynth の出力から録る。電源は、MIDI 端子を使う場合、USB の電源アダプターからもらえるので、パソコンにつながなくても演奏できる。Hydrasynth Explorer が同時に出せるのは8音まで。余韻の長い音色で和音を次々に弾くと、前の音が途中で切れることがある。演奏を MIDI でも録りたいときは、録音ソフトの側も MPE に対応している必要がある。指の表情は、音が鳴ったあとからの直しが難しいので、まずは音として録り、必要なら MIDI も残す、という順番で考えるとよい。",
+      },
+    },
   ],
 };
