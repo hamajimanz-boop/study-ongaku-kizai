@@ -11102,5 +11102,48 @@ window.COURSES["gear_patch_practice"] = {
         explain: "MIDI では、音の高さを曲げる情報は、1音ずつではなく『チャンネル』という単位で伝わる。ふつうの鍵盤は、全部の音を1つのチャンネルで送るので、ベンドをかけると和音が丸ごと動く。MPE(=MIDI Polyphonic Expression)は、押さえた音ごとに別々のチャンネルを割り当て、1音ずつ独立して、揺らす、曲げる、押し込むという表情を送れるようにした決まりだ。ケーブルは、昔ながらの MIDI ケーブル1本でよい。大事なのは設定の方。LinnStrument の MIDI の出口は、はじめは USB になっているので、本体の設定で『MIDI JACKS』に切り替える。ここを忘れると、配線が正しくても音が出ない。次に、LinnStrument を音ごとに別のチャンネルを使う『ChPerNote』の MPE 用の状態にし、Hydrasynth の側でも MPE を有効にする。最後に、両方のベンドの幅をそろえる。MPE では上下48半音がよく使われる。幅が違うと、隣の音まで指を滑らせたつもりが、まるで違う高さになってしまう。『音は出るのに音程がおかしい』ときは、ここを疑おう。LinnStrument はそれ自体では音を出さないので、音は Hydrasynth の出力から録る。電源は、MIDI 端子を使う場合、USB の電源アダプターからもらえるので、パソコンにつながなくても演奏できる。Hydrasynth Explorer が同時に出せるのは8音まで。余韻の長い音色で和音を次々に弾くと、前の音が途中で切れることがある。演奏を MIDI でも録りたいときは、録音ソフトの側も MPE に対応している必要がある。指の表情は、音が鳴ったあとからの直しが難しいので、まずは音として録り、必要なら MIDI も残す、という順番で考えるとよい。",
       },
     },
+    {
+      id: "loopback_latency_hw_insert_160a",
+      order: 235,
+      title: "外部のコンプに通すと、録った音が少し遅れる。ケーブル1本の『折り返し』で遅れを測る(Scarlett 4i4 + dbx 160A)",
+      category: "配線問題",
+      hook: "DAW(=パソコンの録音・編集ソフト)のドラムを、外に置いたコンプレッサーに通して録り直したら、元の音とわずかにずれて、重ねると薄い音になった。機械が壊れたわけではなく、音がパソコンの外へ出て戻るまでの『往復の時間』のせいだ。何サンプル遅れるのかを、実際に測るための配線をしよう。",
+      patch: {
+        scenario: "「Mac」と、オーディオインターフェース「Focusrite Scarlett 4i4」を USB でつなぐ。4i4 の LINE OUTPUT 3 から、コンプレッサー「dbx 160A」の INPUT へ TRS ケーブルで送り、160A の OUTPUT を LINE INPUT 3 へ戻す。比べるための基準として、LINE OUTPUT 4 と LINE INPUT 4 を、TRS ケーブル1本で直接つなぐ。DAW から出力3と4へ同じ『カチッ』という短い音を同時に送り、入力3と4に戻った音を録音する。",
+        equipment: [
+          { id: "mac", label: "Mac(DAW)", icon: "Mac", ports: [{ id: "usb", label: "USB-C", type: "usb", dir: "out" }] },
+          {
+            id: "iface",
+            label: "Focusrite Scarlett 4i4",
+            icon: "4i4",
+            ports: [
+              { id: "usb", label: "USB-C", type: "usb", dir: "in" },
+              { id: "out3", label: "LINE OUTPUT 3 (TRS)", type: "trs", dir: "out" },
+              { id: "out4", label: "LINE OUTPUT 4 (TRS)", type: "trs", dir: "out" },
+              { id: "in3", label: "LINE INPUT 3 (TRS)", type: "trs", dir: "in" },
+              { id: "in4", label: "LINE INPUT 4 (TRS)", type: "trs", dir: "in" },
+              { id: "phones", label: "PHONES", type: "trs", dir: "out" },
+            ],
+          },
+          {
+            id: "comp",
+            label: "dbx 160A(コンプレッサー)",
+            icon: "160A",
+            ports: [
+              { id: "in", label: "INPUT (TRS)", type: "trs", dir: "in" },
+              { id: "out", label: "OUTPUT (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+        ],
+        cablePalette: ["trs", "usb", "xlr", "optical", "speaker"],
+        correctConnections: [
+          { from: "mac.usb", to: "iface.usb", cable: "usb" },
+          { from: "iface.out3", to: "comp.in", cable: "trs" },
+          { from: "comp.out", to: "iface.in3", cable: "trs" },
+          { from: "iface.out4", to: "iface.in4", cable: "trs" },
+        ],
+        explain: "DAW の音が外の機材を通って戻るまでには、データをためる『バッファ』、デジタルから電気の音への変換、電気の音からデジタルへの変換、という段階がある。それぞれで少しずつ時間がかかり、合計が『往復のレイテンシー(遅れ)』になる。出力を入力へ直接つなぐ配線を『ループバック(折り返し)』と呼び、送った音と戻った音の位置を波形で比べれば、その遅れを自分の環境で測れる。たとえば 44.1kHz で録って441サンプル遅れていたら、441 ÷ 44,100 = 0.01秒、つまり10ミリ秒の遅れ。今回のように、コンプを通る道と、ケーブルだけの道を並べると、原因も分かる。dbx 160A はアナログの機械なので、2つの結果はほとんど同じになるはずだ。遅れの正体はコンプではなく、変換とバッファだと確かめられる。デジタルの機材をつないだ場合は、その中でも変換が行われるので、ケーブルだけの道より遅くなる。測った数字は、DAW の設定に入れて使う。外部の機材を通す機能に、遅れを補正する欄があるソフトなら、そこに入力する。ないときは、録った音をその分だけ前へ動かす。遅れは、バッファの大きさやサンプルレート(=1秒間に音を記録する回数)を変えると変わるので、作業の設定を決めてから測ろう。DAW がインターフェースから受け取った数字を使って自動で補正することもあるが、実際の値と少し違う場合があり、測る意味はそこにある。注意したいのは、入力4の音を出力4へ送り返す設定にしないこと。音が輪の中を回り続け、急に大きな音になる。録音中のトラックのモニターを切り、出力3と4がスピーカーに出ていないことを確かめ、小さな音量から始めよう。",
+      },
+    },
   ],
 };
