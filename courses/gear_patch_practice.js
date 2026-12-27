@@ -10960,5 +10960,57 @@ window.COURSES["gear_patch_practice"] = {
         explain: "キャプチャは、アンプに決まった試験用の音を流し、出てきた音と比べて『この音を入れると、こう変わる』という関係を機械に学ばせる仕組み。だから配線は、Quad Cortex から出て、アンプ、キャビネット、マイクを通り、Quad Cortex に戻ってくる輪になる。送り出しは、専用の CAPTURE OUT を使う。隣の SEND は、ふだんの演奏で外部のエフェクターへ送るための端子で、ここでは使わない。INPUT 1 のギターは、写し取った音と本物のアンプを弾き比べるためにつないでおく。マイクは INPUT 2 へ入れ、本体の設定で入力の種類をマイクにする。以前のソフトの説明書では、マイクを INPUT 1 につなぐよう案内していたので、古い解説と食い違うことがある。迷ったら、本体の画面に出る接続図に従おう。SM57 はダイナミックマイクなので、ファンタム電源(=マイクに送る48Vの電気)は要らない。アンプとキャビネットの間は、必ずスピーカーケーブルを使う。見た目が似たギター用ケーブルは芯が細く、大きな電流を流すと熱を持ったり、アンプを傷めたりするおそれがある。真空管アンプは、スピーカーをつながないまま音を出すと故障の原因になるので、録る前に必ず確かめること。試験用の音は大きく、しばらく続く。耳を守り、近所に響かない時間を選ぼう。マイクで録ったキャプチャには、キャビネットとマイクの音まで含まれている。ライブで使うときに、さらにキャビネットの効果を重ねると、こもった音になりやすい。うまく写し取るコツは、先にアンプのつまみとマイクの位置で『これが好き』という音を作り切ること。写し取れるのは、その瞬間のつまみの位置の音なので、クリーン用、歪み用と、何種類か録っておくと便利だ。",
       },
     },
+    {
+      id: "powerstage170_hx_stomp_cab_foh",
+      order: 232,
+      title: "足元に置ける小さなパワーアンプで、アンプシミュレーターを本物のキャビネットから鳴らす(Line 6 HX Stomp + Seymour Duncan PowerStage 170 + Marshall 1960A)",
+      category: "配線問題",
+      hook: "音作りはマルチエフェクターで済ませたい。でも、背中にキャビネットの音圧を感じながら弾きたい。そんなときは、ペダルボードに載る大きさのパワーアンプが役に立つ。ステージのキャビネットと、客席の PA(=客席に音を届ける音響設備)へ、それぞれに合った音を分けて送る配線をしよう。",
+      patch: {
+        scenario: "ギター「Fender Stratocaster」を、マルチエフェクター「Line 6 HX Stomp」の INPUT L/MONO へつなぐ。HX Stomp の中で信号を2つに分け、OUTPUT L/MONO からはキャビネットの効果をかけない音、OUTPUT R からはかけた音が出るように設定してある。L/MONO は、パワーアンプ「Seymour Duncan PowerStage 170」の INPUT へ。PowerStage 170 の SPEAKER OUT は、キャビネット「Marshall 1960A」の 4Ω の入力へつなぐ。R は、DI(=楽器の信号を、長いケーブルで送れるマイク用の信号に変える箱)「Radial ProDI」の INPUT へ入れ、XLR で会場のミキサー「Yamaha MG12XU」のチャンネル1へ送る。",
+        equipment: [
+          { id: "guitar", label: "Fender Stratocaster", icon: "Strat", ports: [{ id: "out", label: "OUTPUT (フォーン)", type: "ts", dir: "out" }] },
+          {
+            id: "hx",
+            label: "Line 6 HX Stomp(マルチエフェクター)",
+            icon: "HX",
+            ports: [
+              { id: "in", label: "INPUT L/MONO (フォーン)", type: "ts", dir: "in" },
+              { id: "outL", label: "OUTPUT L/MONO(キャビなしの音)", type: "ts", dir: "out" },
+              { id: "outR", label: "OUTPUT R(キャビありの音)", type: "ts", dir: "out" },
+            ],
+          },
+          {
+            id: "ps",
+            label: "Seymour Duncan PowerStage 170(パワーアンプ)",
+            icon: "PS170",
+            ports: [
+              { id: "in", label: "INPUT (フォーン)", type: "ts", dir: "in" },
+              { id: "spk", label: "SPEAKER OUT", type: "speaker", dir: "out" },
+            ],
+          },
+          { id: "cab", label: "Marshall 1960A(キャビネット)", icon: "1960A", ports: [{ id: "in", label: "MONO INPUT (4Ω)", type: "speaker", dir: "in" }] },
+          {
+            id: "di",
+            label: "Radial ProDI(DI)",
+            icon: "ProDI",
+            ports: [
+              { id: "in", label: "INPUT (フォーン)", type: "ts", dir: "in" },
+              { id: "out", label: "OUTPUT (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          { id: "mixer", label: "Yamaha MG12XU(会場のミキサー)", icon: "MG12XU", ports: [{ id: "ch1", label: "CH1 MIC (XLR)", type: "xlr", dir: "in" }] },
+        ],
+        cablePalette: ["ts", "speaker", "xlr", "rca", "usb"],
+        correctConnections: [
+          { from: "guitar.out", to: "hx.in", cable: "ts" },
+          { from: "hx.outL", to: "ps.in", cable: "ts" },
+          { from: "ps.spk", to: "cab.in", cable: "speaker" },
+          { from: "hx.outR", to: "di.in", cable: "ts" },
+          { from: "di.out", to: "mixer.ch1", cable: "xlr" },
+        ],
+        explain: "HX Stomp の出力は、ミキサーや次の機材へ渡すための小さな信号で、キャビネットを直接鳴らす力はない。その間に入って、スピーカーを動かせる大きさまで信号を持ち上げるのがパワーアンプの役目。PowerStage 170 は、ペダルや、アンプの音をまねる機械と組み合わせることを想定した小型のパワーアンプだ。大事なのは、2つの出口で音を変えること。本物のキャビネットは、それ自体が高い音を丸める働きを持つ。そこへキャビネットの効果をかけた音を送ると、同じ働きが二重になり、こもって聞こえやすい。反対に、PA のスピーカーは音をそのまま出すので、キャビネットの効果がない音を送ると、ジリジリと耳に痛い音になる。だから、ステージ側は『効果なし』、PA 側は『効果あり』にする。HX Stomp では、信号の道を2つに分け、片方を左いっぱい、もう片方を右いっぱいに振り、キャビネットの効果を右の道にだけ置くと、この形が作れる。スピーカーの抵抗の大きさ(Ω)によって、出せる力も変わる。メーカーの案内では、PowerStage 170 は 4Ω で170W、8Ω で85W、16Ω で43W が目安。つなげるのは合計 4Ω 以上のキャビネットなので、4Ω の 1960A をつないだら、もう1台を並列で足してはいけない。1960A は 4Ω と 16Ω の両方の入り口を持つので、挿す前に背面の表示と切り替えを確かめよう。パワーアンプからキャビネットまでは、太い芯のスピーカーケーブルを使う。電源を入れるときは、PowerStage の音量をゼロにしてから入れ、少しずつ上げる。ステージの音量をつまみ1つで変えても、PA へ送る音量には影響しないのも、この配線の便利なところだ。",
+      },
+    },
   ],
 };
