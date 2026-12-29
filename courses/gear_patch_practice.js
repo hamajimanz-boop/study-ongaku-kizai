@@ -11263,5 +11263,72 @@ window.COURSES["gear_patch_practice"] = {
         explain: "『5.1.2ch』は、耳の高さのスピーカーが5本、低音用のサブウーファーが1台、高い位置のスピーカーが2本、という意味。AVR-X1800H は、この並びに対応している。スタジオの Atmos では、12本ほどのスピーカーで作ることが多いが、家庭ではもっと少ない。Atmos は、音の位置の情報をいっしょに送り、再生する側の機械が、手元のスピーカーの数に合わせて鳴らし方を計算する仕組みなので、本数が違っても再生できる。ただし、聞こえ方は変わる。だから、実際の環境で確かめる意味がある。つなぎ方でいちばん大事なのは、Apple TV 4K をテレビではなく、AV アンプに直接つなぐこと。Apple も、サウンドバーや AV アンプの HDMI 入力へ直接つなぐようにすすめている。テレビを経由すると、テレビの機種によっては Atmos の音がアンプまで届かないからだ。テレビの光デジタル出力も、Atmos の音を送る用途には向かないので、ここでは使わない。つないだら、Apple TV の音声の設定と、ミュージックアプリの Dolby Atmos の設定を確かめ、曲を再生したときに、AV アンプの画面に Dolby Atmos と出ているかを見る。ただの『ステレオ』や別の表示なら、立体の音にはなっていない。スピーカーケーブルは、赤と黒(+と−)を、アンプ側とスピーカー側で必ずそろえる。1本だけ逆にすると、音の位置がぼやけ、低い音がやせる。芯線がはみ出して隣の端子に触れると故障の原因になるので、配線はアンプの電源コードを抜いてから行う。サブウーファーはアンプを内蔵しているので、スピーカーケーブルではなく、RCA ケーブルで信号だけを送る。最後に、付属の測定用マイクで音量と距離を自動で合わせておこう。確かめたいのは、歌が真ん中で埋もれていないか、後ろや上の音だけが目立たないか、そしてステレオ版と続けて聴いて、音量や印象が離れすぎていないか。気になった点をメモして、次のミックスに生かそう。",
       },
     },
+    {
+      id: "kenton_lndr_long_midi_run",
+      order: 238,
+      title: "ステージの鍵盤から、40メートル離れた部屋の音源を鳴らす。MIDIを遠くまで送る2つ1組の箱(Kenton LNDR + Roland A-88MKII + INTEGRA-7)",
+      category: "配線問題",
+      hook: "劇場の公演で、鍵盤はステージ、音源は客席後ろの操作室に置くことになった。その距離は約40メートル。ふつうのMIDIケーブルでつなげる長さは、15メートルまでが目安とされている。信号を強くして送る箱と、それを元に戻す箱を使って配線しよう。",
+      patch: {
+        scenario: "ステージのMIDIキーボード「Roland A-88MKII」の MIDI OUT を、短いMIDIケーブルで「Kenton LNDR」の親機の MIDI IN へつなぐ。親機と子機の間は、40メートルの CAT5e のLANケーブル(=パソコンのネットワークに使うものと同じ形のケーブル)1本で直結する。操作室では、子機の MIDI OUT から音源「Roland INTEGRA-7」の MIDI IN へ、MIDIケーブルでつなぐ。INTEGRA-7 の OUTPUT L と R は、ミキサー「Yamaha MG16XU」のライン入力 9 と 10 へ TRS ケーブルで送る。電源の配線は省略する。",
+        equipment: [
+          {
+            id: "kbd",
+            label: "Roland A-88MKII(MIDIキーボード・ステージ)",
+            icon: "A-88",
+            ports: [
+              { id: "midiOut", label: "MIDI OUT", type: "midi", dir: "out" },
+              { id: "usb", label: "USB", type: "usb", dir: "out" },
+            ],
+          },
+          {
+            id: "main",
+            label: "Kenton LNDR 親機(ステージ側)",
+            icon: "LNDR 親",
+            ports: [
+              { id: "midiIn", label: "MIDI IN", type: "midi", dir: "in" },
+              { id: "link", label: "CAT5e 端子 (RJ45)", type: "ethernet", dir: "out" },
+            ],
+          },
+          {
+            id: "sub",
+            label: "Kenton LNDR 子機(操作室側)",
+            icon: "LNDR 子",
+            ports: [
+              { id: "link", label: "CAT5e 端子 (RJ45)", type: "ethernet", dir: "in" },
+              { id: "midiOut", label: "MIDI OUT", type: "midi", dir: "out" },
+            ],
+          },
+          {
+            id: "module",
+            label: "Roland INTEGRA-7(音源モジュール・操作室)",
+            icon: "INTEGRA",
+            ports: [
+              { id: "midiIn", label: "MIDI IN", type: "midi", dir: "in" },
+              { id: "outL", label: "OUTPUT L (TRS)", type: "trs", dir: "out" },
+              { id: "outR", label: "OUTPUT R (TRS)", type: "trs", dir: "out" },
+            ],
+          },
+          {
+            id: "mixer",
+            label: "Yamaha MG16XU(ミキサー・操作室)",
+            icon: "MG16XU",
+            ports: [
+              { id: "in9", label: "LINE IN 9 (L)", type: "trs", dir: "in" },
+              { id: "in10", label: "LINE IN 10 (R)", type: "trs", dir: "in" },
+            ],
+          },
+        ],
+        cablePalette: ["midi", "ethernet", "trs", "usb", "xlr"],
+        correctConnections: [
+          { from: "kbd.midiOut", to: "main.midiIn", cable: "midi" },
+          { from: "main.link", to: "sub.link", cable: "ethernet" },
+          { from: "sub.midiOut", to: "module.midiIn", cable: "midi" },
+          { from: "module.outL", to: "mixer.in9", cable: "trs" },
+          { from: "module.outR", to: "mixer.in10", cable: "trs" },
+        ],
+        explain: "MIDIケーブルを流れるのは音ではなく、『どの鍵盤を、どの強さで弾いたか』という演奏の情報。ケーブルが長くなると信号の形が崩れ、音が鳴らない、鳴りっぱなしになる、といった間違いが起きやすくなるため、15メートルが上限の目安とされている。Kenton LNDR は、MIDIの信号を、雑音に強いバランス(=2本の線で逆向きの信号を送り、途中で乗った雑音を打ち消す方式)に変えて送り、反対側で元のMIDIに戻す。メーカーは、CAT5e のケーブルで最大1000メートルまで送れるとしている。いちばん大事な注意は、LANケーブルを使っていても、ネットワークの信号ではないこと。親機と子機は必ず1本のケーブルで直結し、途中に Wi-Fi ルーターやスイッチングハブを入れない。メーカーも、形が同じ端子でも、ほかの機器には絶対につながないように注意している。舞台袖に Dante や照明用のLANケーブルもあるときは、両端に『MIDI専用』と書いたテープを貼っておこう。電源は、付属のアダプターを親機につなぐ。子機は、説明書によると、同じケーブルを通して親機から電気を受け取る。LNDR は両方向に送れるので、操作室からステージへMIDIを返すこともできる。もう1つの考え方は、音源をステージに置き、音の方を XLR で長く送る方法。音源を操作室で触る必要がないなら、その方が簡単なことも多い。どちらを長く伸ばすかは、本番中に誰がどの機材を触るかで決めよう。",
+      },
+    },
   ],
 };
