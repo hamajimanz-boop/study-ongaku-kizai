@@ -11330,5 +11330,49 @@ window.COURSES["gear_patch_practice"] = {
         explain: "MIDIケーブルを流れるのは音ではなく、『どの鍵盤を、どの強さで弾いたか』という演奏の情報。ケーブルが長くなると信号の形が崩れ、音が鳴らない、鳴りっぱなしになる、といった間違いが起きやすくなるため、15メートルが上限の目安とされている。Kenton LNDR は、MIDIの信号を、雑音に強いバランス(=2本の線で逆向きの信号を送り、途中で乗った雑音を打ち消す方式)に変えて送り、反対側で元のMIDIに戻す。メーカーは、CAT5e のケーブルで最大1000メートルまで送れるとしている。いちばん大事な注意は、LANケーブルを使っていても、ネットワークの信号ではないこと。親機と子機は必ず1本のケーブルで直結し、途中に Wi-Fi ルーターやスイッチングハブを入れない。メーカーも、形が同じ端子でも、ほかの機器には絶対につながないように注意している。舞台袖に Dante や照明用のLANケーブルもあるときは、両端に『MIDI専用』と書いたテープを貼っておこう。電源は、付属のアダプターを親機につなぐ。子機は、説明書によると、同じケーブルを通して親機から電気を受け取る。LNDR は両方向に送れるので、操作室からステージへMIDIを返すこともできる。もう1つの考え方は、音源をステージに置き、音の方を XLR で長く送る方法。音源を操作室で触る必要がないなら、その方が簡単なことも多い。どちらを長く伸ばすかは、本番中に誰がどの機材を触るかで決めよう。",
       },
     },
+    {
+      id: "clarity_m_optical_loudness_meter",
+      order: 239,
+      title: "配信用の音量を、画面ではなく専用の機械で見張る。ラウドネスメーターを光デジタルでつなぐ(TC Electronic Clarity M Stereo + RME Babyface Pro FS + Genelec 8030C)",
+      category: "配線問題",
+      hook: "ミックスの画面は、いつもプラグインの窓でいっぱい。音量のメーターが後ろに隠れて、書き出してから『大きすぎた』と気づくことが続いている。机の上に置いて、いつでも目に入る専用のメーターへ、スピーカーと同じ音を送ろう。",
+      patch: {
+        scenario: "ノートパソコンと「RME Babyface Pro FS」を USB でつなぐ。Babyface のアナログ出力 1 と 2(XLR)から、左右のモニタースピーカー「Genelec 8030C」へ XLR ケーブルでつなぐ。同じ2ミックス(=左右2chにまとめた完成形の音)を、Babyface の光デジタル出力から、ラウドネスメーター「TC Electronic Clarity M Stereo」の光デジタル入力へ、光ケーブルで送る。Babyface の光出力は S/PDIF に設定しておく。メーターの USB 端子は今回は使わない。電源の配線は省略する。",
+        equipment: [
+          { id: "pc", label: "ノートパソコン(DAW)", icon: "PC", ports: [{ id: "usb", label: "USB", type: "usb", dir: "out" }] },
+          {
+            id: "bface",
+            label: "RME Babyface Pro FS(光出力はS/PDIFに設定)",
+            icon: "Babyface",
+            ports: [
+              { id: "usb", label: "USB", type: "usb", dir: "in" },
+              { id: "out1", label: "ANALOG OUT 1 (XLR)", type: "xlr", dir: "out" },
+              { id: "out2", label: "ANALOG OUT 2 (XLR)", type: "xlr", dir: "out" },
+              { id: "opt", label: "OPTICAL OUT (光)", type: "optical", dir: "out" },
+              { id: "phones", label: "PHONES", type: "trs", dir: "out" },
+            ],
+          },
+          { id: "spkL", label: "Genelec 8030C(左)", icon: "8030C L", ports: [{ id: "in", label: "INPUT (XLR)", type: "xlr", dir: "in" }] },
+          { id: "spkR", label: "Genelec 8030C(右)", icon: "8030C R", ports: [{ id: "in", label: "INPUT (XLR)", type: "xlr", dir: "in" }] },
+          {
+            id: "meter",
+            label: "TC Electronic Clarity M Stereo(ラウドネスメーター)",
+            icon: "Clarity M",
+            ports: [
+              { id: "opt", label: "OPTICAL IN (光)", type: "optical", dir: "in" },
+              { id: "usb", label: "USB(プラグイン用)", type: "usb", dir: "in" },
+            ],
+          },
+        ],
+        cablePalette: ["usb", "xlr", "optical", "trs", "rca"],
+        correctConnections: [
+          { from: "pc.usb", to: "bface.usb", cable: "usb" },
+          { from: "bface.out1", to: "spkL.in", cable: "xlr" },
+          { from: "bface.out2", to: "spkR.in", cable: "xlr" },
+          { from: "bface.opt", to: "meter.opt", cable: "optical" },
+        ],
+        explain: "ラウドネスは、人の耳が感じる大きさに近づけて測った音量のこと。単位は LUFS(=数字が0に近いほど大きい)で、曲全体の平均、直前の数秒、瞬間の3つを見分けて使う。Clarity M Stereo は、これを机の上の画面に出し続ける専用機。光デジタルでつなぐと、パソコンのどのアプリで鳴らした音でも、Babyface を通る限り同じ条件で測れる。つまずきやすいのは、光端子の形式。同じ形の端子でも、8chを送る ADAT と、2chを送る S/PDIF の2種類の信号がある。Babyface Pro FS は、この出力をどちらかに切り替えられるので、S/PDIF に合わせる。ADAT のままだと、メーターは正しく読み取れない。次に、TotalMix FX(=Babyface の音の行き先を決めるソフト)で、アナログ出力 1/2 と同じ音を、光出力にも送る。このとき、スピーカーの音量つまみを動かしても、光出力の音量は変わらないようにしておくのが大切。いっしょに動くと、聴く音量を下げただけで、測った数字まで下がってしまう。別の方法として、メーターの USB をパソコンにつなぎ、DAW に専用のプラグインを挿して測ることもできる。その場合は、マスターのいちばん最後に挿す。数字の目安として、Spotify は通常の再生で約 -14 LUFS にそろえると案内しているが、これは再生側が音量を合わせる基準で、必ずその値で仕上げるという決まりではない。曲の途中の数字に一喜一憂せず、頭から終わりまで通して再生し、最後に全体の平均と、トゥルーピーク(=波形の間も計算した本当の最大値)を確かめよう。",
+      },
+    },
   ],
 };
