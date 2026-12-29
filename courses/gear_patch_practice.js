@@ -11507,5 +11507,53 @@ window.COURSES["gear_patch_practice"] = {
         explain: "縦に並べて、全体を1本の長いスピーカーのように働かせる方式を、ラインアレイと呼ぶ。上下に音が広がりにくいので、天井や足元へ逃げる音が減り、遠くの席まで届きやすい。HDL 6-A はアンプ内蔵なので、太いスピーカーケーブルは使わず、ミキサーからの音の信号と、電源の2種類を配る。音の信号はごく小さな電気なので、LINK で4台を1列につないでも負担は小さい。電源は話が違う。1台目の電源端子には、その先につないだ全部の台の電流が流れる。RCF の説明書では、電源を数珠つなぎにできるのは、230V の地域で合計6台、115V の地域では合計3台までとされ、超えると火災の危険があると警告している。同じ電力を使うなら、電圧が低いほど電流は大きくなる。日本の 100V は 115V よりさらに低いので、4台を1列につなぐのは避け、2台ずつに分けた。実際の現場では、使う機材が日本の電源に対応しているか、何台までつなげるか、回路の容量が足りるかを、輸入元の資料と電源の担当者に必ず確かめること。もう1つ大事なのが、吊る作業。スピーカーを頭の上に吊るすには、専用の金具、重さと角度の計算、資格や経験のある人が必要になる。RCF も、専用のソフトで角度と安全率を計算してから吊るように求めている。音のために必要なのは、台と台の角度の調整。上の台は遠くの席へ、下の台は近くの席へ向け、客席の形に合わせて少しずつ曲げる。電源を入れるのはミキサーが先、スピーカーが最後。本番前に、1台ずつ音が出ているかを確かめてから吊り上げれば、上げたあとの手直しを防げる。",
       },
     },
+    {
+      id: "recital_tape_out_sscdr250n",
+      order: 242,
+      title: "ピアノ発表会で、会場に司会の声を流しながら、演奏をその場で録音する(Mackie 1202VLZ4 + TASCAM SS-CDR250N + Neumann KM 184 ×2)",
+      category: "配線問題",
+      hook: "教室のピアノ発表会で、『録音を家族に配りたい』と頼まれた。会場のスピーカーから出すのは司会の声だけでよいが、録音には、ピアノと司会の両方を入れたい。小さなミキサーの出口を2種類使い分けて、会場用と録音用を分けて配線しよう。",
+      patch: {
+        scenario: "ピアノの前に立てた「Neumann KM 184」2本を、ミキサー「Mackie 1202VLZ4」の MIC 1 と 2 へ。司会用の「Shure SM58」を MIC 3 へつなぐ。録音には、2つのマイクと司会の声をまとめたメインミックスを使い、TAPE OUT の L と R(RCA)から、録音機「TASCAM SS-CDR250N」のアンバランス入力 L と R(RCA)へつなぐ。会場には、AUX SEND 1(=チャンネルごとに送る量を決められる、別の出口)から、パワードスピーカー「Yamaha DXR12mkII」へ TRS ケーブルで送る。AUX 1 のつまみは、司会のチャンネルだけを上げておく。電源の配線は省略する。",
+        equipment: [
+          { id: "pnoL", label: "Neumann KM 184(ピアノ・左)", icon: "KM184 L", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          { id: "pnoR", label: "Neumann KM 184(ピアノ・右)", icon: "KM184 R", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          { id: "mc", label: "Shure SM58(司会)", icon: "SM58", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          {
+            id: "mixer",
+            label: "Mackie 1202VLZ4(+48V オン)",
+            icon: "1202VLZ4",
+            ports: [
+              { id: "mic1", label: "MIC 1 (XLR)", type: "xlr", dir: "in" },
+              { id: "mic2", label: "MIC 2 (XLR)", type: "xlr", dir: "in" },
+              { id: "mic3", label: "MIC 3 (XLR)", type: "xlr", dir: "in" },
+              { id: "tapeL", label: "TAPE OUT L (RCA)", type: "rca", dir: "out" },
+              { id: "tapeR", label: "TAPE OUT R (RCA)", type: "rca", dir: "out" },
+              { id: "aux1", label: "AUX SEND 1 (フォーン)", type: "trs", dir: "out" },
+            ],
+          },
+          {
+            id: "rec",
+            label: "TASCAM SS-CDR250N(録音機)",
+            icon: "CDR250N",
+            ports: [
+              { id: "inL", label: "UNBALANCED IN L (RCA)", type: "rca", dir: "in" },
+              { id: "inR", label: "UNBALANCED IN R (RCA)", type: "rca", dir: "in" },
+            ],
+          },
+          { id: "spk", label: "Yamaha DXR12mkII(会場用)", icon: "DXR12", ports: [{ id: "in", label: "INPUT (フォーン)", type: "trs", dir: "in" }] },
+        ],
+        cablePalette: ["xlr", "rca", "trs", "speaker", "usb"],
+        correctConnections: [
+          { from: "pnoL.out", to: "mixer.mic1", cable: "xlr" },
+          { from: "pnoR.out", to: "mixer.mic2", cable: "xlr" },
+          { from: "mc.out", to: "mixer.mic3", cable: "xlr" },
+          { from: "mixer.tapeL", to: "rec.inL", cable: "rca" },
+          { from: "mixer.tapeR", to: "rec.inR", cable: "rca" },
+          { from: "mixer.aux1", to: "spk.in", cable: "trs" },
+        ],
+        explain: "ポイントは、『録音に入れたい音』と『会場に流したい音』が違うこと。グランドピアノは、小さな会場ならスピーカーなしで十分に聞こえる。ピアノのマイクの音まで会場のスピーカーに出すと、不自然に大きくなるうえ、その音がまたマイクに入って、ハウリング(=『キーン』という音)の原因になる。そこで、メインミックスは録音専用と考え、会場には AUX SEND から司会の声だけを送る。1202VLZ4 の TAPE OUT には、メインミックスと同じ音が出ている。説明書によると、メインの音量つまみを動かすと TAPE OUT の音量も変わるので、録音が始まったら、このつまみには触らない。ピアノの2本は、パン(=左右の位置を決めるつまみ)を左と右に振り、司会は真ん中に置く。KM 184 はコンデンサーマイクなので、+48V のファンタム電源を入れる。SM58 には、正しい XLR ケーブルなら、かかっていても問題ない。録音機は、まず SD カードに録ることをすすめる。SS-CDR250N は CD-R にも記録できるが、CD-R は書き込みに失敗すると、やり直しがきかない。カードに録っておけば、あとで曲ごとに区切り、よい状態の CD やデータを何度でも作れる。カードを2枚入れて、同じ内容を両方に録る機能もあるので、やり直しのできない本番では使っておこう。録音の音量は、リハーサルでいちばん大きく弾いてもらい、最大でも -12dB くらいに収めて余裕を残す。録音機の出力を TAPE IN につないで、録音中に TAPE をメインミックスへ送ると、音がぐるぐる回って大きな雑音になる。説明書にも注意があるので、録音中はその操作をしないこと。最後に、録音を配ってよいかを、出演者と保護者に確かめ、曲の著作権の手続きも忘れずに。",
+      },
+    },
   ],
 };
