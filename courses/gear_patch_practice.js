@@ -11593,5 +11593,57 @@ window.COURSES["gear_patch_practice"] = {
         explain: "コンガは、手のひらや指の当て方だけで、低く響く音、丸い『トン』、鋭い『パン』を叩き分ける楽器。マイクが皮に近すぎると、手が当たる音ばかりが目立ち、胴の響きが入らない。皮から30センチほど離し、少し上から、斜め45度くらいで皮の端と真ん中の間を狙うところから始めよう。録音の本では、15センチから60センチくらいまで幅広くすすめられているので、耳で決めてよい。MD 421-II は、大きな音に強いダイナミックマイクで、叩いた瞬間の音と胴の太さの両方をとらえやすく、コンガの録音でよく名前が挙がる。本体には、低い音を段階的に削る切り替えリングが付いている。M の側が低い音を残す位置、S の側が削る位置なので、トゥンバでは M の側にしておく。ボンゴは小さくて音が高く、立ち上がりも速いので、細かい音まで拾える KM 184 を選んだ。コンデンサーマイクなので、+48V のファンタム電源を入れる。Clarett+ 8Pre の +48V は、入力1〜4にまとめてかかるが、MD 421-II のようなダイナミックマイクは、正しい XLR ケーブルでつないでいれば問題ない。3本のマイクには、隣の太鼓の音も必ず入る。目安は、マイクどうしの間隔を、マイクから皮までの距離の3倍以上あけること。それでも、混ぜたときに低い音がやせたら、1本の極性(=波の上下の向き)を反転して聴き比べる。床が硬いと、反射した音で響きが濁るので、演奏者の足元にじゅうたんを敷く。ただし、低い音は胴の下から抜けるので、底を床にぴったり付けず、少し傾けるか、スタンドに載せて叩いてもらおう。ミックスでは、2本のコンガを左右に少しだけ開き、ボンゴをその反対側に置くと、手の動きが見えるような広がりになる。",
       },
     },
+    {
+      id: "clavinet_d6_wah_twin_reverb",
+      order: 244,
+      title: "ファンクの『チャカポコ』を鍵盤で鳴らす。クラビネットをワウに通して、ギターアンプから録る(Hohner Clavinet D6 + Dunlop Cry Baby GCB95 + Fender '65 Twin Reverb)",
+      category: "配線問題",
+      hook: "70年代のファンクで聞こえる、ギターのようにはじける鍵盤の音。その正体は、中に本物の弦が張られた電気鍵盤、クラビネットだ。足でワウを踏みながら弾き、アンプの音をマイクで録る。同時に、加工前の音も残しておけるように配線しよう。",
+      patch: {
+        scenario: "「Hohner Clavinet D6」の出力を、DIボックス(=楽器の信号を、マイクケーブルで送れる形に変える箱)「Radial J48」の INPUT へつなぐ。J48 の THRU(=入った音をそのまま出す端子)から、ワウペダル「Dunlop Cry Baby GCB95」の INPUT へ。ワウの OUTPUT から、ギターアンプ「Fender '65 Twin Reverb」へつなぐ。ここまでは TS のシールドケーブルを使う。アンプの前に「Shure SM57」を立て、「Focusrite Scarlett 18i20」の MIC IN 1 へ。J48 の XLR 出力は、加工前の音として MIC IN 2 へ送る。アンプの電源などの配線は省略する。",
+        equipment: [
+          { id: "clav", label: "Hohner Clavinet D6(9V電池で動作)", icon: "D6", ports: [{ id: "out", label: "OUTPUT (フォーン)", type: "ts", dir: "out" }] },
+          {
+            id: "di",
+            label: "Radial J48(アクティブDI)",
+            icon: "J48",
+            ports: [
+              { id: "in", label: "INPUT (フォーン)", type: "ts", dir: "in" },
+              { id: "thru", label: "THRU (フォーン)", type: "ts", dir: "out" },
+              { id: "xlr", label: "XLR OUT", type: "xlr", dir: "out" },
+            ],
+          },
+          {
+            id: "wah",
+            label: "Dunlop Cry Baby GCB95(ワウ)",
+            icon: "GCB95",
+            ports: [
+              { id: "in", label: "INPUT", type: "ts", dir: "in" },
+              { id: "out", label: "OUTPUT", type: "ts", dir: "out" },
+            ],
+          },
+          { id: "amp", label: "Fender '65 Twin Reverb", icon: "Twin", ports: [{ id: "in", label: "VIBRATO INPUT 1 (フォーン)", type: "ts", dir: "in" }] },
+          { id: "mic", label: "Shure SM57(アンプ用マイク)", icon: "SM57", ports: [{ id: "out", label: "XLR OUT", type: "xlr", dir: "out" }] },
+          {
+            id: "ifc",
+            label: "Focusrite Scarlett 18i20",
+            icon: "18i20",
+            ports: [
+              { id: "mic1", label: "MIC IN 1 (XLR)", type: "xlr", dir: "in" },
+              { id: "mic2", label: "MIC IN 2 (XLR)", type: "xlr", dir: "in" },
+            ],
+          },
+        ],
+        cablePalette: ["ts", "xlr", "speaker", "midi", "trs"],
+        correctConnections: [
+          { from: "clav.out", to: "di.in", cable: "ts" },
+          { from: "di.thru", to: "wah.in", cable: "ts" },
+          { from: "wah.out", to: "amp.in", cable: "ts" },
+          { from: "mic.out", to: "ifc.mic1", cable: "xlr" },
+          { from: "di.xlr", to: "ifc.mic2", cable: "xlr" },
+        ],
+        explain: "クラビネットは、鍵盤を押すと、鍵盤の裏のゴムが弦を叩いて押さえつけ、その振動をピックアップ(=弦の動きを電気に変える部品)で拾う楽器。しくみがエレキギターに近いので、ギター用のワウやアンプとの相性がよい。D6 の出力はエレキギターのように弱いアンバランスの信号なので、TS のシールドケーブルを使い、なるべく短くつなぐ。本体の音の回路は 9V の電池で動くため、音が小さい、歪む、というときは、まず電池を疑おう。ワウは、足の角度に合わせて、強調する音の高さが動くペダル。踏み込むと明るく、戻すと暗くなり、『ワウワウ』と声のように聞こえる。クラビネットでは、拍に合わせて踏むほか、途中の位置で止めて、独特の鼻にかかった音色として使う方法もある。DI を入れたのは、加工前の音を残すため。J48 に入った信号は2つに分かれ、THRU からはそのままワウとアンプへ、XLR からは録音用にインターフェースへ送られる。あとでワウの動きが気に入らなくても、残した音をもう一度アンプに送り直せる。DI を必ずワウの前に置くのがこつで、後ろに置くと、加工後の音しか残らない。J48 は +48V のファンタム電源で動くので、MIC IN 2 の側で入れる。マイクと DI の音を混ぜると、届く時間のわずかな差で音がやせることがあるので、波形を拡大してそろえるか、極性を反転して聴き比べよう。豆知識として、クラビネットの代表曲『Superstition』(スティーヴィー・ワンダー)で使われたのは、D6 より前の機種の Clavinet C とされる。古い楽器なので、弦やゴムの状態で音が大きく変わる。借りるときは、全部の鍵盤が鳴るかを先に確かめよう。",
+      },
+    },
   ],
 };
