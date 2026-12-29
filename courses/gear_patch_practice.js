@@ -11374,5 +11374,60 @@ window.COURSES["gear_patch_practice"] = {
         explain: "ラウドネスは、人の耳が感じる大きさに近づけて測った音量のこと。単位は LUFS(=数字が0に近いほど大きい)で、曲全体の平均、直前の数秒、瞬間の3つを見分けて使う。Clarity M Stereo は、これを机の上の画面に出し続ける専用機。光デジタルでつなぐと、パソコンのどのアプリで鳴らした音でも、Babyface を通る限り同じ条件で測れる。つまずきやすいのは、光端子の形式。同じ形の端子でも、8chを送る ADAT と、2chを送る S/PDIF の2種類の信号がある。Babyface Pro FS は、この出力をどちらかに切り替えられるので、S/PDIF に合わせる。ADAT のままだと、メーターは正しく読み取れない。次に、TotalMix FX(=Babyface の音の行き先を決めるソフト)で、アナログ出力 1/2 と同じ音を、光出力にも送る。このとき、スピーカーの音量つまみを動かしても、光出力の音量は変わらないようにしておくのが大切。いっしょに動くと、聴く音量を下げただけで、測った数字まで下がってしまう。別の方法として、メーターの USB をパソコンにつなぎ、DAW に専用のプラグインを挿して測ることもできる。その場合は、マスターのいちばん最後に挿す。数字の目安として、Spotify は通常の再生で約 -14 LUFS にそろえると案内しているが、これは再生側が音量を合わせる基準で、必ずその値で仕上げるという決まりではない。曲の途中の数字に一喜一憂せず、頭から終わりまで通して再生し、最後に全体の平均と、トゥルーピーク(=波形の間も計算した本当の最大値)を確かめよう。",
       },
     },
+    {
+      id: "qsc_ks118_cardioid_sub_pair",
+      order: 240,
+      title: "ステージの上だけ低音がこもる。サブウーファー2台を前と後ろに向けて、後ろへ回る低音を減らす(QSC KS118 ×2 + K12.2 ×2 + Yamaha MG16XU)",
+      category: "配線問題",
+      hook: "客席ではちょうどいい低音が、ステージの上では『ボーン』と回り込み、ボーカルのマイクもハウリングしやすい。サブウーファーを1台増やし、わざと後ろ向きに置くと、ステージ側の低音だけを減らせる。音の線を、サブからサブへ、最後に上のスピーカーへとつないでいこう。",
+      patch: {
+        scenario: "ミキサー「Yamaha MG16XU」の STEREO OUT L と R を、客席に向けたサブウーファー「QSC KS118」(前向き)の INPUT A と B へつなぐ。前向きの THRU A と B(=入ってきた音をそのまま次へ渡す出口)から、背中合わせに置いた2台目の KS118(後ろ向き)の INPUT A と B へ。後ろ向きの THRU A から左の「QSC K12.2」、THRU B から右の K12.2 の入力へつなぐ。使うケーブルは、すべて XLR。サブの設定は、前向きを FORWARD、後ろ向きを REAR にする。電源の配線は省略する。",
+        equipment: [
+          {
+            id: "mixer",
+            label: "Yamaha MG16XU(ミキサー)",
+            icon: "MG16XU",
+            ports: [
+              { id: "stL", label: "STEREO OUT L (XLR)", type: "xlr", dir: "out" },
+              { id: "stR", label: "STEREO OUT R (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          {
+            id: "subF",
+            label: "QSC KS118(前向き・設定は FORWARD)",
+            icon: "KS118 前",
+            ports: [
+              { id: "inA", label: "INPUT A", type: "xlr", dir: "in" },
+              { id: "inB", label: "INPUT B", type: "xlr", dir: "in" },
+              { id: "thruA", label: "THRU A (XLR)", type: "xlr", dir: "out" },
+              { id: "thruB", label: "THRU B (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          {
+            id: "subR",
+            label: "QSC KS118(後ろ向き・設定は REAR)",
+            icon: "KS118 後",
+            ports: [
+              { id: "inA", label: "INPUT A", type: "xlr", dir: "in" },
+              { id: "inB", label: "INPUT B", type: "xlr", dir: "in" },
+              { id: "thruA", label: "THRU A (XLR)", type: "xlr", dir: "out" },
+              { id: "thruB", label: "THRU B (XLR)", type: "xlr", dir: "out" },
+            ],
+          },
+          { id: "topL", label: "QSC K12.2(左)", icon: "K12.2 L", ports: [{ id: "in", label: "INPUT A", type: "xlr", dir: "in" }] },
+          { id: "topR", label: "QSC K12.2(右)", icon: "K12.2 R", ports: [{ id: "in", label: "INPUT A", type: "xlr", dir: "in" }] },
+        ],
+        cablePalette: ["xlr", "speaker", "trs", "rca"],
+        correctConnections: [
+          { from: "mixer.stL", to: "subF.inA", cable: "xlr" },
+          { from: "mixer.stR", to: "subF.inB", cable: "xlr" },
+          { from: "subF.thruA", to: "subR.inA", cable: "xlr" },
+          { from: "subF.thruB", to: "subR.inB", cable: "xlr" },
+          { from: "subR.thruA", to: "topL.in", cable: "xlr" },
+          { from: "subR.thruB", to: "topR.in", cable: "xlr" },
+        ],
+        explain: "低い音は波が長く、スピーカーの箱を回り込むので、サブウーファーの音は前だけでなく、後ろや横にもほぼ同じ強さで広がる。そこで、2台目を後ろ向きに置き、音を出すタイミングと波の向きを機械の中で調整すると、後ろでは2台の音が打ち消し合い、前では足し合わさる。この広がり方が、マイクのカーディオイド(=前の音をよく拾い、後ろの音を拾いにくい性質)と似ているので、カーディオイド配置と呼ばれる。KS118 は必要な計算を内蔵していて、メニューで FORWARD と REAR を選ぶだけで使える。QSC の説明書では、背中合わせがいちばん効果が高く、後ろへの音を最大で約15dB減らせるとされる。縦積みや横並びでもできるが、横並びは効き方が少し甘くなる。守ることは2つ。2台に同じ音を送ること、そして、2台のゲイン(=入力の音量)をそろえること。片方だけ大きいと、うまく打ち消し合わない。INPUT A と B の音は、サブの中で1つに混ぜて鳴らされるが、THRU A と B には左右が別々のまま出てくる。だから、サブを2台通ったあとでも、上の K12.2 はステレオで鳴らせる。K12.2 の側では、低い音を削る設定を選び、サブと役割を分ける。注意したいのは、2台使っても、客席の低音がふつうの2台分にはならないこと。後ろ向きの1台は、ステージを静かにするために働いている。電源は、ミキサー、サブ、上のスピーカーの順に入れ、切るときは逆にする。最後に、低音の多い曲をかけて、客席とステージの両方を歩き、違いを耳で確かめよう。",
+      },
+    },
   ],
 };
