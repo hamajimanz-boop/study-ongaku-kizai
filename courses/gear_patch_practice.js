@@ -11429,5 +11429,83 @@ window.COURSES["gear_patch_practice"] = {
         explain: "低い音は波が長く、スピーカーの箱を回り込むので、サブウーファーの音は前だけでなく、後ろや横にもほぼ同じ強さで広がる。そこで、2台目を後ろ向きに置き、音を出すタイミングと波の向きを機械の中で調整すると、後ろでは2台の音が打ち消し合い、前では足し合わさる。この広がり方が、マイクのカーディオイド(=前の音をよく拾い、後ろの音を拾いにくい性質)と似ているので、カーディオイド配置と呼ばれる。KS118 は必要な計算を内蔵していて、メニューで FORWARD と REAR を選ぶだけで使える。QSC の説明書では、背中合わせがいちばん効果が高く、後ろへの音を最大で約15dB減らせるとされる。縦積みや横並びでもできるが、横並びは効き方が少し甘くなる。守ることは2つ。2台に同じ音を送ること、そして、2台のゲイン(=入力の音量)をそろえること。片方だけ大きいと、うまく打ち消し合わない。INPUT A と B の音は、サブの中で1つに混ぜて鳴らされるが、THRU A と B には左右が別々のまま出てくる。だから、サブを2台通ったあとでも、上の K12.2 はステレオで鳴らせる。K12.2 の側では、低い音を削る設定を選び、サブと役割を分ける。注意したいのは、2台使っても、客席の低音がふつうの2台分にはならないこと。後ろ向きの1台は、ステージを静かにするために働いている。電源は、ミキサー、サブ、上のスピーカーの順に入れ、切るときは逆にする。最後に、低音の多い曲をかけて、客席とステージの両方を歩き、違いを耳で確かめよう。",
       },
     },
+    {
+      id: "rcf_hdl6a_line_array_power_link",
+      order: 241,
+      title: "縦に4台並べたスピーカーを、音の線と電源の線の2種類で数珠つなぎにする(RCF HDL 6-A ×4 + Behringer X32 Compact)",
+      category: "配線問題",
+      hook: "野外ステージの左側に、小型のスピーカーを縦に4台つなげて吊るす。音の線は4台を順番につなげばよいが、電源まで同じように4台つなぐと、危険な電流が流れるおそれがある。音は1列、電源は2台ずつの2組に分けて配線しよう。",
+      patch: {
+        scenario: "ステージ左側の「RCF HDL 6-A」4台(上から1〜4)を配線する。HDL 6-A はアンプ内蔵のスピーカー。「Behringer X32 Compact」の OUTPUT 1 から、1台目の XLR 入力へ。音は、各台の LINK 出力から次の台の入力へ、XLR で1→2→3→4と順につなぐ。電源は、電源車からの分電盤(=電気を回路ごとに分ける箱)の回路Aを1台目へ、回路Bを3台目へ。1台目の電源 LINK から2台目へ、3台目の電源 LINK から4台目へ、電源ケーブルで渡す。右側の4台と、ミキサーの電源は省略する。",
+        equipment: [
+          { id: "mixer", label: "Behringer X32 Compact(デジタルミキサー)", icon: "X32C", ports: [{ id: "out1", label: "OUTPUT 1 (XLR・メインL)", type: "xlr", dir: "out" }] },
+          {
+            id: "dist",
+            label: "分電盤(回路A・回路B)",
+            icon: "電源",
+            ports: [
+              { id: "a", label: "回路A", type: "power", dir: "out" },
+              { id: "b", label: "回路B", type: "power", dir: "out" },
+            ],
+          },
+          {
+            id: "s1",
+            label: "RCF HDL 6-A(1台目・いちばん上)",
+            icon: "HDL 1",
+            ports: [
+              { id: "in", label: "XLR INPUT", type: "xlr", dir: "in" },
+              { id: "link", label: "XLR LINK", type: "xlr", dir: "out" },
+              { id: "pIn", label: "POWER IN", type: "power", dir: "in" },
+              { id: "pLink", label: "POWER LINK", type: "power", dir: "out" },
+            ],
+          },
+          {
+            id: "s2",
+            label: "RCF HDL 6-A(2台目)",
+            icon: "HDL 2",
+            ports: [
+              { id: "in", label: "XLR INPUT", type: "xlr", dir: "in" },
+              { id: "link", label: "XLR LINK", type: "xlr", dir: "out" },
+              { id: "pIn", label: "POWER IN", type: "power", dir: "in" },
+              { id: "pLink", label: "POWER LINK", type: "power", dir: "out" },
+            ],
+          },
+          {
+            id: "s3",
+            label: "RCF HDL 6-A(3台目)",
+            icon: "HDL 3",
+            ports: [
+              { id: "in", label: "XLR INPUT", type: "xlr", dir: "in" },
+              { id: "link", label: "XLR LINK", type: "xlr", dir: "out" },
+              { id: "pIn", label: "POWER IN", type: "power", dir: "in" },
+              { id: "pLink", label: "POWER LINK", type: "power", dir: "out" },
+            ],
+          },
+          {
+            id: "s4",
+            label: "RCF HDL 6-A(4台目・いちばん下)",
+            icon: "HDL 4",
+            ports: [
+              { id: "in", label: "XLR INPUT", type: "xlr", dir: "in" },
+              { id: "link", label: "XLR LINK", type: "xlr", dir: "out" },
+              { id: "pIn", label: "POWER IN", type: "power", dir: "in" },
+              { id: "pLink", label: "POWER LINK", type: "power", dir: "out" },
+            ],
+          },
+        ],
+        cablePalette: ["xlr", "power", "speaker", "trs", "ethernet"],
+        correctConnections: [
+          { from: "mixer.out1", to: "s1.in", cable: "xlr" },
+          { from: "s1.link", to: "s2.in", cable: "xlr" },
+          { from: "s2.link", to: "s3.in", cable: "xlr" },
+          { from: "s3.link", to: "s4.in", cable: "xlr" },
+          { from: "dist.a", to: "s1.pIn", cable: "power" },
+          { from: "s1.pLink", to: "s2.pIn", cable: "power" },
+          { from: "dist.b", to: "s3.pIn", cable: "power" },
+          { from: "s3.pLink", to: "s4.pIn", cable: "power" },
+        ],
+        explain: "縦に並べて、全体を1本の長いスピーカーのように働かせる方式を、ラインアレイと呼ぶ。上下に音が広がりにくいので、天井や足元へ逃げる音が減り、遠くの席まで届きやすい。HDL 6-A はアンプ内蔵なので、太いスピーカーケーブルは使わず、ミキサーからの音の信号と、電源の2種類を配る。音の信号はごく小さな電気なので、LINK で4台を1列につないでも負担は小さい。電源は話が違う。1台目の電源端子には、その先につないだ全部の台の電流が流れる。RCF の説明書では、電源を数珠つなぎにできるのは、230V の地域で合計6台、115V の地域では合計3台までとされ、超えると火災の危険があると警告している。同じ電力を使うなら、電圧が低いほど電流は大きくなる。日本の 100V は 115V よりさらに低いので、4台を1列につなぐのは避け、2台ずつに分けた。実際の現場では、使う機材が日本の電源に対応しているか、何台までつなげるか、回路の容量が足りるかを、輸入元の資料と電源の担当者に必ず確かめること。もう1つ大事なのが、吊る作業。スピーカーを頭の上に吊るすには、専用の金具、重さと角度の計算、資格や経験のある人が必要になる。RCF も、専用のソフトで角度と安全率を計算してから吊るように求めている。音のために必要なのは、台と台の角度の調整。上の台は遠くの席へ、下の台は近くの席へ向け、客席の形に合わせて少しずつ曲げる。電源を入れるのはミキサーが先、スピーカーが最後。本番前に、1台ずつ音が出ているかを確かめてから吊り上げれば、上げたあとの手直しを防げる。",
+      },
+    },
   ],
 };
