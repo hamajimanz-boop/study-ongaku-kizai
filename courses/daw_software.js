@@ -110,9 +110,9 @@ window.COURSES["daw_software"] = {
           heading: "価格体系の特徴",
           dialogue: [
             { who: "mina", text: "Logic Proの価格体系はどんな感じなんですか?" },
-            { who: "sensei", text: "大きな特徴は、他社の主要DAWと違い「買い切り・一括払いのみ」を貫いている点だよ。App Store経由で購入する定額の買い切り価格で、サブスクリプション課金は採用していないんだ(2026年時点)。この価格モデルは、サブスク移行が進む業界の中でむしろ異色の存在になっているんだよ。" },
+            { who: "sensei", text: "Mac版は、App Storeで一度買えば使い続けられる「買い切り」が長年の特徴だったんだ。2026年1月からは、Final Cut Pro(動画編集ソフト)などとセットになったサブスクリプション(月額・年額課金)「Apple Creator Studio」でも使えるようになって、今は買い切りとサブスクのどちらかを選べるんだよ。日本での価格は、Mac版の買い切りが30,000円、Apple Creator Studioが月額1,780円または年額17,800円だね(2026年12月時点)。Mac版の機能はどちらで使っても同じなんだ。" },
             { who: "mina", text: "その代わりMacじゃないと使えないんですよね?" },
-            { who: "sensei", text: "そう。Mac/iPadでしか動作しない(Windows非対応)という制約と引き換えに、Apple製品(Mac本体)を持っていることが前提の価格戦略になっているんだ。" },
+            { who: "sensei", text: "そう。MacとiPadでしか動作しなくて、Windowsには対応していないんだ。それと、2023年に登場したiPad版は最初からサブスクだけで、買い切りはないんだよ。「買い切りで使えるのはMac版だけ」と覚えておくといいね。" },
           ],
         },
         {
@@ -138,7 +138,7 @@ window.COURSES["daw_software"] = {
         { q: "Logic Proの前身を開発した会社はどこか?", choices: ["Steinberg", "Emagic", "Digidesign", "Cockos"], answer: 1, explain: "1992年設立のドイツの会社Emagicが前身を開発した。" },
         { q: "AppleがEmagicを買収したのはいつか?", choices: ["1993年", "1999年", "2002年", "2010年"], answer: 2, explain: "2002年7月にAppleがEmagicを買収した。" },
         { q: "Apple買収後、Emagicの旧製品ラインでどうなったものがあるか?", choices: ["Windows版の提供が終了した", "価格が2倍になった", "オープンソース化された", "名前は一切変わらなかった"], answer: 0, explain: "Windows版の提供は買収後まもなく終了し、Mac専用になった。" },
-        { q: "Logic Proの価格モデルの特徴は?", choices: ["月額サブスクのみ", "買い切り・一括払いのみ(2026年時点)", "完全無料", "都度課金の従量制"], answer: 1, explain: "サブスク化が進む業界の中で、Logic Proは買い切り一括払いを貫いている。" },
+        { q: "Logic Proの価格モデルの特徴は?", choices: ["月額サブスクのみ", "Mac版は買い切りとサブスクから選べる(2026年時点)", "完全無料", "都度課金の従量制"], answer: 1, explain: "Mac版は従来の買い切りに加えて、2026年1月からApple Creator Studio(サブスク)でも使える。iPad版はサブスクのみ。" },
         { q: "Logic Proが動作するプラットフォームは?", choices: ["Windowsのみ", "Mac/iPadのみ", "Linuxのみ", "全OS対応"], answer: 1, explain: "Mac(とiPad)専用で、Windowsには対応していない。" },
         { q: "Macに標準で無料搭載されている簡易版音楽制作ソフトは何か?", choices: ["Logic Pro", "GarageBand", "Cubase LE", "FL Studio Mobile"], answer: 1, explain: "GarageBandがMac/iPhoneに無料で標準搭載されている簡易版にあたる。" },
       ],
@@ -178,9 +178,9 @@ window.COURSES["daw_software"] = {
           heading: "価格体系とグレード",
           dialogue: [
             { who: "mina", text: "Liveの価格体系はどうなっているんですか?" },
-            { who: "sensei", text: "Intro(入門)・Standard(標準)・Suite(上位、音源・エフェクト・Max for Liveを含むフル版)という3段階のグレード制を取っているんだ。買い切り型で、無料の試用期間(90日間)や、旧バージョンからのアップグレード割引が用意されているよ。" },
+            { who: "sensei", text: "Intro(入門)・Standard(標準)・Suite(上位、音源・エフェクト・Max for Liveを含むフル版)という3段階のグレード制を取っているんだ。買い切り型で、Suiteの全機能を試せる無料の試用期間(30日間)や、旧バージョンからのアップグレード割引が用意されているよ。" },
             { who: "mina", text: "サブスクはないんですか?" },
-            { who: "sensei", text: "ないんだ。サブスクは提供しておらず、Logic Proと同様「買い切り」を維持している数少ない主要DAWの一つなんだよ。" },
+            { who: "sensei", text: "払い続けないと使えなくなるタイプのサブスクは無くて、「買い切り」が基本なんだ。ただ、Suiteには「Rent-to-own(レント・トゥ・オウン)」という分割払いの仕組みもあってね。通常は24か月の月払いで、払い終えるとライセンス(使う権利)が自分のものになるんだよ(2026年時点)。" },
           ],
         },
         {
@@ -230,7 +230,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Steinbergって「VST」を作った会社なんですね。" },
             { who: "sensei", text: "そうなんだ。Steinberg(スタインバーグ)は1984年、ドイツ・ハンブルクでKarl Steinberg(カール・スタインバーグ)、Manfred Rürup(マンフレート・リュルプ)、その妻Nicole(ニコル)によって設立されたんだ。設立場所はRürup夫妻の自宅アパートだったという逸話が残っているんだよ。" },
             { who: "mina", text: "今はどこの傘下なんですか?" },
-            { who: "sensei", text: "会社は2003年にPinnacle Systemsグループの傘下に入った後、2004年末にYamahaが買収する方針を固めて、2005年に完全子会社化されたんだ。以後Steinbergは現在までYamahaグループの一員として活動しているんだよ。" },
+            { who: "sensei", text: "会社は2003年に映像編集機器のPinnacle Systems(ピナクル・システムズ)の傘下に入った後、2004年12月にYamahaが買収契約を結んで、2005年1月に完全子会社になったんだ。以後Steinbergは現在までYamahaグループの一員として活動しているんだよ。" },
           ],
         },
         {
@@ -247,7 +247,7 @@ window.COURSES["daw_software"] = {
           paragraphs: [
             "<strong>Cubase</strong> — 音楽制作全般に対応する看板DAW。作曲・レコーディング・ミックスを一通りこなせる総合型。",
             "<strong>Nuendo</strong> — Cubaseの技術をベースに、映像ポストプロダクション(サラウンド、ダイアログ編集等)向けに特化した上位ブランド。",
-            "<strong>Dorico</strong> — 楽譜作成(譜面浄書)ソフト。Finale/Sibeliusと並ぶ楽譜ソフトの選択肢の一つとして開発されている。",
+            "<strong>Dorico</strong> — 楽譜作成(譜面浄書)ソフト。2016年に発売され、Sibeliusと並ぶ楽譜ソフトの代表格。長年の定番だったFinaleは2024年8月に開発終了が発表され、開発元がDoricoへの乗り換えを案内した。",
           ],
         },
         {
@@ -263,15 +263,15 @@ window.COURSES["daw_software"] = {
           heading: "よくある誤解",
           dialogue: [
             { who: "mina", text: "VSTについてよくある誤解はありますか?" },
-            { who: "sensei", text: "「VSTはどこかの業界団体が策定した公式規格」と思われがちだけど、実際は一企業であるSteinbergが独自に開発したフォーマットなんだ。その後デファクトスタンダード化したという経緯を持つんだよ。" },
+            { who: "sensei", text: "「VSTはどこかの業界団体が策定した公式規格」と思われがちだけど、実際は一企業であるSteinbergが独自に開発したフォーマットなんだ。それが広く使われて、事実上の標準になっていったんだよ。2025年10月にはVST3の開発キット(対応ソフトを作るための部品集)が「MITライセンス」という、商用でも自由に使えるオープンソースの条件で公開されて、開発者がより使いやすくなったんだ。" },
             { who: "mina", text: "CubaseとNuendoの違いも誤解されやすいですか?" },
-            { who: "sensei", text: "そうだね。「CubaseとNuendoは名前が違うだけの同じソフト」と誤解されることがあるけど、Nuendoは映像ポスプロ向けの機能(サラウンドミキシング等)に特化した別ブランド・別価格帯の製品なんだ。" },
+            { who: "sensei", text: "そうだね。「CubaseとNuendoは名前が違うだけの同じソフト」と誤解されることがあるけど、Nuendoは映像ポスプロ向けの機能(セリフの録り直しやゲーム音声の制作など)を充実させた別ブランド・別価格帯の製品なんだ。" },
           ],
         },
       ],
       quiz: [
         { q: "Steinbergが設立されたのはどこの都市か?", choices: ["ベルリン", "ハンブルク", "ミュンヘン", "ケルン"], answer: 1, explain: "1984年、ドイツ・ハンブルクで設立された。" },
-        { q: "Steinbergを買収し、現在も親会社になっている企業はどこか?", choices: ["Roland", "Korg", "Yamaha", "Sony"], answer: 2, explain: "2004年末に買収方針が固まり、2005年にYamahaの完全子会社になった。" },
+        { q: "Steinbergを買収し、現在も親会社になっている企業はどこか?", choices: ["Roland", "Korg", "Yamaha", "Sony"], answer: 2, explain: "2004年12月に買収契約が結ばれ、2005年1月にYamahaの完全子会社になった。" },
         { q: "Steinbergが開発したプラグイン規格の名前は?", choices: ["AAX", "VST", "AU", "CLAP"], answer: 1, explain: "VST(Virtual Studio Technology)がSteinberg発の業界標準プラグイン規格。" },
         { q: "Steinbergが開発したオーディオドライバ規格の名前は?", choices: ["ASIO", "Core Audio", "WASAPI", "JACK"], answer: 0, explain: "ASIO(Audio Stream Input/Output)がSteinberg発のWindows用低遅延ドライバ規格。" },
         { q: "映像ポストプロダクション向けに特化したSteinbergの上位ブランドは?", choices: ["Cubase", "Dorico", "Nuendo", "WaveLab"], answer: 2, explain: "NuendoがCubaseの技術をベースにした映像ポスプロ特化ブランド。" },
@@ -315,7 +315,7 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "FL Studioが打ち込みしやすいと言われるのはなぜですか?" },
             { who: "sensei", text: "ステップシーケンサー由来のパターンベースの打ち込み(ピアノロール)が非常に強力で、直感的にビートやメロディを組み立てやすい設計になっているんだ。この操作感の良さから、特にヒップホップ・トラップ・EDM系のビートメイカーに広く支持されているんだよ。" },
             { who: "mina", text: "体験版も試しやすいんですか?" },
-            { who: "sensei", text: "そう。無料の体験版でもプロジェクトの保存以外はほぼ全機能を試せる太っ腹な仕様も特徴でね。「まず触ってみる」ハードルの低さがユーザー層拡大に寄与しているんだ。" },
+            { who: "sensei", text: "そう。無料の体験版は期間の制限がなく、ほぼ全機能を試せるんだ。曲をWAVやMP3に書き出すこともできるよ。ただし、保存したプロジェクトは製品版を購入するまで開き直せないんだ。「まず触ってみる」ハードルの低さがユーザー層拡大に寄与しているんだ。" },
           ],
         },
         {
@@ -331,9 +331,9 @@ window.COURSES["daw_software"] = {
           heading: "よくある誤解・豆知識",
           dialogue: [
             { who: "mina", text: "「FL」って何の略なんですか?" },
-            { who: "sensei", text: "元の製品名「FruityLoops」の略だよ。ドラムマシンメーカーのRoland(TR-808等)から「Loops」という単語の使用に関する懸念が示されて、後に正式名称が「FL Studio」に改称されたという経緯が語られることがあるんだ。" },
+            { who: "sensei", text: "元の製品名「FruityLoops」の略だよ。アメリカで「FruityLoops」を商標登録しようとしたところ、シリアル食品「Froot Loops」のKellogg's(ケロッグ)から異議が出たんだ。長い裁判を避けたかったことに加えて、「出来合いのループを並べるだけのソフト」と誤解されやすい名前だったこともあって、2003年ごろに「FL Studio」へ改名したと、会社自身が説明しているよ。" },
             { who: "mina", text: "無料で全部使えると思っている人もいそうですね。" },
-            { who: "sensei", text: "「無料で全部使える」と誤解されがちだけど、あくまで体験版はプロジェクトの保存ができない制限付きなんだ。製品版は他のDAWと同様に有料だよ。" },
+            { who: "sensei", text: "「無料で全部使える」と誤解されがちだけど、あくまで体験版は、保存したプロジェクトを開き直せない制限付きなんだ。製品版は他のDAWと同様に有料だよ。" },
           ],
         },
       ],
@@ -342,7 +342,7 @@ window.COURSES["daw_software"] = {
         { q: "FL Studioの前身となる製品名は何か?", choices: ["FruityLoops", "BeatMaker", "LoopStation", "TrackerPro"], answer: 0, explain: "1997年公開の「FruityLoops」がFL Studioの前身。" },
         { q: "Image-Lineの購入者向け方針として有名なものは?", choices: ["月額サブスクの割引", "Lifetime Free Updates(生涯無料アップデート)", "全機能クラウド化", "毎年の買い替え必須"], answer: 1, explain: "一度購入すれば以降のバージョンアップが永久に無料という方針。" },
         { q: "FL Studioが特に強く支持されているジャンルは?", choices: ["クラシック音楽", "ヒップホップ・トラップ・EDM", "オペラ", "民謡"], answer: 1, explain: "ステップシーケンサー由来の打ち込みやすさから、ヒップホップ・トラップ系に特に強い。" },
-        { q: "FL Studioの無料体験版の制限として正しいのは?", choices: ["音が出ない", "プロジェクトの保存ができない", "1曲しか作れない", "全く制限がない"], answer: 1, explain: "体験版はほぼ全機能を試せるが、プロジェクトの保存はできない。" },
+        { q: "FL Studioの無料体験版の制限として正しいのは?", choices: ["音が出ない", "保存したプロジェクトを開き直せない", "1曲しか作れない", "全く制限がない"], answer: 1, explain: "体験版はほぼ全機能を試せて保存もできるが、購入するまで保存したプロジェクトを開き直せない。" },
         { q: "「FL」の名前の由来となった旧製品名は?", choices: ["Fruity Loops(FruityLoops)", "Final Line", "Fast Loop", "Free Loop"], answer: 0, explain: "旧名FruityLoopsの略として「FL」が使われている。" },
       ],
       furtherLearning: {

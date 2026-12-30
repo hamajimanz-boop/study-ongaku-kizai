@@ -69,6 +69,11 @@ CARDS = {
         "Harrison / Mixbus", "1975年創業(コンソール)、2009年にMixbus発売　アメリカ",
         "老舗コンソールメーカーがArdour土台に自社の音を移植。",
         ["本業は大型ミキシングコンソール", "オープンソースArdourがベース", "2023年にSSLが買収(Audiotonixグループ)"]),
+    # 以下は2026-12-30 見直し
+    "images/daw_apple_logic_card.png": (
+        "Apple / Logic Pro", "Emagic創業1992年 / Apple買収2002年　ドイツ→アメリカ",
+        "買収した独ソフトを飲み込み、Mac専用に育てた統合戦略。",
+        ["Mac版は買い切りとサブスクから選べる", "iPad版はサブスクのみ", "GarageBandが無料入門版"]),
 }
 
 if __name__ == "__main__":
