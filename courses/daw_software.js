@@ -425,14 +425,14 @@ window.COURSES["daw_software"] = {
       order: 7,
       title: "Cockos / Reaper",
       category: "DAWソフトウェア",
-      hook: "Winampを作って10代でAOLに約80億円で売却した天才プログラマーが、その資金を元手に立ち上げた激安・高機能DAW。",
+      hook: "10代でWinampを作り、20歳前後で会社をAOLに売却した天才プログラマーが、次に立ち上げた激安・高機能DAW。",
       image: "daw_cockos_card.png",
       sections: [
         {
           heading: "会社の正体・沿革",
           dialogue: [
             { who: "mina", text: "hookに「Winampを作った天才が」ってありましたけど、そんなに凄い経歴の人なんですか?" },
-            { who: "sensei", text: "そうなんだ。Cockos(コッコス)は2004年、Justin Frankel(ジャスティン・フランケル)によって設立されたアメリカの会社でね。Frankelは音楽プレイヤーソフト「Winamp」の開発者として知られていて、Winampは1997年リリース後わずか2年の1999年、AOLに約8,000万ドルで売却されたという経歴を持つんだ。この資金やキャリアがCockos設立の背景にあるんだよ。" },
+            { who: "sensei", text: "そうなんだ。Cockos(コッコス)は2004年、Justin Frankel(ジャスティン・フランケル)によって設立されたアメリカの会社でね。Frankelは音楽プレイヤーソフト「Winamp」の開発者として知られていて、Winampは1997年リリース後わずか2年の1999年、開発会社のNullsoftごとAOLに売却されたという経歴を持つんだ。売却額は約8,000万ドルとも約1億ドルともいわれ、資料によって差があるよ。AOLを離れた後に立ち上げたのがCockosなんだ。" },
             { who: "mina", text: "看板製品のReaperはいつ出たんですか?" },
             { who: "sensei", text: "Cockosの看板製品「Reaper」は2005年12月にフリーウェアのプレビュー版が公開されて、2006年8月に正式版がリリースされたんだ。会社名の由来は映画『Office Space』のあるセリフの聞き間違いという逸話が伝わっているよ。" },
           ],
@@ -441,7 +441,7 @@ window.COURSES["daw_software"] = {
           heading: "圧倒的な低価格戦略",
           dialogue: [
             { who: "mina", text: "Reaperって「激安」ってhookにありましたけど、どれくらい安いんですか?" },
-            { who: "sensei", text: "ReaperはPro ToolsやLogic Proに匹敵する機能性を持ちながら、価格は個人・非商用利用でおよそ60ドル、商用利用でもおよそ225ドル(いずれも目安、為替・時期により変動)という、大手DAWの数分の1という価格設定を貫いているんだ。ライセンス購入後は次のメジャーバージョンまで無料でアップデートを受けられるんだよ。" },
+            { who: "sensei", text: "ReaperはPro ToolsやLogic Proに匹敵する機能性を持ちながら、価格は割引ライセンスが60ドル、商用ライセンスでも225ドル(2027年1月時点、税別)と、かなり手頃なんだ。割引のほうは個人の趣味用だけでなく、仕事で使う場合でも年間の売上が2万ドル以下なら選べるよ。機能はどちらも同じで、いまバージョン7を買うと8.99まで無料でアップデートを受けられるんだよ。" },
             { who: "mina", text: "無料期間の運用も独特だと聞きました。" },
             { who: "sensei", text: "そう。60日間の無償評価期間があって、期間終了後も「良心に基づき購入してください」という性善説的な案内にとどまるんだ。強制的な機能制限が入らない独特な運用でも知られているんだよ。" },
           ],
@@ -477,7 +477,7 @@ window.COURSES["daw_software"] = {
       quiz: [
         { q: "Cockosの創業者Justin Frankelがそれ以前に開発した有名な音楽プレイヤーは?", choices: ["iTunes", "Winamp", "Windows Media Player", "RealPlayer"], answer: 1, explain: "FrankelはWinampの開発者として知られ、1999年にAOLへ売却された。" },
         { q: "Reaperの正式版がリリースされたのはいつか?", choices: ["1999年", "2004年", "2006年", "2015年"], answer: 2, explain: "2005年にプレビュー版、2006年8月に正式版がリリースされた。" },
-        { q: "Reaperの価格帯のおおよその特徴は?", choices: ["大手DAWの数倍の価格", "大手DAWの数分の1という低価格", "完全無料でサブスクなし", "非公開価格"], answer: 1, explain: "個人利用で約60ドル、商用でも約225ドルという低価格設定が特徴。" },
+        { q: "Reaperの価格帯のおおよその特徴は?", choices: ["大手DAWの数倍の価格", "大手DAWの数分の1という低価格", "完全無料でサブスクなし", "非公開価格"], answer: 1, explain: "割引ライセンスが60ドル、商用ライセンスでも225ドルという低価格設定が特徴。年間の売上が2万ドル以下なら、仕事で使う場合も割引のほうを選べる。" },
         { q: "Reaperの評価期間終了後の運用として近いものは?", choices: ["強制的に機能が使えなくなる", "強制制限はせず購入を案内する性善説的な運用", "自動的に高額請求される", "データが自動削除される"], answer: 1, explain: "60日の評価期間後も強制制限はせず、購入を促す案内にとどまる。" },
         { q: "ユーザーがReaperの機能をスクリプトで拡張できる仕組みを何と呼ぶか?", choices: ["ReaScript", "Max for Live", "AAX SDK", "VST Bridge"], answer: 0, explain: "ReaScript等を使ってユーザー自身が機能を拡張できる。" },
         { q: "CockosはPreSonusやAvidと違いどのような立場の会社か?", choices: ["大企業の一部門", "大企業に買収されていない独立系ソフト会社", "非営利団体", "国営企業"], answer: 1, explain: "Cockosは大企業の買収を経ていない独立系ソフト会社。" },
@@ -500,7 +500,7 @@ window.COURSES["daw_software"] = {
           heading: "会社の正体・沿革",
           dialogue: [
             { who: "mina", text: "Bitwigは元Abletonの人たちが作った会社なんですね。" },
-            { who: "sensei", text: "そうなんだ。Bitwig(ビットウィッグ)は2009年、ドイツ・ベルリンで設立された会社でね。創業者はClaes Johanson・Pablo Sara・Nicholas Allen・Volker Schumacherの4名で、いずれも元Abletonの開発チームでLiveの開発に携わっていた人物、または音響ソフトVember Audio(ソフトシンセ「Surge」開発元)出身の人物という経歴を持つんだ。" },
+            { who: "sensei", text: "そうなんだ。Bitwig(ビットウィッグ)は2009年、ドイツ・ベルリンで設立された会社でね。創業者はClaes Johanson・Pablo Sara・Nicholas Allen・Volker Schumacherの4名で、Abletonの開発チームでLiveに携わった経験や、ソフトシンセ「Surge」を出していたVember Audioでの経験を持つとされるんだ。" },
             { who: "mina", text: "製品はいつ発売されたんですか?" },
             { who: "sensei", text: "自社製品「Bitwig Studio」の最初のバージョンは2014年3月26日にリリースされたんだ。設立から製品発売まで約5年をかけて開発されていてね。これはAbletonでの経験を踏まえたじっくりとした開発体制を示すエピソードとされているんだよ。" },
           ],
@@ -766,23 +766,23 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "Universal AudioはDAW以前からアナログ機材で有名だったんですよね?" },
             { who: "sensei", text: "そうなんだ。Universal Audio(ユニバーサル・オーディオ)は1958年、伝説的なレコーディングエンジニア・機材設計者であるBill Putnam Sr.(ビル・パットナム・シニア)によって創業されたアメリカの会社でね。真空管コンプレッサー等、今も名機とされるアナログ機材を数多く生み出したんだ。" },
             { who: "mina", text: "今の会社はどうやって続いているんですか?" },
-            { who: "sensei", text: "その後会社としては一度活動を停止した時期を経て、1999年に息子のBill Putnam Jr.(ビル・パットナム・ジュニア)が再興したんだ。以後、UAD(Universal Audio DSP)プラグインシリーズやApolloオーディオインターフェースで知られる現在の企業体制になっているんだよ。" },
+            { who: "sensei", text: "その後会社としては一度活動を停止した時期を経て、1999年に息子のBill Putnam Jr.(ビル・パットナム・ジュニア)とJim Putnam(ジム・パットナム)の兄弟が再興したんだ。以後、UAD(Universal Audio DSP)プラグインシリーズやApolloオーディオインターフェースで知られる現在の企業体制になっているんだよ。" },
           ],
         },
         {
           heading: "LUNAの登場(2020年)",
           dialogue: [
             { who: "mina", text: "自社DAWのLUNAはいつ出たんですか?" },
-            { who: "sensei", text: "Universal Audioは2020年4月7日、自社DAW「LUNA(ルナ)」を発表したんだ。同社が60年以上のアナログ機材設計で培ったノウハウを活かして、Neve・API・Studer・Ampexといった伝説的アナログ機材の質感をチャンネルストリップ・サミング(複数トラックを混ぜる処理)・テープの質感としてDAW自体に組み込んだ点が最大の特徴とされているんだ。" },
+            { who: "sensei", text: "Universal Audioは2020年1月のNAMMショー(楽器・音響機器の見本市)で自社DAW「LUNA(ルナ)」を発表して、同年4月7日に提供を始めたんだ。長年のアナログ機材づくりで培ったノウハウを活かして、API・Studer・Ampexといった伝説的アナログ機材の質感をチャンネルストリップ・サミング(複数トラックを混ぜる処理)・テープの質感としてDAW自体に組み込んだ点が最大の特徴とされているんだ。" },
             { who: "mina", text: "LUNAはどうやって手に入れるんですか?" },
-            { who: "sensei", text: "LUNAはThunderbolt接続のApollo・Arrowシリーズのオーディオインターフェースを持つユーザーに無料で提供されるという配布形態を取っているんだ。単体のDAWとして売るのではなく「自社ハードウェアを持つ人への付加価値」として位置づけられているんだよ。" },
+            { who: "sensei", text: "最初はMac専用で、Thunderbolt接続のApollo・Arrowシリーズのオーディオインターフェースを持つ人だけに無料で提供されていたんだ。それが2023年11月に、機材を持っていないMacユーザーにも無料で開放された。2024年5月にはWindows版の公開ベータ(誰でも試せるお試し版)も始まって、今はMacでもWindowsでも使えるよ。2026年9月の3.0からは、無料の「LUNA Free」と有料の「LUNA Studio」(199ドル)に分かれているんだ。" },
           ],
         },
         {
           heading: "ビジネスモデルの特徴",
           dialogue: [
             { who: "mina", text: "Universal Audioの本業は何なんですか?" },
-            { who: "sensei", text: "中核ビジネスは、Apollo/Arrowシリーズのオーディオインターフェース(内部にDSPチップを搭載し、UADプラグインをリアルタイムに低遅延処理できる)と、そこで動くUADプラグイン(ビンテージ機材のエミュレーション)の販売なんだ。LUNAはこのエコシステムに人を呼び込むための「入口」としての性格が強いんだよ。" },
+            { who: "sensei", text: "中核ビジネスは、Apollo/Arrowシリーズのオーディオインターフェース(内部にDSPチップを搭載し、UADプラグインをリアルタイムに低遅延処理できる)と、そこで動くUADプラグイン(ビンテージ機材のエミュレーション)の販売なんだ。無料で始められるLUNAは、このエコシステムに人を呼び込むための「入口」としての性格が強いんだよ。" },
             { who: "mina", text: "他の会社にも似た戦略があるんですか?" },
             { who: "sensei", text: "あるよ。この「ハードウェア(Apollo)+DSP処理+自社DAW(LUNA)」という三位一体の戦略は、PreSonus(Studio One+インターフェース)やMOTUとも共通する近年のオーディオ機材業界のビジネスモデルの典型例といえるんだ。" },
           ],
@@ -793,14 +793,14 @@ window.COURSES["daw_software"] = {
             { who: "mina", text: "プラグインメーカーがDAWを作るのは珍しいんですか?" },
             { who: "sensei", text: "元々UADプラグイン(ビンテージ機材シミュレーション)で高い評価を得ていた同社が自社DAWまで展開したことは、「プラグインメーカーがDAWまで手がける」流れの象徴的な事例とされているんだ。" },
             { who: "mina", text: "後発でも強みはあるんですか?" },
-            { who: "sensei", text: "あるよ。LUNA自体は後発のDAWだけど、Apolloユーザーという既存の顧客基盤に浸透させやすい立場にあってね。特にアナログ的な質感を重視するミックス・マスタリングエンジニアからの評価が高いんだ。" },
+            { who: "sensei", text: "あるよ。LUNA自体は後発のDAWだけど、Apolloユーザーという既存の顧客基盤に浸透させやすい立場にあってね。アナログ的な質感を重視する人に向いたDAWとして語られることが多いんだ。" },
           ],
         },
         {
           heading: "よくある誤解",
           dialogue: [
-            { who: "mina", text: "LUNAは誰でも無料で使えるんですか?" },
-            { who: "sensei", text: "「LUNAは単体で誰でも自由に使える無料DAW」というのは正確ではないんだ。基本的にはThunderbolt接続のApollo/Arrowシリーズ所有者向けに無料提供される製品という位置づけだよ(細かい提供条件は時期により変わりうるんだ)。" },
+            { who: "mina", text: "LUNAはApolloを持っていないと使えないんですよね?" },
+            { who: "sensei", text: "それは発売当初の話で、今は他社のオーディオインターフェースでも使えるんだ。ただし「全部無料」でもないよ。無料版のLUNA Freeでも録音やミックスはできるけど、API・Studer・Ampexの質感を加えるLUNA Extensionsという拡張機能は、有料版のLUNA Studioに含まれているんだ(2027年1月時点)。" },
             { who: "mina", text: "Universal Audioって元々ソフト会社なんですか?" },
             { who: "sensei", text: "「Universal Audioは元々ソフト会社」と誤解されることがあるけど、そもそもは1958年創業のアナログハードウェア(真空管機材)の老舗なんだ。DSPプラグイン事業への参入、そして2020年のLUNA発表という順序で今の姿になったんだよ。" },
           ],
@@ -808,10 +808,10 @@ window.COURSES["daw_software"] = {
       ],
       quiz: [
         { q: "Universal Audioを1958年に創業した人物は?", choices: ["Bill Putnam Sr.", "Bill Putnam Jr.", "Justin Frankel", "Rupert Neve"], answer: 0, explain: "伝説的エンジニアBill Putnam Sr.が1958年に創業した。" },
-        { q: "現在の体制のUniversal Audioが1999年に再興された際の中心人物は?", choices: ["Bill Putnam Jr.", "Karl Steinberg", "Gerhard Behles", "Peter Gotcher"], answer: 0, explain: "創業者の息子Bill Putnam Jr.が1999年に会社を再興した。" },
-        { q: "Universal AudioのDAW「LUNA」が発表されたのはいつか?", choices: ["2010年", "2015年", "2020年", "2024年"], answer: 2, explain: "2020年4月7日にLUNAが発表された。" },
-        { q: "LUNAの最大の特徴とされているのは?", choices: ["軽量で最速起動", "Neve/API/Studer/Ampex等アナログ機材の質感を組み込んだ設計", "完全クラウド動作", "VRヘッドセット対応"], answer: 1, explain: "伝説的アナログ機材の質感をDAW自体に組み込んだ点が特徴。" },
-        { q: "LUNAは主にどのようなユーザーに無料提供されているか?", choices: ["誰でも無条件に無料", "Thunderbolt接続のApollo/Arrowシリーズ所有者", "学生のみ", "サブスク契約者のみ"], answer: 1, explain: "Thunderbolt接続のApollo/Arrowシリーズ所有者に無料提供される位置づけ。" },
+        { q: "現在の体制のUniversal Audioが1999年に再興された際の中心人物は?", choices: ["Bill Putnam Jr.", "Karl Steinberg", "Gerhard Behles", "Peter Gotcher"], answer: 0, explain: "創業者の息子Bill Putnam Jr.が、兄弟のJim Putnamとともに1999年に会社を再興した。" },
+        { q: "Universal AudioのDAW「LUNA」が発表され、提供が始まったのはいつか?", choices: ["2010年", "2015年", "2020年", "2024年"], answer: 2, explain: "2020年1月に発表され、同年4月7日に提供が始まった。" },
+        { q: "LUNAの最大の特徴とされているのは?", choices: ["軽量で最速起動", "API/Studer/Ampex等アナログ機材の質感を組み込んだ設計", "完全クラウド動作", "VRヘッドセット対応"], answer: 1, explain: "伝説的アナログ機材の質感をDAW自体に組み込んだ点が特徴。" },
+        { q: "LUNAの無料版(LUNA Free)を使えるのはどんな人か?(2027年1月時点)", choices: ["Apollo/Arrowシリーズの所有者のみ", "MacまたはWindowsのユーザー(同社の機材は不要)", "学生のみ", "サブスク契約者のみ"], answer: 1, explain: "2020年の登場時はApollo/Arrowの所有者限定だったが、2023年11月に機材を持たないMacユーザーにも開放され、その後Windowsにも対応した。" },
         { q: "Universal Audioの中核ビジネスモデルの説明として正しいのは?", choices: ["広告収入のみに依存", "ハードウェア(Apollo)+DSPプラグイン+自社DAWの三位一体戦略", "サブスクの動画配信事業", "楽器の小売販売のみ"], answer: 1, explain: "Apolloインターフェース、UADプラグイン、LUNAを組み合わせたエコシステム戦略。" },
       ],
       furtherLearning: {

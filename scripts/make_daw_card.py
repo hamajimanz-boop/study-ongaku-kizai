@@ -74,6 +74,15 @@ CARDS = {
         "Apple / Logic Pro", "Emagic創業1992年 / Apple買収2002年　ドイツ→アメリカ",
         "買収した独ソフトを飲み込み、Mac専用に育てた統合戦略。",
         ["Mac版は買い切りとサブスクから選べる", "iPad版はサブスクのみ", "GarageBandが無料入門版"]),
+    # 以下は2027-01-01 見直し
+    "images/daw_cockos_card.png": (
+        "Cockos / Reaper", "2004年設立　アメリカ",
+        "Winampの生みの親が作った激安高機能DAW。",
+        ["割引ライセンス$60/商用$225", "60日評価版(性善説運用)", "独立系、大企業買収なし"]),
+    "images/daw_ua_card.png": (
+        "Universal Audio / LUNA", "1958年創業、1999年再興、LUNA登場2020年　アメリカ",
+        "アナログ名機の質感をDAWに組み込んだ後発ソフト。",
+        ["API/Studer/Ampexの質感を再現", "無料版は機材なしでも使える(Mac/Windows)", "ハード+DSP+DAWの三位一体戦略"]),
 }
 
 if __name__ == "__main__":
