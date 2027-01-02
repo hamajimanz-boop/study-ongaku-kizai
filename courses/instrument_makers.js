@@ -24,7 +24,7 @@ window.COURSES["instrument_makers"] = {
             { who: "mina", text: "テレキャスとかストラトって、いつ頃生まれたんですか?" },
             { who: "sensei", text: "1950年発売のTelecasterは、世界初の量産型ソリッドボディ・エレキギターだ。1951年にはPrecision Bass(通称P-Bass)を発売して、これも世界初の量産型エレキベースになった。1954年のStratocasterで、現在まで続くエレキギターの基本フォーマットがほぼ完成したんだよ。" },
             { who: "mina", text: "Fenderってずっと独立した会社だったんですか?" },
-            { who: "sensei", text: "いや、1965年にCBS(コロンビア放送)に売却されて、いわゆる「CBS期」は量産重視で品質低下が指摘されることもあったんだ。1985年に経営陣・投資家グループが買い戻して、現在のFender Musical Instruments Corporation(FMIC)として独立したんだよ。" },
+            { who: "sensei", text: "いや、1965年にCBS(コロンビア放送)に売却されて、いわゆる「CBS期」は量産重視で品質低下が指摘されることもあったんだ。1985年にウィリアム・シュルツら経営陣・投資家グループが買い取って、現在のFender Musical Instruments Corporation(FMIC)として独立したんだよ。2020年からは、1985年の買い取りにも出資していたハワイの企業Servco Pacificが筆頭の持ち主になっている。" },
           ],
         },
         {
@@ -42,7 +42,7 @@ window.COURSES["instrument_makers"] = {
           imageCredit: '写真: Friedrich Haag / <a href="https://commons.wikimedia.org/wiki/File:002_2014_12_17_Musikinstrumente.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 4.0)',
           paragraphs: [
             "<strong>Player IIシリーズ</strong>(15〜25万円) — メキシコ製の主力普及帯。定番ライン。",
-            "<strong>American Professional II</strong>(25〜35万円) — USA製上位ライン。テレキャスター/ストラトキャスター/ジャズマスター/ジャガー等の主要モデルを網羅。",
+            "<strong>American Professional</strong>(25〜35万円) — USA製の中核ライン。2026年10月に「II」から全面的に新しくなった。テレキャスター/ストラトキャスター/ジャズマスター/ジャガー等の主要モデルを網羅。",
             "<strong>American Ultra II</strong>(25〜35万円) — より現代的な仕様、コンター加工(体に沿うよう丸く削る加工)強化のネック。",
             "<strong>Custom Shop / Masterbuilt</strong>(50万円〜) — 職人による受注製作。Masterbuiltは著名ビルダーの手作業で1本100万円を超えることも。",
             "<strong>Precision Bass</strong>(1951年発売) — 世界初の量産エレキベース。",
@@ -54,9 +54,9 @@ window.COURSES["instrument_makers"] = {
           heading: "お金の話",
           dialogue: [
             { who: "mina", text: "Fenderって上場したりしてるんですか?" },
-            { who: "sensei", text: "2012年に株式上場を計画していたけど、直前で撤回した経緯があるんだ。ギター人口の減少懸念など市場の不確実性が背景にあったとされる。現在は非公開企業として運営を続けているよ。" },
+            { who: "sensei", text: "2012年に株式上場を計画していたけど、直前で撤回した経緯があるんだ。会社側は、市場環境の悪さとヨーロッパの経済不安で適切な値段がつかないことを理由に挙げた。借入金の多さや、成長の見通しの弱さを指摘する声もあったんだ。現在は非公開企業として運営を続けているよ。" },
             { who: "mina", text: "Fenderって他にもブランド持ってるんですか?" },
-            { who: "sensei", text: "傘下にはSquier(廉価版ブランド)のほか、Jackson、Charvel、EVH、Gretsch(一部ライセンス生産)なども持っていて、単一ブランドではなく複数価格帯・複数キャラクターのブランド群を統括するグループとして事業を展開しているんだ。" },
+            { who: "sensei", text: "傘下にはSquier(廉価版ブランド)のほか、Jackson、Charvel、EVH、録音機材のPreSonusなども扱っている。Gretschのギターは、ブランド自体は今もGretsch家のもので、2002年の契約でFenderが製造・販売を任されている形だ。単一ブランドではなく複数価格帯・複数キャラクターのブランド群を統括するグループとして事業を展開しているんだ。" },
           ],
         },
         {
@@ -95,11 +95,11 @@ window.COURSES["instrument_makers"] = {
           heading: "会社の正体・沿革",
           dialogue: [
             { who: "mina", text: "Gibsonってどんな成り立ちの会社なんですか?" },
-            { who: "sensei", text: "1902年、アメリカ・ミシガン州カラマズーでOrville Gibsonが設立したんだ。アーチトップ(表板が湾曲した)アコースティック/セミアコギターのメーカーとして発展した老舗ブランドだよ。" },
+            { who: "sensei", text: "1902年、アメリカ・ミシガン州カラマズーで設立されたんだ。職人のOrville Gibsonが1894年ごろから作っていた楽器が評判になって、その設計を量産するために出資者たちが会社を作った、という流れだよ。アーチトップ(表板が湾曲した)アコースティック/セミアコギターのメーカーとして発展した老舗ブランドだよ。" },
             { who: "mina", text: "Les Paulってどういう経緯で生まれたんですか?" },
             { who: "sensei", text: "1952年発売のLes Paulは、ギタリストのLes Paul本人が提案した「ソリッドボディに近い、ハウリングに強いギター」のアイデアを反映して開発されたんだ。実はLes Paul自身は当初「丸太に弦を張った」ような完全ソリッドボディの試作機をGibsonに持ち込んだけど、市場に受け入れられないと一度は断られた経緯があるんだよ。後にFenderのソリッドボディ人気を見て方針転換して、Les Paulとの協業モデルとして発売されたんだ。" },
             { who: "mina", text: "Gibsonって経営的に苦しい時期もあったんですか?" },
-            { who: "sensei", text: "1969年から1986年まで複合企業Norlin傘下となって、この時期は品質のばらつきが指摘されることもあった。1986年にHenry Juszkiewicz氏らが買収し再建したんだ。2018年には楽器以外の消費者向け事業への多角化が裏目に出て経営破綻したけど、その後投資ファンドKKR主導の再建を経て、現在はギター/楽器事業に集中する体制に戻っているよ。" },
+            { who: "sensei", text: "1969年に親会社ごと買収されて、1986年まで複合企業Norlin(ノーリン)の傘下となって、この時期は品質のばらつきが指摘されることもあった。1986年にHenry Juszkiewicz氏らが買収し再建したんだ。2018年には楽器以外の消費者向け事業への多角化が裏目に出て経営破綻したけど、その後投資ファンドKKR主導の再建を経て、現在はギター/楽器事業に集中する体制に戻っているよ。" },
           ],
         },
         {
@@ -127,7 +127,7 @@ window.COURSES["instrument_makers"] = {
           heading: "お金の話",
           dialogue: [
             { who: "mina", text: "2018年の経営破綻って、ギターが売れなくなったのが原因なんですか?" },
-            { who: "sensei", text: "いや、ギター事業自体よりもオーディオ機器メーカーPhilips傘下のブランド買収など、本業から離れた多角化投資が主因とされているんだ。再建後はギター/ベース本業への集中と、Epiphoneなど廉価ブランドの強化が進められているよ。" },
+            { who: "sensei", text: "いや、ギター事業自体よりも、本業から離れた多角化投資が主因とされているんだ。代表例が、2014年に約1億3,500万ドルで買ったPhilipsの家庭用オーディオ事業で、この部門の不振で借金がふくらんだ。再建後はギター/ベース本業への集中と、Epiphoneなど廉価ブランドの強化が進められているよ。" },
           ],
         },
         {
@@ -141,7 +141,7 @@ window.COURSES["instrument_makers"] = {
           heading: "豆知識",
           dialogue: [
             { who: "mina", text: "Les Paul本人はこのギターでどれくらい儲けたんですか?" },
-            { who: "sensei", text: "ロイヤリティ契約に基づき自身の名を冠したモデルの売上から収入を得ていて、後年「自分の名前がついた楽器で最も多くの富を得たミュージシャン」とも評されたんだよ。" },
+            { who: "sensei", text: "ロイヤリティ契約に基づき自身の名を冠したモデルの売上に応じた収入を得ていたんだ。本人の話では、率は売上の5%だったとされる。総額は、はっきりした数字が確認できないんだよ。" },
           ],
         },
       ],
@@ -165,9 +165,9 @@ window.COURSES["instrument_makers"] = {
           heading: "会社の正体・沿革",
           dialogue: [
             { who: "mina", text: "Ibanezって名前、そもそもどこから来てるんですか?" },
-            { who: "sensei", text: "日本の星野楽器(Hoshino Gakki、1908年創業)が展開するギターブランドだ。「Ibanez」の名は、かつて星野楽器が輸入していたスペインのギター製作者Salvador Ibáñezの名に由来するんだよ。" },
+            { who: "sensei", text: "日本の星野楽器(Hoshino Gakki、1908年創業)が展開するギターブランドだ。「Ibanez」の名は、1929年から星野楽器が輸入していたスペインのギター製作者Salvador Ibáñezの名に由来するんだよ。" },
             { who: "mina", text: "訴訟があったって聞いたことあるんですけど?" },
-            { who: "sensei", text: "1970年代、GibsonやFenderの人気モデルに酷似した「コピーモデル」を製造・輸出していたことが問題となって、1977年にGibson側と訴訟・和解したんだ。これを機にオリジナルデザインへの転換を進めて、後のRGシリーズなど独自路線を確立したんだよ。" },
+            { who: "sensei", text: "1970年代、GibsonやFenderの人気モデルに酷似した「コピーモデル」を輸出していて、1977年6月にGibsonの親会社Norlinから訴えられたんだ。争点はヘッド(弦を巻き取る先端部分)の形で、1978年に裁判の外で和解した。実は訴えられる前にヘッドの形は変え終えていたとされるよ。この時期にオリジナルデザインへの転換を進めて、後のRGシリーズなど独自路線を確立したんだよ。" },
             { who: "mina", text: "そこからどうやって今の地位を築いたんですか?" },
             { who: "sensei", text: "1980年代後半以降、Steve Vai(JEMシリーズ)、Joe Satriani(JSシリーズ)ら著名ギタリストとのシグネチャーモデル展開で「テクニカル系ギタリストのブランド」としての地位を確立したんだ。" },
           ],
@@ -189,7 +189,7 @@ window.COURSES["instrument_makers"] = {
             "<strong>RGシリーズ</strong>(5〜30万円台) — 1987年発売開始。速弾き向けの定番。",
             "<strong>JEMシリーズ</strong>(20万円台〜) — Steve Vaiシグネチャー。モンキーグリップ付き。",
             "<strong>S(Saber)シリーズ</strong> — 薄型軽量ボディ。",
-            "<strong>AZシリーズ</strong>(20万円台〜) — 2018年発売。フジゲン製の近年の高評価汎用ライン。",
+            "<strong>AZシリーズ</strong> — 2018年発売。幅広いジャンル向けの汎用ライン。上位のPrestigeは日本製、中位のPremiumはインドネシア製。",
             "<strong>GIOシリーズ</strong>(3〜5万円台) — 普及帯のエントリーライン。",
             "<strong>Prestigeライン</strong>(20万円台〜) — 日本製の上位ライン。",
             "<strong>SRシリーズ</strong> — ベースライン。アコースティックギターも展開。",
@@ -199,7 +199,7 @@ window.COURSES["instrument_makers"] = {
           heading: "お金の話",
           dialogue: [
             { who: "mina", text: "Ibanezって製造はどこでやってるんですか?" },
-            { who: "sensei", text: "自社工場「富士弦楽器製造(Fujigen)」との長年の関係により、日本製の高い製造品質と量産効率を両立してきたんだ。近年は上位モデルをインドネシア・中国等の工場にも展開しつつ、Premiumライン以上は日本製にこだわるなど価格帯ごとの生産国戦略を取っているよ。" },
+            { who: "sensei", text: "価格帯ごとに国を分けているんだ。最上位のj.customと上位のPrestigeは基本的に日本製で、長年の協力工場である長野県のフジゲン(旧・富士弦楽器製造)が作っている。フジゲンは自社工場ではなく、別の会社だよ。その下のPremiumはインドネシア製、入門向けのGIOは主に中国製とされる。名前は「Premium」でも、日本製なのは「Prestige」の方だから間違えやすいんだ。" },
           ],
         },
         {
@@ -213,13 +213,13 @@ window.COURSES["instrument_makers"] = {
           heading: "豆知識",
           dialogue: [
             { who: "mina", text: "JEMシリーズのあの穴、何のためにあるんですか?" },
-            { who: "sensei", text: "「モンキーグリップ」と呼ばれるあの穴は、当初「重量削減」との説明もあったけど、実際にはステージ上でギターを片手で持ち上げるパフォーマンス用の意匠という説が有力なんだよ。" },
+            { who: "sensei", text: "「モンキーグリップ」と呼ばれるあの穴は、Steve Vai本人の説明だと「誰もまねする度胸が出ないような特徴」として入れたものなんだ。1987年の発売後は、ステージでギターを振り回す派手なパフォーマンスの取っ手としても活躍したんだよ。" },
           ],
         },
       ],
       quiz: [
         { q: "「Ibanez」というブランド名の由来は?", choices: ["星野楽器の創業者の名前", "スペインのギター製作者の名前", "アメリカの都市名", "特に意味のない造語"], answer: 1, explain: "スペインのギター製作者Salvador Ibáñezの名に由来する。" },
-        { q: "1977年にIbanezが経験した出来事は?", choices: ["株式上場", "Gibsonとの訴訟・和解", "工場の全焼", "Fenderとの合併"], answer: 1, explain: "コピーモデルを巡りGibsonと訴訟・和解し、オリジナル路線へ転換した。" },
+        { q: "1977年にIbanezが経験した出来事は?", choices: ["株式上場", "Gibsonの親会社からの提訴", "工場の全焼", "Fenderとの合併"], answer: 1, explain: "ヘッドの形を巡ってGibsonの親会社Norlinに訴えられ、1978年に裁判の外で和解した。" },
         { q: "IbanezのJEMシリーズのシグネチャーギタリストは?", choices: ["Steve Vai", "Eric Clapton", "Jimi Hendrix", "B.B. King"], answer: 0, explain: "Steve Vaiのシグネチャーモデルとして知られる。" },
         { q: "Ibanezが早くから注力してきた拡張弦仕様は?", choices: ["12弦モデルのみ", "7弦/8弦などの拡張弦モデル", "3弦モデル", "フレットレスモデルのみ"], answer: 1, explain: "低チューニング向けの7弦/8弦モデルに早くから注力してきた。" },
         { q: "Ibanezと同じ星野楽器グループに属するドラムブランドは?", choices: ["Tama", "Pearl", "Ludwig", "DW"], answer: 0, explain: "Tamaは星野楽器(Hoshino Gakki)のドラム部門ブランド。" },
@@ -239,7 +239,7 @@ window.COURSES["instrument_makers"] = {
             { who: "mina", text: "PRSってどうやって創業したブランドなんですか?" },
             { who: "sensei", text: "1985年、アメリカ・メリーランド州でPaul Reed Smith本人が設立したんだ。大学時代からギター製作を独学で始めて、有名ミュージシャンに直接ギターを見せて回るなど、地道な営業活動からブランドを立ち上げた経緯を持つんだよ。" },
             { who: "mina", text: "無名のブランドがどうやって信頼を得たんですか?" },
-            { who: "sensei", text: "創業初期にCarlos Santanaが同社のギターを気に入り使用を始めたことが、ブランドの信頼性を大きく押し上げたとされているんだ。GibsonでLes Paul開発時代の社長を務めたTed McCarty氏を顧問に迎えて、その名を冠したMcCartyシリーズも展開しているよ。" },
+            { who: "sensei", text: "創業初期にCarlos Santanaが同社のギターを気に入り使用を始めたことが、ブランドの信頼性を大きく押し上げたとされているんだ。Les Paul発売のころにGibsonを率いたTed McCarty氏を顧問に迎えて、1994年にはその名を冠したMcCartyモデルも発売しているよ。" },
           ],
         },
         {
@@ -256,10 +256,10 @@ window.COURSES["instrument_makers"] = {
           image: "products/prs_guitar.jpg",
           imageCredit: '写真: Rachmaninoff / <a href="https://commons.wikimedia.org/wiki/File:PRS_Custom_24_teal_black_2004,_headstock.jpg" target="_blank" rel="noopener">Wikimedia Commons</a> (CC BY-SA 4.0)',
           paragraphs: [
-            "<strong>Custom 24</strong>(40万円台〜) — 1985年発売。24フレット仕様のフラッグシップ。",
-            "<strong>McCarty</strong>(40万円台〜) — 22フレット、よりヴィンテージ的な音を志向。Ted McCarty監修。",
-            "<strong>Silver Sky</strong>(30万円台) — John Mayerシグネチャー。Fenderライクな設計。",
-            "<strong>SEシリーズ</strong>(5〜15万円台) — インドネシア等での製造による廉価ライン。",
+            "<strong>Custom 24</strong>(USA製は10 Topで70万円台) — 1985年発売。24フレット仕様のフラッグシップ。",
+            "<strong>McCarty</strong> — 22フレット、よりヴィンテージ的な音を志向。1994年発売で、顧問だったTed McCartyへの敬意を込めた名前。",
+            "<strong>Silver Sky</strong> — 2018年発売のJohn Mayerシグネチャー。Fenderライクな設計。2022年には廉価版のSE Silver Skyも登場。",
+            "<strong>SEシリーズ</strong>(5〜15万円台) — 海外製の廉価ライン。エレキはインドネシア、アコースティックは中国の工場で作られる。",
             "<strong>Private Stock</strong>(100万円超) — 完全受注生産、同社最高峰のカスタムライン。",
           ],
         },
@@ -267,7 +267,7 @@ window.COURSES["instrument_makers"] = {
           heading: "お金の話",
           dialogue: [
             { who: "mina", text: "PRSって木目で価格が変わったりするんですか?" },
-            { who: "sensei", text: "木材の杢目の等級によって価格が変わる「10 Top」というグレーディング制度が有名で、見た目の美しさそのものが価格の付加価値として明確に商品化されているんだ。基準に満たない木材は容赦なく製品から外されるという、徹底した品質管理でも知られているよ。" },
+            { who: "sensei", text: "「10 Top」という等級が有名だよ。表板のメイプルの杢目(木の模様)が全面にはっきり出ていて、模様の薄い部分が無いものだけに付く呼び名で、通常版より高くなる。見た目の美しさそのものが、価格の付加価値として商品化されているんだ。ヘッドの裏に小さく「10」と書かれていることが多いよ。" },
           ],
         },
         {
@@ -281,7 +281,7 @@ window.COURSES["instrument_makers"] = {
           heading: "豆知識",
           dialogue: [
             { who: "mina", text: "あの鳥のインレイって、全部同じデザインなんですか?" },
-            { who: "sensei", text: "いや、モデルグレードによってデザインが異なっていて、コレクターの間ではグレード識別の目安としても使われているんだよ。" },
+            { who: "sensei", text: "いや、ハヤブサやフクロウなど、フレットの位置ごとに違う種類の鳥が並んでいるんだ。もとは1976年にPeter Framptonのギターを作ったとき、鳥の図鑑を買ってきて図案にしたもの。1985年の創業時は三日月の「ムーン」インレイも選べて、本人は鳥を選ぶ人は4分の1くらいだと予想していたのに、人気になったのは鳥の方だったんだよ。" },
           ],
         },
       ],
@@ -289,7 +289,7 @@ window.COURSES["instrument_makers"] = {
         { q: "PRSを創業したのは誰か?", choices: ["Paul Reed Smith本人", "Leo Fender", "Ted McCarty", "Les Paul"], answer: 0, explain: "1985年、Paul Reed Smith本人がメリーランド州で設立した。" },
         { q: "PRSの初期の信頼性向上に大きく貢献したとされるミュージシャンは?", choices: ["Carlos Santana", "Jimi Hendrix", "Chuck Berry", "B.B. King"], answer: 0, explain: "Carlos SantanaがPRSを気に入り使用したことがブランドの信頼性を押し上げた。" },
         { q: "PRSが設計目標として掲げてきたことは?", choices: ["Fenderの弾きやすさとGibsonの太さの両立", "できるだけ安価に量産すること", "アコースティックギター専業になること", "ドラムとのセット販売"], answer: 0, explain: "両ブランドの長所を両立させることを明確な目標としてきた。" },
-        { q: "PRSの木材グレーディング制度の名称は?", choices: ["10 Top", "AAAグレード", "プレミアムシリーズ", "マスターグレード"], answer: 0, explain: "杢目の美しさによって等級分けする「10 Top」制度が知られる。" },
+        { q: "PRSで、表板の杢目が特に美しいものに付く等級の名称は?", choices: ["10 Top", "AAAグレード", "プレミアムシリーズ", "マスターグレード"], answer: 0, explain: "表板の杢目が全面にはっきり出たものだけに付く等級が「10 Top」。" },
         { q: "PRSの視覚的な識別要素として知られるインレイは?", choices: ["鳥(バード)", "星", "ハート", "稲妻"], answer: 0, explain: "フレットボードのバードインレイが同社の識別要素として広く知られる。" },
       ],
     },
